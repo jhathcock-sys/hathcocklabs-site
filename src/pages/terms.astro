@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Terms of Use — Hathcock Labs"
+  description="Website terms of use for hathcocklabs.io and links to product-specific terms."
+  canonicalPath="/terms"
+>
+  <Navbar />
+  <main class="relative z-10 py-14 sm:py-20">
+    <div class="section-container max-w-3xl">
+      <div class="section-kicker">Hathcock Labs · Website Legal</div>
+      <h1 class="mb-3 font-[var(--font-head)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+        Terms of Use
+      </h1>
+      <p class="mb-10 font-mono text-xs text-[var(--fg-muted)]">
+        Effective Date: December 2, 2026 · hathcocklabs.io
+      </p>
+
+      <div class="space-y-8 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+        <section class="border-t border-[var(--border)] pt-6">
+          <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+            1. Informational Content
+          </h2>
+          <p>
+            Content published on hathcocklabs.io is provided for general informational purposes regarding Hathcock Labs products and consulting services. Consulting engagements are governed by a separate written Statement of Work (SOW).
+          </p>
+        </section>
+
+        <section class="border-t border-[var(--border)] pt-6">
+          <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+            2. Intellectual Property
+          </h2>
+          <p>
+            All Hathcock Labs branding, logos, visual assets, and software descriptions on this site are the property of Hathcock Labs unless otherwise noted. Third-party trademarks remain the property of their respective owners.
+          </p>
+        </section>
+
+        <section class="border-t border-[var(--border)] pt-6">
+          <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+            3. Product-Specific Terms
+          </h2>
+          <ul class="mt-3 list-none space-y-2 font-mono text-xs">
+            <li><a href="/apps/sonoprep/terms" class="text-[var(--copper)] no-underline hover:underline">SonoPrep Pro Terms of Use →</a></li>
+            <li><a href="/apps/fairshare/terms" class="text-[var(--copper)] no-underline hover:underline">FairShare Terms of Use →</a></li>
+            <li><a href="/apps/local-ai-kits/terms" class="text-[var(--copper)] no-underline hover:underline">Local AI Homelab Kits Terms of Use →</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

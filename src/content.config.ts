@@ -27,6 +27,16 @@ const iconNameSchema = z.enum([
   'layers',
 ]);
 
+const legalSectionSchema = z.object({
+  heading: z.string(),
+  paragraphs: z.array(z.string()).min(1),
+});
+
+const faqItemSchema = z.object({
+  question: z.string(),
+  answer: z.string(),
+});
+
 const apps = defineCollection({
   loader: file('src/data/apps.json'),
   schema: z.object({
@@ -39,6 +49,8 @@ const apps = defineCollection({
     platform: z.string(),
     status: z.string(),
     featured: z.boolean().default(false),
+    heroImage: z.string(),
+    heroAlt: z.string(),
     previewType: z.enum(['sonoprep', 'fairshare', 'local-ai']),
     summary: z.string(),
     problem: z.string(),
@@ -57,6 +69,17 @@ const apps = defineCollection({
     tags: z.array(z.string()).min(1),
     ctaLabel: z.string(),
     ctaTopic: z.string(),
+    legal: z.object({
+      effectiveDate: z.string(),
+      bundleOrId: z.string(),
+      dataSummary: z.string(),
+      privacySections: z.array(legalSectionSchema).min(1),
+      termsSections: z.array(legalSectionSchema).min(1),
+      supportIntro: z.string(),
+      supportEmail: z.string().email(),
+      responseSla: z.string(),
+      faqs: z.array(faqItemSchema).min(1),
+    }),
   }),
 });
 

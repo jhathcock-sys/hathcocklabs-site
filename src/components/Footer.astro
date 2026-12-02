@@ -1,49 +1,60 @@
 ---
+import BrandMark from './BrandMark.astro';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="relative z-10 border-t border-[var(--border)] py-12">
   <div class="section-container flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
-    <div class="flex flex-col gap-1.5">
-      <a href="/" class="inline-flex items-center gap-2.5 no-underline">
-        <span class="flex h-6 w-6 items-center justify-center rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] font-mono text-[0.65rem] font-semibold text-[var(--copper)]">
-          HL
-        </span>
-        <span class="font-[var(--font-head)] text-sm font-semibold tracking-[-0.01em] text-[var(--fg)]">
-          Hathcock Labs
-        </span>
+    <div class="flex flex-col gap-2">
+      <a href="/" class="inline-flex items-center no-underline">
+        <BrandMark size={28} />
       </a>
       <p class="font-mono text-xs text-[var(--fg-muted)]">
         &copy; {year} Hathcock Labs · Dover, Delaware
       </p>
     </div>
 
-    <ul class="flex flex-wrap list-none gap-6">
-      <li>
-        <a href="/apps/sonoprep" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
-          SonoPrep Pro
-        </a>
-      </li>
-      <li>
-        <a href="/apps/fairshare" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
-          FairShare
-        </a>
-      </li>
-      <li>
-        <a href="/apps/local-ai-kits" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
-          Local AI Kits
-        </a>
-      </li>
-      <li>
-        <a href="/consulting" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
-          Consulting
-        </a>
-      </li>
-      <li>
-        <a href="/contact" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
-          Contact
-        </a>
-      </li>
-    </ul>
+    <div class="flex flex-col items-start gap-3 sm:items-end">
+      <ul class="flex flex-wrap list-none gap-5">
+        <li>
+          <a href="/apps/sonoprep" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            SonoPrep Pro
+          </a>
+        </li>
+        <li>
+          <a href="/apps/fairshare" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            FairShare
+          </a>
+        </li>
+        <li>
+          <a href="/apps/local-ai-kits" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            Local AI Kits
+          </a>
+        </li>
+        <li>
+          <a href="/consulting" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            Consulting
+          </a>
+        </li>
+        <li>
+          <a href="/contact" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            Contact
+          </a>
+        </li>
+      </ul>
+      <ul class="flex flex-wrap list-none gap-5 font-mono text-[0.7rem]">
+        <li>
+          <a href="/privacy" class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            Privacy Policy
+          </a>
+        </li>
+        <li>
+          <a href="/terms" class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+            Terms of Use
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </footer>

@@ -9,6 +9,8 @@
     "platform": "iOS Native · Local Vault",
     "status": "In Active Development",
     "featured": true,
+    "heroImage": "/images/apps/sonoprep.webp",
+    "heroAlt": "SonoPrep Pro running on a dark titanium iPhone showing a brushed-copper vascular Doppler spectral waveform",
     "previewType": "sonoprep",
     "summary": "A multi-sensory vascular sonography exam engine built for ARDMS RVT and SPI candidates — combining real-time Web Audio Doppler synthesis, SRU diagnostic criteria calculators, SuperMemo SM-2 flashcards, and a full 170-question timed mock exam with zero cloud lock-in.",
     "problem": "Most medical board prep apps are glorified static PDF quiz banks wrapped in aggressive subscriptions and cloud trackers. Vascular sonography is visual, acoustic, and hemodynamic — studying for it should behave like an ultrasound console, not a web form.",
@@ -38,7 +40,90 @@
     ],
     "tags": ["iOS Native", "Local-First", "Web Audio DSP", "ARDMS RVT", "SM-2"],
     "ctaLabel": "Request Early Access",
-    "ctaTopic": "SonoPrep Pro"
+    "ctaTopic": "SonoPrep Pro",
+    "legal": {
+      "effectiveDate": "December 2, 2026",
+      "bundleOrId": "com.hathcocklabs.sonoprep",
+      "dataSummary": "100% local-first on-device storage. Zero account creation, zero third-party ad or analytics SDKs, zero personal or health data transmitted off your device.",
+      "privacySections": [
+        {
+          "heading": "1. Data We Collect (None)",
+          "paragraphs": [
+            "SonoPrep Pro (Bundle ID: com.hathcocklabs.sonoprep) is engineered as a 100% local-first iOS application. Hathcock Labs does not collect, transmit, sell, or share personal information, Protected Health Information (PHI), device identifiers, location data, or study telemetry.",
+            "No user account or login is required to use SonoPrep Pro."
+          ]
+        },
+        {
+          "heading": "2. On-Device Storage",
+          "paragraphs": [
+            "Your mock exam history, SuperMemo SM-2 flashcard schedules, confidence ratings, and custom study notes are stored exclusively on your device inside the app's sandboxed local storage.",
+            "You can permanently delete all stored study data at any time by using the in-app reset option or by uninstalling SonoPrep Pro from your iOS device."
+          ]
+        },
+        {
+          "heading": "3. Third-Party SDKs & Purchases",
+          "paragraphs": [
+            "SonoPrep Pro includes zero third-party advertising networks, behavioral trackers, or cross-app tracking SDKs.",
+            "If you unlock premium features via Apple In-App Purchase (StoreKit 2), payment processing and receipt validation are handled directly by Apple under Apple's Privacy Policy. Hathcock Labs never receives your payment card or billing details."
+          ]
+        },
+        {
+          "heading": "4. Children's Privacy & Policy Updates",
+          "paragraphs": [
+            "SonoPrep Pro is an adult professional exam preparation tool and is not directed to children under 13. Material changes to this policy will be posted on this page with an updated effective date.",
+            "Privacy inquiries may be sent directly to james@hathcocklabs.io."
+          ]
+        }
+      ],
+      "termsSections": [
+        {
+          "heading": "1. Educational Use & Non-Diagnostic Disclaimer",
+          "paragraphs": [
+            "SonoPrep Pro is an independent educational study application designed to help ultrasound students and sonographers prepare for vascular technology and physics board examinations.",
+            "SonoPrep Pro is NOT a medical device and MUST NOT be used for clinical diagnosis, patient triage, or treatment decisions. Diagnostic criteria calculators are provided solely for educational reference."
+          ]
+        },
+        {
+          "heading": "2. Trademark & Non-Affiliation Notice",
+          "paragraphs": [
+            "ARDMS®, RVT®, VT®, SPI®, and Inteleos® are registered trademarks of the American Registry for Diagnostic Medical Sonography / Inteleos. Hathcock Labs and SonoPrep Pro are not affiliated with, sponsored by, or endorsed by ARDMS or Inteleos."
+          ]
+        },
+        {
+          "heading": "3. Apple App Store License & In-App Purchases",
+          "paragraphs": [
+            "Your use of SonoPrep Pro on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA). Any optional In-App Purchases or subscriptions are billed through your Apple ID account, managed in iOS Settings, and subject to Apple's refund policies."
+          ]
+        },
+        {
+          "heading": "4. Limitation of Liability",
+          "paragraphs": [
+            "SonoPrep Pro is provided 'as is' without guarantee of specific exam scores or certification outcomes. To the maximum extent permitted by law, Hathcock Labs shall not be liable for indirect or consequential damages arising from use of the application."
+          ]
+        }
+      ],
+      "supportIntro": "Need help with SonoPrep Pro on iOS, Doppler audio playback, StoreKit purchase restoration, or reporting a clinical question typo? Reach out directly — support is handled by the engineering team.",
+      "supportEmail": "james@hathcocklabs.io",
+      "responseSla": "Within 1 business day",
+      "faqs": [
+        {
+          "question": "Why can't I hear the Doppler audio synthesizer on my iPhone?",
+          "answer": "Check your iPhone's hardware Silent/Ring switch (or Action Button Silent Mode) and media volume. Web Audio playback follows iOS media mute behavior; unmuting or using headphones restores Doppler audio immediately."
+        },
+        {
+          "question": "How do I restore my purchase on a new iPhone or iPad?",
+          "answer": "Sign in with the same Apple ID used for the original purchase, open SonoPrep Pro Settings, and tap 'Restore Purchases'. Apple StoreKit 2 verifies your entitlement automatically."
+        },
+        {
+          "question": "Is my study progress backed up to a Hathcock Labs server?",
+          "answer": "No. SonoPrep Pro is 100% local-first by design so your study records never leave your device unless included in your own encrypted iCloud Device Backup."
+        },
+        {
+          "question": "How do I report a clinical question or velocity-criteria correction?",
+          "answer": "Email james@hathcocklabs.io with the question topic or calculator screen. Every clinical inquiry is verified against published SRU/ARDMS guidelines."
+        }
+      ]
+    }
   },
   {
     "id": "fairshare",
@@ -50,6 +135,8 @@
     "platform": "Discord Bot · EF1 Engine",
     "status": "Active Build",
     "featured": false,
+    "heroImage": "/images/apps/fairshare.webp",
+    "heroAlt": "Precision-machined matte obsidian and brushed copper balance beam sculpture representing EF1 fairness",
     "previewType": "fairshare",
     "summary": "The first commercial implementation of the EF1 (Envy-Free up to 1 good) fairness algorithm for shared households. FairShare splits chores and expenses via Discord slash commands with an invisible-work Balance Score — no extra app downloads or accounts.",
     "problem": "Research shows 67% of roommates argue about chores. Expense apps split money without touching labor; calendar apps assign tasks without math. FairShare solves both with provable fairness inside the chat room households already use.",
@@ -79,7 +166,70 @@
     ],
     "tags": ["EF1 Algorithm", "Discord", "FastAPI", "PostgreSQL"],
     "ctaLabel": "Inquire About FairShare",
-    "ctaTopic": "FairShare"
+    "ctaTopic": "FairShare",
+    "legal": {
+      "effectiveDate": "December 2, 2026",
+      "bundleOrId": "FairShare Discord Application",
+      "dataSummary": "Stores only Discord user/guild IDs and the chore/expense records explicitly submitted via slash commands. Never reads general chat history or sells data.",
+      "privacySections": [
+        {
+          "heading": "1. Data We Store",
+          "paragraphs": [
+            "FairShare stores only the minimum data required to operate household chore rotations and bill splits: Discord User IDs, Discord Server (Guild) IDs, household chore definitions, completion logs, and shared expense/settlement entries explicitly entered via slash commands.",
+            "FairShare does not request Discord Message Content privileged intents and never reads or logs your general server chat history."
+          ]
+        },
+        {
+          "heading": "2. How Data Is Used",
+          "paragraphs": [
+            "Household data is used solely to run the EF1 chore allocation algorithm, calculate Balance Scores, and display expense summaries to members of the same Discord server. We never sell, rent, or monetize user data."
+          ]
+        },
+        {
+          "heading": "3. Retention & Deletion",
+          "paragraphs": [
+            "You may remove FairShare from your Discord server at any time. To request permanent deletion of all server or user records from our PostgreSQL database, email james@hathcocklabs.io with your Discord User ID or Guild ID; deletion requests are completed within 7 business days."
+          ]
+        }
+      ],
+      "termsSections": [
+        {
+          "heading": "1. Acceptable Use",
+          "paragraphs": [
+            "FairShare is intended for personal household chore management and informal expense tracking inside Discord. You agree to comply with Discord's Terms of Service and Community Guidelines when using the bot."
+          ]
+        },
+        {
+          "heading": "2. Informal Expense Tracking Disclaimer",
+          "paragraphs": [
+            "FairShare tracks informal IOUs and splits for convenience only. Hathcock Labs is not a bank, payment processor, or money transmitter, and does not move or hold funds."
+          ]
+        },
+        {
+          "heading": "3. Service Availability",
+          "paragraphs": [
+            "FairShare is provided 'as is'. While we engineer for high reliability, Hathcock Labs is not liable for Discord API outages or disputes between household members."
+          ]
+        }
+      ],
+      "supportIntro": "Questions about adding FairShare to your Discord server, configuring EF1 chore weights, or requesting data deletion? Contact us directly.",
+      "supportEmail": "james@hathcocklabs.io",
+      "responseSla": "Within 1 business day",
+      "faqs": [
+        {
+          "question": "Does FairShare read our normal Discord chat messages?",
+          "answer": "No. FairShare operates exclusively through Discord slash commands and does not read or store general channel conversations."
+        },
+        {
+          "question": "What does EF1 (Envy-Free up to 1 good) mean?",
+          "answer": "EF1 guarantees that even if one roommate feels another got a lighter chore load, removing at most a single chore eliminates the imbalance — keeping rotations mathematically fair over time."
+        },
+        {
+          "question": "How do we delete our household data?",
+          "answer": "Kick the bot from your server and email james@hathcocklabs.io with your Guild ID to purge all database records permanently."
+        }
+      ]
+    }
   },
   {
     "id": "local-ai-kits",
@@ -91,6 +241,8 @@
     "platform": "On-Premise · Digital Kit",
     "status": "Releasing Soon",
     "featured": false,
+    "heroImage": "/images/apps/local-ai-kits.webp",
+    "heroAlt": "Compact matte-black anodized aluminum local AI compute monolith with brushed copper heatsink fins",
     "previewType": "local-ai",
     "summary": "Field-tested engineering blueprints for running private AI on your own silicon — featuring verified Q4_K_M / Q8_0 VRAM and KV-cache sizing tables, 3-tier hardware BOMs, Docker/OrbStack/Tailscale zero-trust topologies, and printable desk reference charts.",
     "problem": "Most 'run AI locally' tutorials gloss over context-window VRAM exhaustion, quantization degradation, and network exposure. Organizations and builders need exact hardware math and production-hardened deployment blueprints.",
@@ -120,6 +272,58 @@
     ],
     "tags": ["Local LLM", "VRAM Math", "Zero-Trust", "On-Premise", "Tailscale"],
     "ctaLabel": "Get Notified on Release",
-    "ctaTopic": "Local AI Homelab Kits"
+    "ctaTopic": "Local AI Homelab Kits",
+    "legal": {
+      "effectiveDate": "December 2, 2026",
+      "bundleOrId": "Hathcock Labs Digital Engineering Kit",
+      "dataSummary": "Digital deliverables contain zero telemetry or phone-home scripts. Checkout and download delivery are processed via our third-party storefront partner.",
+      "privacySections": [
+        {
+          "heading": "1. Zero Telemetry in Blueprints & Configs",
+          "paragraphs": [
+            "All PDFs, reference posters, spreadsheets, and Docker/Tailscale configuration templates included in Local AI Homelab Kits are 100% static and self-contained. They include zero tracking pixels, telemetry beacons, or remote phone-home code."
+          ]
+        },
+        {
+          "heading": "2. Purchase & Email Delivery",
+          "paragraphs": [
+            "Order checkout, tax collection, and digital download delivery are handled by our merchant-of-record storefront partner (LemonSqueezy or Gumroad). Hathcock Labs receives only your name and email address to provide product updates and customer support."
+          ]
+        }
+      ],
+      "termsSections": [
+        {
+          "heading": "1. Digital License Scope",
+          "paragraphs": [
+            "Each purchase grants a non-exclusive, perpetual license for personal or single-organization internal engineering use. Reselling, redistributing, or republishing the field manual, posters, or templates as your own product is prohibited."
+          ]
+        },
+        {
+          "heading": "2. Self-Hosted Infrastructure Responsibility",
+          "paragraphs": [
+            "Hardware specifications, quantization benchmarks, and container configs are provided as engineering references. You are solely responsible for securing, backing up, and validating configurations on your own hardware and networks."
+          ]
+        },
+        {
+          "heading": "3. Refund Policy",
+          "paragraphs": [
+            "Because digital kits are delivered immediately, refunds are handled on a case-by-case basis within 14 days if a file is corrupted or materially does not match its description. Email james@hathcocklabs.io with your receipt."
+          ]
+        }
+      ],
+      "supportIntro": "Need a fresh download link, invoice receipt, or team licensing for Local AI Homelab Kits? Email us directly.",
+      "supportEmail": "james@hathcocklabs.io",
+      "responseSla": "Within 1 business day",
+      "faqs": [
+        {
+          "question": "Are the hardware BOMs locked to one vendor?",
+          "answer": "No. The 3-tier hardware blueprints cover Apple Silicon unified memory, Linux NVIDIA/Optane nodes, and hybrid homelab setups."
+        },
+        {
+          "question": "Can I use the blueprints for my company's internal IT team?",
+          "answer": "Yes — single-organization internal deployment is covered. Contact james@hathcocklabs.io if you need multi-client MSP licensing."
+        }
+      ]
+    }
   }
 ]

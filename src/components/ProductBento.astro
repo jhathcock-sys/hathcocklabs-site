@@ -24,11 +24,11 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
       {apps.map(({ data }) => (
         <article
           class:list={[
-            'surface-card group flex flex-col justify-between p-6 sm:p-7',
+            'surface-card group flex flex-col justify-between overflow-hidden p-6 sm:p-7',
             data.featured ? 'lg:col-span-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8' : 'lg:col-span-6',
           ]}
         >
-          <div class:list={['flex flex-col', data.featured ? 'lg:col-span-7' : '']}>
+          <div class:list={['flex flex-col', data.featured ? 'lg:col-span-6' : '']}>
             <div class="mb-4 flex flex-wrap items-center gap-2.5">
               <span class="font-mono text-[0.7rem] uppercase tracking-widest text-[var(--copper)]">
                 {data.category}
@@ -59,7 +59,7 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
               ))}
             </div>
 
-            <div class="mt-auto">
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
               <a
                 href={`/apps/${data.slug}`}
                 class="inline-flex items-center gap-1.5 font-[var(--font-head)] text-sm font-semibold text-[var(--copper)] no-underline transition-colors group-hover:text-[var(--copper-bright)]"
@@ -67,10 +67,30 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
                 Explore {data.name}
                 <Icon name="arrow-up-right" size={16} class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
+
+              <div class="flex items-center gap-3 font-mono text-[0.68rem] text-[var(--fg-muted)]">
+                <a href={`/apps/${data.slug}/privacy`} class="no-underline hover:text-[var(--copper)]">Privacy</a>
+                <a href={`/apps/${data.slug}/support`} class="no-underline hover:text-[var(--copper)]">Support</a>
+              </div>
             </div>
           </div>
 
-          <div class:list={['mt-6', data.featured ? 'lg:col-span-5 lg:mt-0' : '']}>
+          <div class:list={['mt-6 flex flex-col gap-4', data.featured ? 'lg:col-span-6 lg:mt-0' : '']}>
+            <a
+              href={`/apps/${data.slug}`}
+              class="block overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-recess)]"
+              transition:name={`app-hero-${data.slug}`}
+            >
+              <img
+                src={data.heroImage}
+                alt={data.heroAlt}
+                width="1600"
+                height="900"
+                loading={data.featured ? 'eager' : 'lazy'}
+                decoding="async"
+                class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </a>
             <ProductPreview type={data.previewType} />
           </div>
         </article>

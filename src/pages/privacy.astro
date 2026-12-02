@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — Hathcock Labs"
+  description="Website privacy policy for hathcocklabs.io — zero tracking cookies, Cloudflare edge delivery, and direct contact inquiry handling."
+  canonicalPath="/privacy"
+>
+  <Navbar />
+  <main class="relative z-10 py-14 sm:py-20">
+    <div class="section-container max-w-3xl">
+      <div class="section-kicker">Hathcock Labs · Website Legal</div>
+      <h1 class="mb-3 font-[var(--font-head)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+        Privacy Policy
+      </h1>
+      <p class="mb-10 font-mono text-xs text-[var(--fg-muted)]">
+        Effective Date: December 2, 2026 · hathcocklabs.io
+      </p>
+
+      <div class="space-y-8 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+        <section class="border-t border-[var(--border)] pt-6">
+          <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+            1. Zero Tracking Cookies or Ad Networks
+          </h2>
+          <p>
+            hathcocklabs.io is a static website served via Cloudflare. We do not use advertising pixels, cross-site tracking cookies, or third-party behavioral analytics.
+          </p>
+        </section>
+
+        <section class="border-t border-[var(--border)] pt-6">
+          <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+            2. Contact Form Submissions
+          </h2>
+          <p>
+            When you submit an inquiry via our Contact page, your name, email address, optional organization, and message are transmitted via HTTPS to Web3Forms solely to deliver your inquiry to james@hathcocklabs.io. We never sell or share contact inquiries with third parties.
+          </p>
+        </section>
+
+        <section class="border-t border-[var(--border)] pt-6">
+          <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+            3. Product-Specific Privacy Policies
+          </h2>
+          <ul class="mt-3 list-none space-y-2 font-mono text-xs">
+            <li><a href="/apps/sonoprep/privacy" class="text-[var(--copper)] no-underline hover:underline">SonoPrep Pro Privacy Policy →</a></li>
+            <li><a href="/apps/fairshare/privacy" class="text-[var(--copper)] no-underline hover:underline">FairShare Privacy Policy →</a></li>
+            <li><a href="/apps/local-ai-kits/privacy" class="text-[var(--copper)] no-underline hover:underline">Local AI Homelab Kits Privacy Policy →</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

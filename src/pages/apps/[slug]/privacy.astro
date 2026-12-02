@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { app: entry.data },
+  }));
+}
+
+const { app } = Astro.props;
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${app.name} | Hathcock Labs`}
+  description={`Privacy Policy for ${app.name} by Hathcock Labs. ${app.legal.dataSummary}`}
+  canonicalPath={`/apps/${app.slug}/privacy`}
+>
+  <Navbar />
+  <main class="relative z-10 py-14 sm:py-20">
+    <div class="section-container max-w-3xl">
+      <a
+        href={`/apps/${app.slug}`}
+        class="mb-7 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]"
+      >
+        <Icon name="arrow-left" size={14} />
+        Back to {app.name}
+      </a>
+
+      <div class="section-kicker">Privacy Policy · {app.legal.bundleOrId}</div>
+      <h1 class="mb-3 font-[var(--font-head)] text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+        {app.name} Privacy Policy
+      </h1>
+      <p class="mb-8 font-mono text-xs text-[var(--fg-muted)]">
+        Effective Date: {app.legal.effectiveDate} · Publisher: Hathcock Labs (Dover, DE)
+      </p>
+
+      <div class="mb-10 rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] p-5 text-sm leading-relaxed text-[var(--fg)]">
+        <strong class="font-mono text-xs uppercase tracking-wider text-[var(--copper)]">Summary:</strong>{' '}
+        {app.legal.dataSummary}
+      </div>
+
+      <div class="space-y-8">
+        {app.legal.privacySections.map((section) => (
+          <section class="border-t border-[var(--border)] pt-6">
+            <h2 class="mb-3 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+              {section.heading}
+            </h2>
+            <div class="space-y-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              {section.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="mt-12 flex flex-wrap gap-5 border-t border-[var(--border)] pt-6 font-mono text-xs">
+        <a href={`/apps/${app.slug}/terms`} class="text-[var(--copper)] no-underline hover:underline">
+          Terms of Use →
+        </a>
+        <a href={`/apps/${app.slug}/support`} class="text-[var(--copper)] no-underline hover:underline">
+          App Support →
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+interface Props {
+  size?: number;
+  showSublabel?: boolean;
+}
+
+const { size = 32, showSublabel = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-3">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    width={size}
+    height={size}
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <defs>
+      <linearGradient id="bmCopper" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#E5A26B" />
+        <stop offset="55%" stop-color="#D4884E" />
+        <stop offset="100%" stop-color="#A6612E" />
+      </linearGradient>
+      <linearGradient id="bmChassis" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1C1C21" />
+        <stop offset="100%" stop-color="#0E0E10" />
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bmChassis)" stroke="#2E2E36" stroke-width="2" />
+    <path d="M16 10 H48 L54 16 V48 L48 54 H16 L10 48 V16 Z" stroke="url(#bmCopper)" stroke-opacity="0.38" stroke-width="1.25" />
+    <rect x="17" y="18" width="5.5" height="28" rx="1.25" fill="#F3F1EC" />
+    <rect x="22.5" y="29.5" width="10" height="5" fill="url(#bmCopper)" />
+    <rect x="32.5" y="18" width="5.5" height="28" rx="1.25" fill="#F3F1EC" />
+    <rect x="38" y="40.5" width="9.5" height="5.5" rx="1.25" fill="url(#bmCopper)" />
+    <rect x="43.5" y="18" width="4" height="4" rx="1" fill="url(#bmCopper)" />
+  </svg>
+
+  <span class="flex flex-col leading-none">
+    <span class="font-[var(--font-head)] text-[0.98rem] font-bold tracking-[-0.025em] text-[var(--fg)]">
+      Hathcock Labs
+    </span>
+    {showSublabel && (
+      <span class="mt-0.5 font-mono text-[0.6rem] tracking-[0.22em] text-[var(--copper)]">
+        SOFTWARE STUDIO
+      </span>
+    )}
+  </span>
+</span>
