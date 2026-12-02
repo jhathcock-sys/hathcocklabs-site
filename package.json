@@ -8,9 +8,9 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "preview:cf": "astro build && wrangler pages dev dist",
+    "preview:cf": "astro build && wrangler dev",
     "check": "astro check",
-    "deploy": "astro check && astro build && wrangler pages deploy dist --project-name hathcocklabs-site"
+    "deploy": "astro check && astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",
