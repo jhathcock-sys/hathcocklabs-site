@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+
+const tiers = (await getCollection('pricing')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const hourlyRates = (await getCollection('hourlyRates')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<section id="pricing" class="section-shell">
+  <div class="section-container">
+    <div class="section-label">// Pricing</div>
+    <h2 class="mb-4 font-[var(--font-head)] text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-[-0.02em]">
+      Straightforward pricing.<br />No surprises.
+    </h2>
+    <p class="mb-14 max-w-[520px] text-base leading-relaxed text-[var(--fg-muted)]">
+      Monthly managed services or one-time projects — we work both ways. Every engagement starts with a free consultation.
+    </p>
+
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+      {tiers.map(({ data }) => (
+        <article
+          class:list={[
+            'relative flex flex-col rounded-[var(--radius)] border p-8 transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_oklch(0_0_0/0.35)]',
+            data.featured
+              ? 'border-[var(--cyan-dim)] bg-[var(--bg-card2)] shadow-[0_0_0_1px_var(--cyan-dim),0_20px_60px_var(--cyan-glow)]'
+              : 'border-[var(--border)] bg-[var(--bg-card)]',
+          ]}
+        >
+          {data.badge && (
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--cyan)] px-3.5 py-1 font-mono text-[0.7rem] font-medium tracking-wider text-[var(--bg)]">
+              {data.badge}
+            </div>
+          )}
+
+          <div class="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--cyan)]">
+            {data.tierLabel}
+          </div>
+          <h3 class="mb-1.5 font-[var(--font-head)] text-2xl font-bold">{data.name}</h3>
+          <p class="mb-6 text-sm leading-relaxed text-[var(--fg-muted)]">{data.description}</p>
+
+          <div class="mb-1 flex items-baseline gap-1.5">
+            <span class="font-[var(--font-head)] text-4xl font-bold leading-none text-[var(--fg)]">
+              {data.priceAmount}
+            </span>
+            {data.pricePeriod && (
+              <span class="text-sm text-[var(--fg-muted)]">{data.pricePeriod}</span>
+            )}
+          </div>
+          <div class="mb-7 font-mono text-xs text-[var(--fg-muted)]">{data.priceNote}</div>
+
+          <hr class="mb-6 border-0 border-t border-[var(--border)]" />
+
+          <ul class="mb-8 flex flex-1 list-none flex-col gap-2.5">
+            {data.features.map((feat) => (
+              <li class="flex items-start gap-2.5 text-sm leading-snug text-[var(--fg-muted)]">
+                <Icon name="check" size={15} class="mt-0.5 shrink-0 text-[var(--cyan)]" />
+                {feat.emphasis ? (
+                  <strong class="text-[var(--fg)]">{feat.text}</strong>
+                ) : (
+                  <span>{feat.text}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#contact"
+            class:list={[
+              'mt-auto block rounded-lg px-6 py-3 text-center font-[var(--font-head)] text-sm font-semibold no-underline transition-all duration-200',
+              data.ctaStyle === 'primary'
+                ? 'bg-[var(--cyan)] text-[var(--bg)] hover:-translate-y-0.5 hover:bg-[var(--cyan-bright)] hover:shadow-[0_6px_20px_var(--cyan-glow)]'
+                : 'border border-[var(--border)] bg-transparent text-[var(--fg)] hover:border-[var(--cyan-dim)] hover:text-[var(--cyan)]',
+            ]}
+          >
+            {data.ctaLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-card)] px-6 py-8 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
+      <div class="col-span-full mb-1">
+        <p class="font-[var(--font-head)] text-base font-semibold">
+          Need a one-time project or hourly support?
+        </p>
+        <p class="mt-1 text-sm text-[var(--fg-muted)]">We do those too. No retainer required.</p>
+      </div>
+
+      {hourlyRates.map(({ data }) => (
+        <div class="text-center">
+          <div class="mb-1.5 font-[var(--font-head)] text-2xl font-bold leading-none text-[var(--cyan)]">
+            {data.rate}
+          </div>
+          <div class="mb-1 text-sm font-medium text-[var(--fg)]">{data.label}</div>
+          <div class="text-xs text-[var(--fg-muted)]">{data.note}</div>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-8 text-center text-sm text-[var(--fg-muted)]">
+      All plans include a <strong class="text-[var(--fg)]">free initial consultation</strong>.
+      One-time projects available with no ongoing commitment.{' '}
+      <a href="#contact" class="text-[var(--cyan)] no-underline hover:underline">Contact us</a> to discuss your situation.
+    </p>
+  </div>
+</section>

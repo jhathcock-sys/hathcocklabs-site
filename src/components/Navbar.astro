@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+
+const navLinks = [
+  { href: '#services', label: 'Services' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#about', label: 'About' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[oklch(0.10_0.015_240/0.85)] backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-[1100px] items-center justify-between px-6 sm:px-8" aria-label="Primary">
+    <a href="#hero" class="flex items-center gap-2 no-underline">
+      <img src="/logo.svg" alt="Hathcock Labs" height="40" class="block h-10 w-auto" />
+    </a>
+
+    <ul class="hidden list-none items-center gap-8 md:flex">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="text-sm font-medium text-[var(--fg-muted)] no-underline transition-colors duration-200 hover:text-[var(--cyan)]"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href="#contact"
+          class="rounded-lg bg-[var(--cyan)] px-4 py-2 text-sm font-semibold text-[var(--bg)] no-underline transition-opacity duration-200 hover:opacity-85"
+        >
+          Get Started
+        </a>
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Toggle navigation menu"
+      class="inline-flex items-center justify-center rounded-lg border border-[var(--border)] p-2 text-[var(--fg)] transition-colors hover:border-[var(--cyan-dim)] hover:text-[var(--cyan)] md:hidden"
+    >
+      <span id="mobile-menu-icon-open"><Icon name="menu" size={20} /></span>
+      <span id="mobile-menu-icon-close" class="hidden"><Icon name="x" size={20} /></span>
+    </button>
+  </nav>
+
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-[var(--border)] bg-[var(--bg)] px-6 py-4 md:hidden"
+  >
+    <ul class="flex list-none flex-col gap-3">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class="block rounded-md px-2 py-2 text-sm font-medium text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-1">
+        <a
+          href="#contact"
+          data-mobile-nav-link
+          class="block rounded-lg bg-[var(--cyan)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--bg)] no-underline"
+        >
+          Get Started
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = document.getElementById('mobile-menu-icon-open');
+  const closeIcon = document.getElementById('mobile-menu-icon-close');
+
+  const setOpen = (isOpen: boolean) => {
+    if (!toggleBtn || !drawer || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    drawer.classList.toggle('hidden', !isOpen);
+    openIcon.classList.toggle('hidden', isOpen);
+    closeIcon.classList.toggle('hidden', !isOpen);
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setOpen(!currentlyOpen);
+  });
+
+  document.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+    el.addEventListener('click', () => setOpen(false));
+  });
+</script>

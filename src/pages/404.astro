@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Page Not Found | Hathcock Labs" canonicalPath="/404">
+  <main class="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
+    <div class="section-label">// 404</div>
+    <h1 class="mb-4 font-[var(--font-head)] text-4xl font-bold tracking-tight sm:text-5xl">
+      Route not found
+    </h1>
+    <p class="mb-8 max-w-md text-sm text-[var(--fg-muted)]">
+      The page you requested does not exist on hathcocklabs.io.
+    </p>
+    <a href="/" class="btn-primary">Return Home</a>
+  </main>
+</BaseLayout>

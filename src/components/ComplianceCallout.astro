@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+
+const frameworks = ['PCI DSS', 'HIPAA'];
+const industries = [
+  'Medical & Dental',
+  'Retail & POS Systems',
+  'Legal & Financial',
+  'Schools & Education',
+  'Municipalities & Government',
+  'Nonprofits',
+  'Small & Mid-Size Business',
+];
+---
+
+<section id="compliance" class="relative z-10 border-t border-[var(--border)] py-16">
+  <div class="section-container">
+    <div class="grid grid-cols-1 items-center gap-8 rounded-[var(--radius)] border border-[var(--cyan-dim)] bg-[var(--cyan-glow)] p-7 sm:p-10 md:grid-cols-[1fr_auto]">
+      <div>
+        <div class="section-label mb-2">// Compliance &amp; Regulated Industries</div>
+        <h3 class="mb-2.5 font-[var(--font-head)] text-2xl font-bold">
+          Handle sensitive data? We've got you covered.
+        </h3>
+        <p class="max-w-[560px] text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+          Fully versed in <strong class="text-[var(--fg)]">PCI DSS</strong> and{' '}
+          <strong class="text-[var(--fg)]">HIPAA compliance</strong>.
+          Medical offices, dental practices, retail, legal, and financial businesses — we understand
+          the regulatory environment and build technology that meets it, not fights it.
+        </p>
+      </div>
+
+      <div class="flex flex-row flex-wrap gap-3 md:min-w-[160px] md:flex-col">
+        {frameworks.map((fw) => (
+          <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5">
+            <Icon name="shield-check" size={18} class="shrink-0 text-[var(--cyan)]" />
+            <span class="font-[var(--font-head)] text-sm font-semibold">{fw}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+      {industries.map((industry) => (
+        <span class="rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-4 py-1.5 font-mono text-xs text-[var(--fg-muted)]">
+          {industry}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

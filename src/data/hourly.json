@@ -1,0 +1,30 @@
+[
+  {
+    "id": "standard-it",
+    "order": 1,
+    "rate": "$150/hr",
+    "label": "Standard IT Support",
+    "note": "Networking, servers, M365, helpdesk"
+  },
+  {
+    "id": "cloud-infra",
+    "order": 2,
+    "rate": "$175/hr",
+    "label": "Cloud & Infrastructure",
+    "note": "Azure migrations, DR planning, security"
+  },
+  {
+    "id": "compliance",
+    "order": 3,
+    "rate": "$200/hr",
+    "label": "Compliance Consulting",
+    "note": "HIPAA audits, PCI DSS, policy frameworks"
+  },
+  {
+    "id": "ai-consulting",
+    "order": 4,
+    "rate": "$225/hr",
+    "label": "AI Consulting",
+    "note": "Local LLM deployment, automation, agents"
+  }
+]

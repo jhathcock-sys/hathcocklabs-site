@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+
+const stats = [
+  { value: '20+', label: 'Years Experience' },
+  { value: '0', label: 'Unhappy Clients' },
+  { value: 'PCI & HIPAA', label: 'Compliant' },
+];
+---
+
+<section id="hero" class="relative z-10 flex min-h-screen items-center pt-16">
+  <div class="mx-auto max-w-[800px] px-6 pb-16 pt-24 text-center sm:px-8">
+    <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--cyan-dim)] bg-[var(--cyan-glow)] px-3.5 py-1 font-mono text-xs tracking-wider text-[var(--cyan)]">
+      <span class="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--cyan)]"></span>
+      Now serving Dover, DE &amp; surrounding areas
+    </div>
+
+    <h1 class="mb-6 font-[var(--font-head)] text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.1] tracking-[-0.02em]">
+      AI Consulting.<br />
+      <span class="text-[var(--cyan)]">Local. Private.</span><br />
+      Actually Intelligent.
+    </h1>
+
+    <p class="mx-auto mb-10 max-w-[560px] text-lg leading-relaxed text-[var(--fg-muted)]">
+      Dover's only AI-focused technology consultant — HIPAA &amp; PCI compliant,
+      backed by 20+ years of enterprise experience, and the only person in Kent County
+      deploying AI on your hardware so your data never leaves the building.
+      No Wilmington office. No Philly firm. Just someone local who actually shows up.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#contact" class="btn-primary">
+        <Icon name="zap" size={18} />
+        Get Started
+      </a>
+      <a href="#services" class="btn-ghost">
+        See Our Services
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="mt-16 flex flex-wrap justify-center gap-8 sm:gap-12">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <div class="font-[var(--font-head)] text-3xl font-bold text-[var(--cyan)]">{stat.value}</div>
+          <div class="mt-1 text-xs uppercase tracking-widest text-[var(--fg-muted)]">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

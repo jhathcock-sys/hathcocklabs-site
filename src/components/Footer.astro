@@ -1,0 +1,29 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-10 border-t border-[var(--border)] px-6 py-10 sm:px-8">
+  <div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+    <a href="#hero" class="no-underline">
+      <img src="/logo.svg" alt="Hathcock Labs" height="32" class="block h-8 w-auto" />
+    </a>
+    <p class="text-xs text-[var(--fg-muted)]">&copy; {year} Hathcock Labs · Dover, Delaware</p>
+    <ul class="flex list-none gap-6">
+      <li>
+        <a href="#services" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]">
+          Services
+        </a>
+      </li>
+      <li>
+        <a href="#about" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]">
+          About
+        </a>
+      </li>
+      <li>
+        <a href="#contact" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]">
+          Contact
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>

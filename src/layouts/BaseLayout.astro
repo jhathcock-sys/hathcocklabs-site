@@ -1,0 +1,75 @@
+---
+import '../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = 'Hathcock Labs — AI & Technology Consulting | Dover, DE',
+  description = 'Dover, Delaware AI and technology consulting. On-premise local LLM deployment, HIPAA & PCI DSS compliance, Azure/M365 infrastructure, and managed IT backed by 20+ years of enterprise experience.',
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalURL = new URL(canonicalPath, Astro.site ?? 'https://hathcocklabs.io');
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Hathcock Labs',
+  url: 'https://hathcocklabs.io',
+  email: 'james@hathcocklabs.io',
+  description,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Kent County, Delaware',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dover',
+    addressRegion: 'DE',
+    addressCountry: 'US',
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'James Hathcock',
+    jobTitle: 'Founder & Principal Systems Engineer',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

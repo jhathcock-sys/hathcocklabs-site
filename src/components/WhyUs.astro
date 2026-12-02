@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+const pillars: Array<{ icon: IconName; title: string; body: string }> = [
+  {
+    icon: 'map-pin',
+    title: 'Dover Local. Not Wilmington. Not Philly.',
+    body: 'Every other IT firm "serving Dover" is based in Wilmington or Pennsylvania. We\'re actually here — same community, same zip code, on-site when it matters.',
+  },
+  {
+    icon: 'shield',
+    title: 'Your Data Never Leaves the Building',
+    body: 'We deploy AI on your hardware. No sending customer records, financials, or patient data to OpenAI, Google, or anyone else. Private by design, compliant by default.',
+  },
+  {
+    icon: 'trending-up',
+    title: 'Numbers That Speak for Themselves',
+    body: "18% cost reduction. 99.9%+ uptime. 40% fewer audit findings. 0 unhappy clients across 20 managed accounts. This isn't theory — it's a track record.",
+  },
+];
+---
+
+<section id="why" class="section-shell">
+  <div class="section-container">
+    <div class="section-label">// Why Hathcock Labs</div>
+    <h2 class="mb-4 font-[var(--font-head)] text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-[-0.02em]">
+      Technology that actually works<br />for your business
+    </h2>
+    <p class="mb-14 max-w-[520px] text-base leading-relaxed text-[var(--fg-muted)]">
+      Most AI consultants are remote, expensive, and push cloud-only solutions.
+      We're different — we're local, we deploy on your hardware, and your data stays yours.
+    </p>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {pillars.map((item) => (
+        <article class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-card)] p-7 transition-all duration-250 hover:-translate-y-0.5 hover:border-[var(--cyan-dim)] hover:bg-[var(--bg-card2)] hover:shadow-[0_12px_32px_oklch(0_0_0/0.3)]">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--cyan-dim)] bg-[var(--cyan-glow)] text-[var(--cyan)]">
+            <Icon name={item.icon} size={20} />
+          </div>
+          <h3 class="mb-2 font-[var(--font-head)] text-base font-semibold">{item.title}</h3>
+          <p class="text-sm leading-relaxed text-[var(--fg-muted)]">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
