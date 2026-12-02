@@ -46,7 +46,7 @@ const { app } = Astro.props;
             height="900"
             loading="eager"
             decoding="async"
-            class="aspect-video max-h-[460px] w-full object-cover"
+            class="aspect-video max-h-[520px] w-full object-cover object-top"
           />
         </div>
 
@@ -61,12 +61,23 @@ const { app } = Astro.props;
               </span>
             </div>
 
-            <h1
-              class="mb-4 font-[var(--font-head)] text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.03em]"
-              transition:name={`app-title-${app.slug}`}
-            >
-              {app.name}
-            </h1>
+            <div class="mb-4 flex items-center gap-4">
+              {app.appIcon && (
+                <img
+                  src={app.appIcon}
+                  alt={`${app.name} app icon`}
+                  width="56"
+                  height="56"
+                  class="h-14 w-14 shrink-0 rounded-2xl border border-[var(--border)] object-cover shadow-lg"
+                />
+              )}
+              <h1
+                class="font-[var(--font-head)] text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.03em]"
+                transition:name={`app-title-${app.slug}`}
+              >
+                {app.name}
+              </h1>
+            </div>
 
             <p class="mb-6 text-lg leading-relaxed text-[var(--fg-muted)]">
               {app.tagline}
@@ -122,6 +133,40 @@ const { app } = Astro.props;
         </div>
       </div>
     </section>
+
+    {app.gallery && app.gallery.length > 0 && (
+      <section class="section-shell">
+        <div class="section-container">
+          <div class="mb-10">
+            <div class="section-kicker">Inside {app.name}</div>
+            <h2 class="font-[var(--font-head)] text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+              Live application screens.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {app.gallery.map((shot) => (
+              <figure class="surface-card overflow-hidden p-3">
+                <div class="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-recess)]">
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-video w-full object-cover object-top"
+                  />
+                </div>
+                <figcaption class="px-2 pb-1 pt-3 font-mono text-xs text-[var(--fg-muted)]">
+                  {shot.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="section-shell">
       <div class="section-container">

@@ -40,12 +40,23 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
               </span>
             </div>
 
-            <h3
-              class="mb-2.5 font-[var(--font-head)] text-2xl font-bold tracking-[-0.02em] text-[var(--fg)]"
-              transition:name={`app-title-${data.slug}`}
-            >
-              {data.name}
-            </h3>
+            <div class="mb-2.5 flex items-center gap-3">
+              {data.appIcon && (
+                <img
+                  src={data.appIcon}
+                  alt={`${data.name} icon`}
+                  width="36"
+                  height="36"
+                  class="h-9 w-9 shrink-0 rounded-lg border border-[var(--border)] object-cover"
+                />
+              )}
+              <h3
+                class="font-[var(--font-head)] text-2xl font-bold tracking-[-0.02em] text-[var(--fg)]"
+                transition:name={`app-title-${data.slug}`}
+              >
+                {data.name}
+              </h3>
+            </div>
 
             <p class="mb-5 text-sm leading-relaxed text-[var(--fg-muted)]">
               {data.summary}
@@ -88,7 +99,7 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
                 height="900"
                 loading={data.featured ? 'eager' : 'lazy'}
                 decoding="async"
-                class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                class="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </a>
             <ProductPreview type={data.previewType} />

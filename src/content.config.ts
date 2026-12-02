@@ -51,6 +51,16 @@ const apps = defineCollection({
     featured: z.boolean().default(false),
     heroImage: z.string(),
     heroAlt: z.string(),
+    appIcon: z.string().optional(),
+    gallery: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string(),
+        })
+      )
+      .optional(),
     previewType: z.enum(['sonoprep', 'fairshare', 'local-ai']),
     summary: z.string(),
     problem: z.string(),

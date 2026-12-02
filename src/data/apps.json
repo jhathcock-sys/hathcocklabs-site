@@ -10,7 +10,30 @@
     "status": "In Active Development",
     "featured": true,
     "heroImage": "/images/apps/sonoprep.webp",
-    "heroAlt": "SonoPrep Pro running on a dark titanium iPhone showing a brushed-copper vascular Doppler spectral waveform",
+    "heroAlt": "SonoPrep Pro live Interactive Doppler Waveform Simulator showing triphasic arterial flow, 60 degree gate angle, and real-time velocity readouts",
+    "appIcon": "/images/apps/sonoprep-icon.webp",
+    "gallery": [
+      {
+        "src": "/images/apps/sonoprep-dashboard.webp",
+        "alt": "SonoPrep Pro ARDMS Readiness Dashboard showing 588/700 scaled score ring and 30-day sprint planner",
+        "caption": "ARDMS Scaled Readiness (588/700) & 30-Day Board Sprint"
+      },
+      {
+        "src": "/images/apps/sonoprep.webp",
+        "alt": "SonoPrep Pro Interactive Doppler Waveform Simulator with triphasic arterial waveform and audio synthesizer",
+        "caption": "Real-Time Doppler Waveform & Web Audio Synthesizer"
+      },
+      {
+        "src": "/images/apps/sonoprep-hotspot.webp",
+        "alt": "SonoPrep Pro Vascular Anatomy Hotspot Trainer highlighting the Middle Cerebral Artery on the Circle of Willis",
+        "caption": "Interactive Vascular Anatomy Hotspot Trainer (Circle of Willis)"
+      },
+      {
+        "src": "/images/apps/sonoprep-cheatsheet.webp",
+        "alt": "SonoPrep Pro printable SRU Carotid Stenosis Velocity Criteria and TCD depth reference sheet",
+        "caption": "Printable SRU Carotid Stenosis & TCD Reference Sheets"
+      }
+    ],
     "previewType": "sonoprep",
     "summary": "A multi-sensory vascular sonography exam engine built for ARDMS RVT and SPI candidates — combining real-time Web Audio Doppler synthesis, SRU diagnostic criteria calculators, SuperMemo SM-2 flashcards, and a full 170-question timed mock exam with zero cloud lock-in.",
     "problem": "Most medical board prep apps are glorified static PDF quiz banks wrapped in aggressive subscriptions and cloud trackers. Vascular sonography is visual, acoustic, and hemodynamic — studying for it should behave like an ultrasound console, not a web form.",
@@ -137,6 +160,7 @@
     "featured": false,
     "heroImage": "/images/apps/fairshare.webp",
     "heroAlt": "Precision-machined matte obsidian and brushed copper balance beam sculpture representing EF1 fairness",
+    "appIcon": "/images/apps/fairshare-icon.webp",
     "previewType": "fairshare",
     "summary": "The first commercial implementation of the EF1 (Envy-Free up to 1 good) fairness algorithm for shared households. FairShare splits chores and expenses via Discord slash commands with an invisible-work Balance Score — no extra app downloads or accounts.",
     "problem": "Research shows 67% of roommates argue about chores. Expense apps split money without touching labor; calendar apps assign tasks without math. FairShare solves both with provable fairness inside the chat room households already use.",
