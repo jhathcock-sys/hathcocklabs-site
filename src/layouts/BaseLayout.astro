@@ -90,5 +90,34 @@ const allSchemas = [orgSchema, ...extraSchemas];
   </head>
   <body>
     <slot />
+    <script>
+      const initReveals = () => {
+        const nodes = document.querySelectorAll('[data-reveal]');
+        if (!nodes.length) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+          nodes.forEach((n) => n.classList.add('is-visible'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        nodes.forEach((n, idx) => {
+          const el = n as HTMLElement;
+          el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
+          io.observe(el);
+        });
+      };
+
+      initReveals();
+      document.addEventListener('astro:after-swap', initReveals);
+    </script>
   </body>
 </html>

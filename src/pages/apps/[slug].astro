@@ -106,13 +106,33 @@ const softwareSchema = {
             </p>
 
             <div class="flex flex-wrap gap-3">
-              <a
-                href={`/contact?topic=${encodeURIComponent(app.ctaTopic)}`}
-                class="btn-primary"
-              >
-                {app.ctaLabel}
-                <Icon name="arrow-right" size={16} />
-              </a>
+              {app.liveUrl ? (
+                <>
+                  <a
+                    href={app.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary"
+                  >
+                    {app.liveLabel ?? 'Launch Live App'}
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                  <a
+                    href={`/contact?topic=${encodeURIComponent(app.ctaTopic)}`}
+                    class="btn-ghost"
+                  >
+                    {app.ctaLabel}
+                  </a>
+                </>
+              ) : (
+                <a
+                  href={`/contact?topic=${encodeURIComponent(app.ctaTopic)}`}
+                  class="btn-primary"
+                >
+                  {app.ctaLabel}
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              )}
               <a href={`/apps/${app.slug}/support`} class="btn-ghost">
                 Support &amp; FAQ
               </a>
@@ -197,7 +217,7 @@ const softwareSchema = {
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
           {app.highlights.map((item, idx) => (
-            <article class="surface-card p-7">
+            <article class="surface-card p-7" data-reveal>
               <div class="mb-3 font-mono text-xs text-[var(--copper)]">
                 0{idx + 1}
               </div>
@@ -210,6 +230,61 @@ const softwareSchema = {
         </div>
       </div>
     </section>
+
+    {app.comparison && (
+      <section class="section-shell">
+        <div class="section-container" data-reveal>
+          <div class="mb-10 max-w-2xl">
+            <div class="section-kicker">Competitive Comparison</div>
+            <h2 class="mb-3 font-[var(--font-head)] text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+              {app.comparison.heading}
+            </h2>
+            <p class="text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              {app.comparison.subheading}
+            </p>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
+            <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--bg-recess)] font-mono text-xs uppercase tracking-wider">
+                  <th class="px-5 py-4 text-[var(--fg-muted)]">Capability</th>
+                  {app.comparison.columns.map((col, idx) => (
+                    <th
+                      class:list={[
+                        'px-5 py-4',
+                        idx === 0 ? 'text-[var(--copper)]' : 'text-[var(--fg-muted)]',
+                      ]}
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                {app.comparison.rows.map((row) => (
+                  <tr class="transition-colors hover:bg-[var(--bg-card2)]">
+                    <td class="px-5 py-4 font-medium text-[var(--fg)]">{row.feature}</td>
+                    {row.values.map((val, idx) => (
+                      <td
+                        class:list={[
+                          'px-5 py-4 text-xs sm:text-sm',
+                          idx === 0
+                            ? 'font-semibold text-[var(--fg)] bg-[var(--copper-glow)]'
+                            : 'text-[var(--fg-muted)]',
+                        ]}
+                      >
+                        {val}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    )}
   </main>
   <Footer />
 </BaseLayout>

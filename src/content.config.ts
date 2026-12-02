@@ -79,6 +79,21 @@ const apps = defineCollection({
     tags: z.array(z.string()).min(1),
     ctaLabel: z.string(),
     ctaTopic: z.string(),
+    liveUrl: z.string().url().optional(),
+    liveLabel: z.string().optional(),
+    comparison: z
+      .object({
+        heading: z.string(),
+        subheading: z.string(),
+        columns: z.array(z.string()).min(2),
+        rows: z.array(
+          z.object({
+            feature: z.string(),
+            values: z.array(z.string()).min(2),
+          })
+        ),
+      })
+      .optional(),
     legal: z.object({
       effectiveDate: z.string(),
       bundleOrId: z.string(),

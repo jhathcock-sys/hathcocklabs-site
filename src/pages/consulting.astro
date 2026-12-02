@@ -12,10 +12,37 @@ const capabilities = (await getCollection('capabilities')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
+const engagementShapes = [
+  {
+    code: '01 / FIXED-FEE AUDIT',
+    title: 'Shadow-AI & Architecture Audit',
+    timeline: '1–2 Weeks',
+    description:
+      'Pinpoint where staff are leaking sensitive data into public AI tools, audit HIPAA/PCI & M365 exposure, and deliver a concrete on-premise roadmap.',
+    deliverables: ['Shadow-AI risk map', 'Hardware & VRAM sizing BOM', 'Prioritized security remediation plan'],
+  },
+  {
+    code: '02 / TURNKEY BUILD',
+    title: 'On-Premise Local AI Deployment',
+    timeline: '2–4 Weeks',
+    description:
+      'End-to-end hardware specification, private LLM & document pipeline installation, zero-trust Tailscale/network isolation, and staff handoff.',
+    deliverables: ['Private LLM on your hardware', 'Zero external data egress', 'Documented runbooks & training'],
+  },
+  {
+    code: '03 / ADVISORY',
+    title: 'Fractional Security & Systems Advisory',
+    timeline: 'Ongoing · Custom Scope',
+    description:
+      'Direct principal-engineer oversight for Dover & Kent County leadership teams — audit prep, DR drills, Azure/M365 governance, and vendor review.',
+    deliverables: ['Direct senior engineer access', 'Quarterly DR & audit readiness', 'Plain-language executive briefings'],
+  },
+];
+
 const consultingSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Hathcock Labs — AI & Infrastructure Consulting',
+  name: 'Hathcock Labs — Private AI & Infrastructure Consulting',
   url: 'https://hathcocklabs.io/consulting',
   email: 'james@hathcocklabs.io',
   areaServed: [
@@ -34,8 +61,8 @@ const consultingSchema = {
 ---
 
 <BaseLayout
-  title="Consulting & Infrastructure Advisory — Hathcock Labs"
-  description="Selective on-premise local AI deployment, HIPAA & PCI DSS architecture, Microsoft Azure/M365 engineering, and disaster recovery consulting in Dover, Delaware."
+  title="Private AI & Infrastructure Consulting — Hathcock Labs | Dover, DE"
+  description="Stop shadow-AI data leaks. On-premise local LLM deployment, HIPAA & PCI DSS architecture, Azure/M365 hardening, and DR engineering in Dover, Delaware."
   canonicalPath="/consulting"
   jsonLd={consultingSchema}
 >
@@ -44,12 +71,13 @@ const consultingSchema = {
     <section class="py-16 sm:py-24">
       <div class="section-container">
         <div class="max-w-3xl">
-          <div class="section-kicker">Selective Consulting · Dover, DE</div>
-          <h1 class="mb-5 font-[var(--font-head)] text-[clamp(2.25rem,5vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em]">
-            On-premise AI &amp; resilient systems — <span class="text-[var(--copper)]">custom scoped.</span>
+          <div class="section-kicker">Selective Consulting · Dover &amp; Kent County, DE</div>
+          <h1 class="mb-5 font-[var(--font-head)] text-[clamp(2.25rem,5vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em]">
+            Stop shadow-AI leaks.<br />
+            Run private AI <span class="text-[var(--copper)]">on your hardware.</span>
           </h1>
           <p class="mb-8 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
-            No Wilmington agency layers, no bloated retainer tiers. We partner directly with leadership teams in Dover, Kent County, and regulated industries to deploy private AI, harden infrastructure, and pass audits cleanly.
+            Regional MSPs keep printers running and resell cloud subscriptions. Hathcock Labs deploys private, on-premise AI and hardened HIPAA/PCI infrastructure directly in your building — so staff stop pasting patient, legal, or financial records into public chatbots.
           </p>
           <div class="flex flex-wrap gap-3.5">
             <a href="/contact?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
@@ -66,6 +94,47 @@ const consultingSchema = {
 
     <section class="section-shell">
       <div class="section-container">
+        <div class="mb-12 max-w-2xl">
+          <div class="section-kicker">Typical Engagement Shapes</div>
+          <h2 class="mb-3 font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+            Clear scope. Zero commodity MSP bloat.
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+            Every engagement is custom-scoped after a free initial technical review — structured around concrete deliverables, never padded per-seat retainers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {engagementShapes.map((eng) => (
+            <article class="surface-card flex flex-col p-7" data-reveal>
+              <div class="mb-3 flex items-center justify-between font-mono text-[0.68rem]">
+                <span class="tracking-widest text-[var(--copper)]">{eng.code}</span>
+                <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-0.5 text-[var(--fg-muted)]">
+                  {eng.timeline}
+                </span>
+              </div>
+              <h3 class="mb-2.5 font-[var(--font-head)] text-xl font-bold text-[var(--fg)]">
+                {eng.title}
+              </h3>
+              <p class="mb-6 text-sm leading-relaxed text-[var(--fg-muted)]">
+                {eng.description}
+              </p>
+              <ul class="mt-auto space-y-2 border-t border-[var(--border)] pt-5 text-xs text-[var(--fg-muted)]">
+                {eng.deliverables.map((item) => (
+                  <li class="flex items-center gap-2">
+                    <Icon name="check" size={14} class="shrink-0 text-[var(--copper)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell">
+      <div class="section-container">
         <div class="mb-12 max-w-xl">
           <div class="section-kicker">Practice Areas</div>
           <h2 class="font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
@@ -75,7 +144,7 @@ const consultingSchema = {
 
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map(({ data }) => (
-            <article class="surface-card flex flex-col p-7">
+            <article class="surface-card flex flex-col p-7" data-reveal>
               <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
                 <Icon name={data.icon} size={20} />
               </div>
@@ -104,15 +173,15 @@ const consultingSchema = {
 
     <section class="section-shell">
       <div class="section-container text-center">
-        <div class="mx-auto max-w-xl">
-          <div class="section-kicker">Custom Scoping</div>
+        <div class="mx-auto max-w-xl" data-reveal>
+          <div class="section-kicker">Start With a Technical Review</div>
           <h2 class="mb-4 font-[var(--font-head)] text-3xl font-bold tracking-[-0.025em]">
-            Every environment is different.
+            Talk directly to the engineer doing the work.
           </h2>
           <p class="mb-8 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
-            We scope fixed-fee architecture projects and selective advisory engagements directly after a free initial technical review.
+            No sales reps, no tier-one call centers. Schedule a free initial review to scope your private AI or infrastructure build.
           </p>
-          <a href="/contact?topic=Cloud%2C%20Network%20%26%20Security%20Consulting" class="btn-primary">
+          <a href="/contact?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
             Request a Technical Review
             <Icon name="arrow-right" size={16} />
           </a>

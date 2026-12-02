@@ -64,6 +64,17 @@
     "tags": ["iOS Native", "Local-First", "Web Audio DSP", "ARDMS RVT", "SM-2"],
     "ctaLabel": "Request Early Access",
     "ctaTopic": "SonoPrep Pro",
+    "comparison": {
+      "heading": "How SonoPrep Pro compares to legacy ARDMS prep.",
+      "subheading": "Built as a native iOS clinical instrument — without recurring $50–$150/month subscription traps or desktop-only lock-in.",
+      "columns": ["SonoPrep Pro", "Prepry", "URR", "Edelman / Davies"],
+      "rows": [
+        { "feature": "Real-Time Doppler Audio & Waveform Sim", "values": ["Built-in (Web Audio DSP)", "None", "Static images only", "None"] },
+        { "feature": "Interactive SRU / ABI / 2×2 Calculators", "values": ["Built-in", "None", "None", "Textbooks only"] },
+        { "feature": "Native iOS & Offline Local Vault", "values": ["100% Local-First", "Cloud account required", "Desktop web-first", "Desktop / print only"] },
+        { "feature": "Pricing Model", "values": ["Zero SaaS trap", "~$50/mo or $200/yr", "~$100–$150/mo", "$100–$450+ per course"] }
+      ]
+    },
     "legal": {
       "effectiveDate": "December 2, 2026",
       "bundleOrId": "com.hathcocklabs.sonoprep",
@@ -159,7 +170,7 @@
     "status": "Active Build",
     "featured": false,
     "heroImage": "/images/apps/familysplit.webp",
-    "heroAlt": "Precision-machined matte obsidian and brushed copper balance beam representing FamilySplit EF1 household fairness",
+    "heroAlt": "Live FamilySplit web application login screen with Apple, Google, and email sign-in powered by the EF1 fairness algorithm",
     "appIcon": "/images/apps/familysplit-icon.svg",
     "previewType": "familysplit",
     "summary": "FamilySplit (formerly FairShare) brings provable EF1 chore fairness, recurring schedules, Away Mode, shared household bill ledgers, and a COPPA-conscious Kid Kiosk & allowance tracker into one fast installable PWA with optional Discord slash commands.",
@@ -191,6 +202,19 @@
     "tags": ["PWA", "EF1 Algorithm", "Kid Kiosk", "Shared Ledger", "TypeScript"],
     "ctaLabel": "Inquire About FamilySplit",
     "ctaTopic": "FamilySplit",
+    "liveUrl": "https://fairshare-2026.web.app",
+    "liveLabel": "Launch Live App",
+    "comparison": {
+      "heading": "One installable PWA instead of three disconnected apps.",
+      "subheading": "Replace Splitwise's daily caps, Sweepy's chore-only silo, and a $500 proprietary wall screen with a single household OS.",
+      "columns": ["FamilySplit", "Splitwise", "Sweepy", "Skylight Calendar"],
+      "rows": [
+        { "feature": "EF1 Provably Fair Chores + Away Mode", "values": ["Built-in", "None", "Manual / gamified", "Basic checklist"] },
+        { "feature": "Shared Bills & /share Ledger", "values": ["Unlimited", "Daily free caps", "None", "None"] },
+        { "feature": "Wall / Tablet Kiosk Mode", "values": ["Any iPad/tablet (/kiosk)", "None", "None", "$300–$600 hardware + $79/yr"] },
+        { "feature": "Kid Allowance & COPPA Hygiene", "values": ["Parent-controlled", "None", "None", "Paid Plus tier"] }
+      ]
+    },
     "legal": {
       "effectiveDate": "December 2, 2026",
       "bundleOrId": "FamilySplit PWA & Discord Companion",

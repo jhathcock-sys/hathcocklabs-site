@@ -23,6 +23,7 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {apps.map(({ data }) => (
         <article
+          data-reveal
           class:list={[
             'surface-card group flex flex-col justify-between overflow-hidden p-6 sm:p-7',
             data.featured ? 'lg:col-span-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8' : 'lg:col-span-6',
@@ -71,13 +72,26 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
             </div>
 
             <div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
-              <a
-                href={`/apps/${data.slug}`}
-                class="inline-flex items-center gap-1.5 font-[var(--font-head)] text-sm font-semibold text-[var(--copper)] no-underline transition-colors group-hover:text-[var(--copper-bright)]"
-              >
-                Explore {data.name}
-                <Icon name="arrow-up-right" size={16} class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              <div class="flex flex-wrap items-center gap-4">
+                <a
+                  href={`/apps/${data.slug}`}
+                  class="inline-flex items-center gap-1.5 font-[var(--font-head)] text-sm font-semibold text-[var(--copper)] no-underline transition-colors group-hover:text-[var(--copper-bright)]"
+                >
+                  Explore {data.name}
+                  <Icon name="arrow-up-right" size={16} class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                {data.liveUrl && (
+                  <a
+                    href={data.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-md border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-[0.7rem] font-medium text-[var(--copper)] no-underline transition-colors hover:bg-[var(--copper)] hover:text-[var(--bg)]"
+                  >
+                    {data.liveLabel ?? 'Open Live App'}
+                    <Icon name="arrow-up-right" size={12} />
+                  </a>
+                )}
+              </div>
 
               <div class="flex items-center gap-3 font-mono text-[0.68rem] text-[var(--fg-muted)]">
                 <a href={`/apps/${data.slug}/privacy`} class="no-underline hover:text-[var(--copper)]">Privacy</a>
