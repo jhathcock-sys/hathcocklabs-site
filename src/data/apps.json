@@ -7,10 +7,10 @@
     "tagline": "Clinical-grade ARDMS RVT & SPI vascular exam prep engineered for 100% local-first privacy.",
     "category": "Clinical Education",
     "platform": "iOS Native · Local Vault",
-    "status": "In Active Development",
+    "status": "In App Store Review",
     "featured": true,
     "heroImage": "/images/apps/sonoprep.webp",
-    "heroAlt": "SonoPrep Pro live Interactive Doppler Waveform Simulator showing triphasic arterial flow, 60 degree gate angle, and real-time velocity readouts",
+    "heroAlt": "SonoPrep Pro — Master ARDMS RVT & SPI Exams on iOS with 170-question timed mocks, Doppler audio lab, SM-2 flashcards, and SRU/ABI calculators",
     "appIcon": "/images/apps/sonoprep-icon.webp",
     "gallery": [
       {
@@ -19,7 +19,7 @@
         "caption": "ARDMS Scaled Readiness (588/700) & 30-Day Board Sprint"
       },
       {
-        "src": "/images/apps/sonoprep.webp",
+        "src": "/images/apps/sonoprep-doppler.webp",
         "alt": "SonoPrep Pro Interactive Doppler Waveform Simulator with triphasic arterial waveform and audio synthesizer",
         "caption": "Real-Time Doppler Waveform & Web Audio Synthesizer"
       },
@@ -166,107 +166,141 @@
     "name": "FamilySplit",
     "tagline": "Fair household chores, shared bills, kid allowance, and wall-kiosk coordination — built as an installable PWA + Discord companion.",
     "category": "Household OS",
-    "platform": "Installable PWA · Wall Kiosk · Discord",
-    "status": "Active Build",
+    "platform": "iOS Native · Installable PWA · Wall Kiosk",
+    "status": "In App Store Review",
     "featured": false,
     "heroImage": "/images/apps/familysplit.webp",
-    "heroAlt": "Live FamilySplit web application login screen with Apple, Google, and email sign-in powered by the EF1 fairness algorithm",
-    "appIcon": "/images/apps/familysplit-icon.svg",
+    "heroAlt": "FamilySplit — Bills, Chores & Fair Households on iOS with unlimited splits, EF1 fair chores, Kid Tablet Kiosk, and Co-Parent Ledger",
+    "appIcon": "/images/apps/familysplit-icon.webp",
+    "gallery": [
+      {
+        "src": "/images/apps/familysplit-today.webp",
+        "alt": "FamilySplit Today Hub showing daily chores, bills snapshot, groceries, and household pulse",
+        "caption": "Daily Today Hub — Chores, Bills & Household Pulse"
+      },
+      {
+        "src": "/images/apps/familysplit-expenses.webp",
+        "alt": "FamilySplit Shared Finances ledger with split expenses, CSV/PDF export, and net balance tracking",
+        "caption": "Shared Finances — Unlimited Splits & CSV/PDF Ledger"
+      },
+      {
+        "src": "/images/apps/familysplit-chores.webp",
+        "alt": "FamilySplit EF1 Fair Chore Rotation with recurring schedules and Away Mode",
+        "caption": "EF1 Fair Chore Rotation, Recurring Engine & Away Mode"
+      },
+      {
+        "src": "/images/apps/familysplit-ledger.webp",
+        "alt": "FamilySplit Co-Parent & Household Shared Ledger for transparent settlement history",
+        "caption": "Co-Parent & Shared Household Ledger"
+      }
+    ],
     "previewType": "familysplit",
-    "summary": "FamilySplit (formerly FairShare) brings provable EF1 chore fairness, recurring schedules, Away Mode, shared household bill ledgers, and a COPPA-conscious Kid Kiosk & allowance tracker into one fast installable PWA with optional Discord slash commands.",
-    "problem": "Household tools split into disconnected silos: bill-splitting apps ignore chores, chore charts ignore recurring schedules and travel, and family kiosks rarely respect privacy or kid-safe boundaries. FamilySplit unifies the entire household ledger cleanly.",
+    "summary": "FamilySplit (formerly FairShare) brings provable EF1 chore fairness, recurring schedules, Away Mode, unlimited shared bill splits, on-device VisionKit receipt OCR, and a COPPA-conscious Kid Kiosk into a native iOS app and installable PWA with optional Discord sync.",
+    "problem": "Household tools split into disconnected silos: bill-splitting apps cap daily entries and ignore chores, chore charts ignore recurring schedules and travel, and family wall screens lock you into $500 proprietary hardware. FamilySplit unifies the entire household ledger cleanly.",
     "highlights": [
       {
         "title": "EF1 Fair Chore Rotation & Recurring Engine",
         "detail": "Uses the Envy-Free up to 1 good (EF1) algorithm with recurring chore schedules and Away Mode so traveling family members don't break rotations."
       },
       {
-        "title": "Shared Bills & /share Ledger",
-        "detail": "Track recurring household bills, shared groceries, and clean balance settlements across roommates or partners with transparent history."
+        "title": "Shared Bills, Co-Parent Ledger & Receipt OCR",
+        "detail": "Split unlimited expenses with CSV/PDF export, Co-Parent Ledger transparency, and on-device Apple VisionKit receipt scanning."
       },
       {
         "title": "Kid Kiosk & Allowance Tracking",
         "detail": "Dedicated tablet/wall /kiosk mode for kids with allowance tracking and COPPA-conscious privacy hygiene (zero ad tracking, parent-controlled profiles)."
       },
       {
-        "title": "Installable PWA + Discord Interactions",
-        "detail": "Built on Firebase Cloud Functions v2 (TypeScript), Firestore, and a fast Vite PWA with daily /today hub, self-service account deletion, and Discord HTTP Interactions."
+        "title": "Native iOS (Capacitor 8) + PWA + WidgetKit",
+        "detail": "Native Sign in with Apple, StoreKit 2 Household Pass Pro, Home Screen WidgetKit widgets, Firebase Cloud Functions v2, and self-service in-app account deletion."
       }
     ],
     "specs": [
-      { "label": "Core Engine", "value": "EF1 Fairness · Recurring Engine · Away Mode" },
-      { "label": "Interfaces", "value": "Installable PWA (/today, /kiosk, /share) + Discord" },
-      { "label": "Backend Stack", "value": "TypeScript · Firebase CFv2 · Firestore · Firebase Auth" },
-      { "label": "Privacy & Safety", "value": "COPPA-Conscious Kid Profiles · Self-Service Deletion" }
+      { "label": "iOS Bundle ID", "value": "com.hathcocklabs.familysplit" },
+      { "label": "Native iOS Stack", "value": "Capacitor 8 · Sign in with Apple · VisionKit OCR · StoreKit 2 · WidgetKit" },
+      { "label": "Cloud & Web", "value": "Installable PWA (/today, /kiosk, /share) · Firebase CFv2 · Firestore" },
+      { "label": "Privacy & Safety", "value": "COPPA-Conscious Kid Profiles · In-App Self-Service Account Deletion" }
     ],
-    "tags": ["PWA", "EF1 Algorithm", "Kid Kiosk", "Shared Ledger", "TypeScript"],
+    "tags": ["iOS Native", "PWA", "EF1 Algorithm", "Kid Kiosk", "VisionKit OCR"],
     "ctaLabel": "Inquire About FamilySplit",
     "ctaTopic": "FamilySplit",
     "liveUrl": "https://fairshare-2026.web.app",
-    "liveLabel": "Launch Live App",
+    "liveLabel": "Launch Web App",
     "comparison": {
-      "heading": "One installable PWA instead of three disconnected apps.",
+      "heading": "One native iOS app & PWA instead of three disconnected tools.",
       "subheading": "Replace Splitwise's daily caps, Sweepy's chore-only silo, and a $500 proprietary wall screen with a single household OS.",
       "columns": ["FamilySplit", "Splitwise", "Sweepy", "Skylight Calendar"],
       "rows": [
         { "feature": "EF1 Provably Fair Chores + Away Mode", "values": ["Built-in", "None", "Manual / gamified", "Basic checklist"] },
-        { "feature": "Shared Bills & /share Ledger", "values": ["Unlimited", "Daily free caps", "None", "None"] },
+        { "feature": "Shared Bills & Co-Parent Ledger", "values": ["Unlimited + CSV/PDF", "Daily free caps", "None", "None"] },
         { "feature": "Wall / Tablet Kiosk Mode", "values": ["Any iPad/tablet (/kiosk)", "None", "None", "$300–$600 hardware + $79/yr"] },
         { "feature": "Kid Allowance & COPPA Hygiene", "values": ["Parent-controlled", "None", "None", "Paid Plus tier"] }
       ]
     },
     "legal": {
       "effectiveDate": "December 2, 2026",
-      "bundleOrId": "FamilySplit PWA & Discord Companion",
-      "dataSummary": "Stores only household account records, chore rotations, and shared expense entries explicitly created by adult household members. COPPA-conscious kid profiles with self-service account deletion.",
+      "bundleOrId": "com.hathcocklabs.familysplit",
+      "dataSummary": "Stores only household account records, chore rotations, and shared expense entries explicitly created by adult household members. Receipt OCR runs on-device via Apple VisionKit. Zero ad trackers, COPPA-conscious kid profiles, and instant in-app account deletion.",
       "privacySections": [
         {
           "heading": "1. Data We Store",
           "paragraphs": [
-            "FamilySplit stores only the data required to operate your household workspace: authenticated adult account identifiers (Firebase Auth / optional Discord IDs), household chore definitions, recurring schedules, Away Mode status, kid allowance entries managed by parents, and shared expense ledger items.",
-            "FamilySplit never sells personal data, never runs third-party ad networks, and never reads general Discord channel chat history."
+            "FamilySplit (Bundle ID: com.hathcocklabs.familysplit) stores only the minimum data required to operate your household workspace: authenticated adult account identifiers (Sign in with Apple, Google, email via Firebase Auth, or optional Discord IDs), household chore definitions, recurring schedules, Away Mode status, parent-managed kid allowance entries, and shared expense ledger items.",
+            "FamilySplit never sells personal data, never runs third-party advertising networks, and never reads general Discord channel chat history."
           ]
         },
         {
-          "heading": "2. COPPA & Family Privacy Hygiene",
+          "heading": "2. On-Device Receipt OCR & Apple StoreKit 2",
           "paragraphs": [
-            "Kid Kiosk profiles are created and controlled exclusively by authenticated adult household administrators. Children do not create independent accounts, and no behavioral analytics or advertising identifiers are collected."
+            "Receipt scanning on iOS uses Apple's native VisionKit framework directly on your device — raw receipt images are not transmitted to third-party OCR APIs.",
+            "Optional Household Pass Pro upgrades on iOS are processed directly by Apple via StoreKit 2 under Apple's Privacy Policy. Hathcock Labs never receives your payment card or billing details."
           ]
         },
         {
-          "heading": "3. Self-Service Account Deletion",
+          "heading": "3. COPPA & Family Privacy Hygiene",
           "paragraphs": [
-            "Adult users can permanently delete their account and associated data directly inside FamilySplit Settings at any time, or email james@hathcocklabs.io for assisted deletion within 7 business days."
+            "Kid Kiosk profiles are created and controlled exclusively by authenticated adult household administrators. Children do not create independent accounts, and no behavioral analytics or cross-app tracking identifiers are collected."
+          ]
+        },
+        {
+          "heading": "4. Self-Service Account Deletion",
+          "paragraphs": [
+            "Adult users can permanently delete their account and associated household records directly inside FamilySplit Settings at any time (in full compliance with Apple App Store Guideline 5.1.1(v)), or email james@hathcocklabs.io for assisted deletion within 7 business days."
           ]
         }
       ],
       "termsSections": [
         {
-          "heading": "1. Acceptable Use",
+          "heading": "1. Apple App Store License & Acceptable Use",
           "paragraphs": [
-            "FamilySplit is designed for household chore management, kid allowance tracking, and informal shared bill coordination. Adult account holders are responsible for managing household membership and kid kiosk profiles."
+            "Your use of FamilySplit on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA). FamilySplit is designed for household chore management, kid allowance tracking, and informal shared bill coordination."
           ]
         },
         {
-          "heading": "2. Informal Ledger Disclaimer",
+          "heading": "2. Household Pass Pro & Subscriptions (StoreKit 2)",
           "paragraphs": [
-            "FamilySplit tracks informal household expense splits and kid allowances for convenience only. Hathcock Labs is not a bank, payment processor, or money transmitter, and does not hold or transfer funds."
+            "Optional Household Pass Pro subscriptions or in-app purchases are billed through your Apple ID account. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period and can be managed or canceled anytime in iOS Settings → Apple Account → Subscriptions."
           ]
         },
         {
-          "heading": "3. Service Availability",
+          "heading": "3. Informal Ledger Disclaimer & Availability",
           "paragraphs": [
-            "FamilySplit is provided 'as is'. While engineered for high reliability on Firebase infrastructure, Hathcock Labs is not liable for third-party platform outages or household disputes."
+            "FamilySplit tracks informal household expense splits, co-parent ledgers, and kid allowances for convenience only. Hathcock Labs is not a bank, payment processor, or money transmitter, and does not hold or transfer funds.",
+            "FamilySplit is provided 'as is'. Hathcock Labs is not liable for third-party platform outages or disputes between household members."
           ]
         }
       ],
-      "supportIntro": "Questions about FamilySplit PWA installation, Wall Kiosk mode, recurring chores, or account deletion? Reach out directly.",
+      "supportIntro": "Need help with FamilySplit on iOS, Household Pass Pro purchase restoration, Wall Kiosk mode, recurring chores, or account deletion? Reach out directly.",
       "supportEmail": "james@hathcocklabs.io",
       "responseSla": "Within 1 business day",
       "faqs": [
         {
-          "question": "How do I install FamilySplit on my phone or wall tablet?",
-          "answer": "Open FamilySplit in Safari (iOS/iPadOS) or Chrome (Android/Desktop) and select 'Add to Home Screen' / 'Install App'. For wall tablets, navigate to /kiosk for the dedicated Kid & Household Kiosk view."
+          "question": "How do I restore Household Pass Pro on a new iPhone or iPad?",
+          "answer": "Sign in with the same Apple ID used for your subscription, open FamilySplit Settings, and tap 'Restore Purchases'. Apple StoreKit 2 syncs your Household Pass entitlement automatically."
+        },
+        {
+          "question": "How do I set up a Kid / Wall Kiosk on an iPad?",
+          "answer": "Open FamilySplit on your iPad (native iOS app or Safari Add to Home Screen) and switch to the /kiosk view from Settings for a locked, parent-controlled family chore board."
         },
         {
           "question": "What happens to chores when someone is traveling?",
@@ -274,7 +308,7 @@
         },
         {
           "question": "How do I delete my FamilySplit account and data?",
-          "answer": "Use the self-service Account Deletion flow inside FamilySplit Settings, or email james@hathcocklabs.io for immediate assistance."
+          "answer": "Use the self-service Delete Account button inside FamilySplit Settings to permanently remove your account and data immediately, or email james@hathcocklabs.io for assistance."
         }
       ]
     }

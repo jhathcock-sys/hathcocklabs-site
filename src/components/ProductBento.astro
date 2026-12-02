@@ -109,11 +109,11 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
               <img
                 src={data.heroImage}
                 alt={data.heroAlt}
-                width="1600"
-                height="900"
+                width="1920"
+                height="823"
                 loading={data.featured ? 'eager' : 'lazy'}
                 decoding="async"
-                class="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                class="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </a>
             <ProductPreview type={data.previewType} />
