@@ -172,6 +172,58 @@ const softwareSchema = {
       </div>
     </section>
 
+    {app.storeTiers && app.storeTiers.length > 0 && (
+      <section class="section-shell">
+        <div class="section-container">
+          <div class="mb-10 max-w-2xl">
+            <div class="section-kicker">Available Now on Gumroad</div>
+            <h2 class="mb-2 font-[var(--font-head)] text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+              Instant digital download. Zero subscriptions.
+            </h2>
+            <p class="text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              Start free with the 1-page VRAM &amp; KV-Cache wall chart or grab the full engineering blueprint and Docker/Tailscale stack.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {app.storeTiers.map((tier) => (
+              <article
+                data-reveal
+                class:list={[
+                  'surface-card flex flex-col p-7',
+                  tier.featured ? 'border-[var(--border-copper)] bg-[var(--bg-card2)]' : '',
+                ]}
+              >
+                <div class="mb-3 flex items-center justify-between font-mono text-[0.68rem]">
+                  <span class="tracking-widest text-[var(--copper)]">{tier.tier}</span>
+                  <span class="font-[var(--font-head)] text-2xl font-bold text-[var(--fg)] tabular-nums">
+                    {tier.price}
+                  </span>
+                </div>
+                <h3 class="mb-2 font-[var(--font-head)] text-xl font-bold text-[var(--fg)]">
+                  {tier.name}
+                </h3>
+                <p class="mb-6 text-sm leading-relaxed text-[var(--fg-muted)]">
+                  {tier.description}
+                </p>
+                <div class="mt-auto">
+                  <a
+                    href={tier.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[tier.featured ? 'btn-primary w-full' : 'btn-ghost w-full']}
+                  >
+                    {tier.ctaLabel}
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
     {app.gallery && app.gallery.length > 0 && (
       <section class="section-shell">
         <div class="section-container">

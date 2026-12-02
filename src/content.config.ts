@@ -81,6 +81,19 @@ const apps = defineCollection({
     ctaTopic: z.string(),
     liveUrl: z.string().url().optional(),
     liveLabel: z.string().optional(),
+    storeTiers: z
+      .array(
+        z.object({
+          tier: z.string(),
+          name: z.string(),
+          price: z.string(),
+          description: z.string(),
+          url: z.string().url(),
+          ctaLabel: z.string(),
+          featured: z.boolean().default(false),
+        })
+      )
+      .optional(),
     comparison: z
       .object({
         heading: z.string(),

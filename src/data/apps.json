@@ -321,7 +321,7 @@
     "tagline": "Verified hardware blueprints, VRAM math, and zero-trust stacks for private on-premise LLMs.",
     "category": "Infrastructure & Blueprints",
     "platform": "On-Premise · Digital Kit",
-    "status": "Releasing Soon",
+    "status": "Available Now",
     "featured": false,
     "heroImage": "/images/apps/local-ai-kits.webp",
     "heroAlt": "Compact matte-black anodized aluminum local AI compute monolith with brushed copper heatsink fins",
@@ -353,12 +353,43 @@
       { "label": "Data Residency", "value": "100% On-Premise / Air-Gap Ready" }
     ],
     "tags": ["Local LLM", "VRAM Math", "Zero-Trust", "On-Premise", "Tailscale"],
-    "ctaLabel": "Get Notified on Release",
+    "ctaLabel": "Custom Team Licensing",
     "ctaTopic": "Local AI Homelab Kits",
+    "liveUrl": "https://hathcocklabs.gumroad.com",
+    "liveLabel": "Shop on Gumroad",
+    "storeTiers": [
+      {
+        "tier": "01 / FREE LEAD MAGNET",
+        "name": "Local LLM VRAM & KV-Cache Wall Chart",
+        "price": "$0",
+        "description": "Printable 1-page reference chart covering Q4_K_M & Q8_0 VRAM budgets and context-window KV-cache math.",
+        "url": "https://hathcocklabs.gumroad.com/l/vram-wall-chart",
+        "ctaLabel": "Download Free ($0)",
+        "featured": false
+      },
+      {
+        "tier": "02 / CORE KIT",
+        "name": "Local AI Homelab Blueprint",
+        "price": "$29",
+        "description": "Full 28-page engineering field manual, 3-tier hardware topology BOMs, and hardware/token ROI break-even calculator.",
+        "url": "https://hathcocklabs.gumroad.com/l/local-ai-homelab-blueprint",
+        "ctaLabel": "Get Core Kit ($29)",
+        "featured": true
+      },
+      {
+        "tier": "03 / PRO STACK",
+        "name": "Pro Stack + Editable Sources",
+        "price": "$49",
+        "description": "Everything in Core plus sanitized Docker/OrbStack/Tailscale configs, all 4 printable wall charts, and editable source diagrams.",
+        "url": "https://hathcocklabs.gumroad.com/l/local-ai-homelab-pro-stack",
+        "ctaLabel": "Get Pro Stack ($49)",
+        "featured": false
+      }
+    ],
     "legal": {
       "effectiveDate": "December 2, 2026",
-      "bundleOrId": "Hathcock Labs Digital Engineering Kit",
-      "dataSummary": "Digital deliverables contain zero telemetry or phone-home scripts. Checkout and download delivery are processed via our third-party storefront partner.",
+      "bundleOrId": "Hathcock Labs Digital Engineering Kit (Gumroad)",
+      "dataSummary": "Digital deliverables contain zero telemetry or phone-home scripts. Checkout and instant download delivery are processed via Gumroad.",
       "privacySections": [
         {
           "heading": "1. Zero Telemetry in Blueprints & Configs",
@@ -369,7 +400,7 @@
         {
           "heading": "2. Purchase & Email Delivery",
           "paragraphs": [
-            "Order checkout, tax collection, and digital download delivery are handled by our merchant-of-record storefront partner (LemonSqueezy or Gumroad). Hathcock Labs receives only your name and email address to provide product updates and customer support."
+            "Order checkout, tax collection, and digital download delivery are handled by Gumroad under Gumroad's Privacy Policy. Hathcock Labs receives only your name and email address to provide product updates and customer support."
           ]
         }
       ],
