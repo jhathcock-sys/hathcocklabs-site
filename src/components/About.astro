@@ -1,87 +1,62 @@
 ---
 const badges = [
+  'Local LLM Deployment',
   'Microsoft Azure',
   'Microsoft 365',
   'HIPAA Compliance',
   'PCI DSS',
-  'Network Engineering',
-  'AI Infrastructure',
-  'Hyper-V / VMware',
-  'Endpoint Management',
-  'DR / BCP Planning',
-  'Security Hardening',
-  'Local LLM Deployment',
-  'Automation Pipelines',
+  'Zero-Trust Networking',
+  'DR / BCP Engineering',
+  'iOS / Web Systems',
 ];
 ---
 
 <section id="about" class="section-shell">
   <div class="section-container">
-    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <div class="section-label">// About</div>
-        <h2 class="mb-5 font-[var(--font-head)] text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-[-0.02em]">
-          Enterprise experience.<br />Local commitment.
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <div class="section-kicker">Founder &amp; Principal Engineer</div>
+        <h2 class="mb-5 font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+          Enterprise discipline.<br />Independent craft.
         </h2>
 
-        <div class="space-y-4 text-base leading-relaxed text-[var(--fg-muted)]">
+        <div class="space-y-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
           <p>
-            I'm James Hathcock — a Senior Systems Engineer and IT Director with 20+ years of
-            hands-on experience designing, securing, and optimizing infrastructure across
-            healthcare, nonprofit, government, and small business environments.
-            I've been the person on the ground making systems work — not a consultant who
-            hands you a report and disappears.
+            I'm James Hathcock — a Senior Systems Engineer and former Director of Information Technology with 20+ years building and securing infrastructure across healthcare, nonprofit, municipal, and commercial environments.
           </p>
           <p>
-            I started my career as a Network Engineer at a regional managed services provider,
-            where I personally handled the IT for 20 clients — schools, municipalities, and
-            small businesses who needed enterprise-level support without the enterprise price tag.{' '}
-            <strong class="text-[var(--fg)]">Not one of those 20 clients left unhappy.</strong>
+            Across 14 years leading technology for an 8-location healthcare-adjacent organization (500+ endpoints, Azure migrations, HIPAA/PCI compliance, and a 24-hour full-recovery DR architecture), the benchmark stayed consistent: <strong class="text-[var(--fg)]">18% IT cost reduction</strong>, <strong class="text-[var(--fg)]">99.9%+ uptime</strong>, and <strong class="text-[var(--fg)]">40% fewer audit findings</strong>.
           </p>
           <p>
-            I then spent 14 years at a healthcare-adjacent nonprofit operating across{' '}
-            <strong class="text-[var(--fg)]">8 locations in 2 states</strong>, rising from Network Administrator all the way
-            to <strong class="text-[var(--fg)]">Director of Information Technology</strong>. I built and ran the entire
-            technology operation: Azure cloud migrations, 500+ endpoint compliance,
-            disaster recovery, cybersecurity, HIPAA compliance, and everything in between.
-          </p>
-          <p>
-            The numbers tell the story: <strong class="text-[var(--fg)]">18% reduction in IT costs</strong>,{' '}
-            <strong class="text-[var(--fg)]">99.9%+ uptime</strong> across all deployments,{' '}
-            <strong class="text-[var(--fg)]">40% fewer audit findings</strong>, and a DR strategy that could
-            recover the entire organization within 24 hours.
-            Now I'm bringing that same discipline — plus AI — to businesses in Delaware.
+            Hathcock Labs brings that same operational rigor to independent software products and selective on-premise AI &amp; infrastructure consulting in Delaware.
           </p>
         </div>
 
         <div class="mt-6 flex flex-wrap gap-2">
           {badges.map((badge) => (
-            <span class="rounded-md border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 font-mono text-xs text-[var(--fg-muted)]">
+            <span class="rounded border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)]">
               {badge}
             </span>
           ))}
         </div>
       </div>
 
-      <pre class="overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-card)] p-6 font-mono text-xs leading-loose text-[var(--fg-muted)] sm:p-8 sm:text-[0.82rem]"><code><span class="text-[oklch(0.5_0.02_240)]">// james.hathcock.profile</span>
+      <div class="lg:col-span-5">
+        <pre class="overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-recess)] p-6 font-mono text-xs leading-loose text-[var(--fg-muted)]"><code><span class="text-[oklch(0.50_0.01_85)]">// james.hathcock.profile</span>
 &#123;
-  <span class="text-[var(--cyan)]">"title"</span>:  <span class="text-[oklch(0.75_0.10_60)]">"Director of IT → Founder, Hathcock Labs"</span>,
-  <span class="text-[var(--cyan)]">"experience_years"</span>: <span class="text-[oklch(0.75_0.12_150)]">20</span>,
-  <span class="text-[var(--cyan)]">"track_record"</span>: &#123;
-    <span class="text-[var(--cyan)]">"uptime"</span>:            <span class="text-[oklch(0.75_0.10_60)]">"99.9%+"</span>,
-    <span class="text-[var(--cyan)]">"cost_reduction"</span>:    <span class="text-[oklch(0.75_0.10_60)]">"18%"</span>,
-    <span class="text-[var(--cyan)]">"audit_improvement"</span>: <span class="text-[oklch(0.75_0.10_60)]">"40% fewer findings"</span>,
-    <span class="text-[var(--cyan)]">"endpoints_managed"</span>: <span class="text-[oklch(0.75_0.12_150)]">500</span>,
-    <span class="text-[var(--cyan)]">"unhappy_clients"</span>:   <span class="text-[oklch(0.75_0.12_150)]">0</span>
+  <span class="text-[var(--copper)]">"role"</span>: <span class="text-[var(--fg)]">"Founder, Hathcock Labs"</span>,
+  <span class="text-[var(--copper)]">"experience_years"</span>: <span class="text-[var(--emerald)]">20</span>,
+  <span class="text-[var(--copper)]">"track_record"</span>: &#123;
+    <span class="text-[var(--copper)]">"uptime"</span>: <span class="text-[var(--fg)]">"99.9%+"</span>,
+    <span class="text-[var(--copper)]">"cost_reduction"</span>: <span class="text-[var(--fg)]">"18%"</span>,
+    <span class="text-[var(--copper)]">"audit_findings"</span>: <span class="text-[var(--fg)]">"-40%"</span>,
+    <span class="text-[var(--copper)]">"endpoints_managed"</span>: <span class="text-[var(--emerald)]">500</span>,
+    <span class="text-[var(--copper)]">"unhappy_clients"</span>: <span class="text-[var(--emerald)]">0</span>
   &#125;,
-  <span class="text-[var(--cyan)]">"compliance"</span>: [<span class="text-[oklch(0.75_0.10_60)]">"HIPAA"</span>, <span class="text-[oklch(0.75_0.10_60)]">"PCI DSS"</span>],
-  <span class="text-[var(--cyan)]">"certifications"</span>: [
-    <span class="text-[oklch(0.75_0.10_60)]">"MCP"</span>, <span class="text-[oklch(0.75_0.10_60)]">"Security+ (in progress)"</span>,
-    <span class="text-[oklch(0.75_0.10_60)]">"AZ-104 (in progress)"</span>
-  ],
-  <span class="text-[var(--cyan)]">"location"</span>: <span class="text-[oklch(0.75_0.10_60)]">"Dover, DE"</span>,
-  <span class="text-[var(--cyan)]">"status"</span>:   <span class="text-[oklch(0.75_0.10_60)]">"available"</span>
+  <span class="text-[var(--copper)]">"compliance"</span>: [<span class="text-[var(--fg)]">"HIPAA"</span>, <span class="text-[var(--fg)]">"PCI DSS"</span>],
+  <span class="text-[var(--copper)]">"location"</span>: <span class="text-[var(--fg)]">"Dover, DE"</span>
 &#125;</code></pre>
+      </div>
     </div>
   </div>
 </section>

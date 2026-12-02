@@ -1,49 +1,82 @@
 ---
 import Icon from './Icon.astro';
 
-const stats = [
-  { value: '20+', label: 'Years Experience' },
-  { value: '0', label: 'Unhappy Clients' },
-  { value: 'PCI & HIPAA', label: 'Compliant' },
+const telemetry = [
+  { value: '20+ yrs', label: 'Enterprise Systems' },
+  { value: '100%', label: 'Local-First Ethos' },
+  { value: '3', label: 'Active Products' },
+  { value: 'Dover, DE', label: 'Independent Studio' },
 ];
 ---
 
-<section id="hero" class="relative z-10 flex min-h-screen items-center pt-16">
-  <div class="mx-auto max-w-[800px] px-6 pb-16 pt-24 text-center sm:px-8">
-    <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--cyan-dim)] bg-[var(--cyan-glow)] px-3.5 py-1 font-mono text-xs tracking-wider text-[var(--cyan)]">
-      <span class="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--cyan)]"></span>
-      Now serving Dover, DE &amp; surrounding areas
+<section id="hero" class="relative z-10 py-20 sm:py-28">
+  <div class="section-container">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-3.5 py-1 font-mono text-xs tracking-wider text-[var(--copper)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"></span>
+          INDEPENDENT SOFTWARE STUDIO &amp; AI LAB
+        </div>
+
+        <h1 class="mb-6 font-[var(--font-head)] text-[clamp(2.75rem,6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[var(--fg)]">
+          Software built<br />
+          like <span class="text-[var(--copper)]">hardware.</span>
+        </h1>
+
+        <p class="mb-9 max-w-[540px] text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+          Hathcock Labs designs local-first iOS apps, provably fair utilities, and private on-premise AI infrastructure — backed by 20+ years of enterprise systems and security engineering.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#products" class="btn-primary">
+            Explore Products
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/consulting" class="btn-ghost">
+            Selective Consulting
+          </a>
+        </div>
+      </div>
+
+      <!-- Architectural matte-obsidian & brushed-copper geometric monolith -->
+      <div class="lg:col-span-5">
+        <div class="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
+          <div class="mb-4 flex items-center justify-between font-mono text-[0.68rem] tracking-widest text-[var(--fg-muted)]">
+            <span>HL // ARCHITECTURE</span>
+            <span class="text-[var(--copper)]">REV 2.0</span>
+          </div>
+
+          <svg viewBox="0 0 360 220" class="w-full" fill="none" aria-hidden="true">
+            <rect x="16" y="16" width="328" height="188" rx="10" fill="oklch(0.115 0.004 285)" stroke="oklch(0.27 0.006 285)" />
+            <rect x="38" y="38" width="132" height="144" rx="6" fill="oklch(0.165 0.005 285)" stroke="oklch(0.32 0.008 285)" />
+            <rect x="190" y="38" width="132" height="64" rx="6" fill="oklch(0.165 0.005 285)" stroke="oklch(0.46 0.075 55)" />
+            <rect x="190" y="118" width="132" height="64" rx="6" fill="oklch(0.165 0.005 285)" stroke="oklch(0.27 0.006 285)" />
+            <circle cx="104" cy="110" r="34" stroke="oklch(0.69 0.115 55)" stroke-width="1.5" />
+            <circle cx="104" cy="110" r="16" fill="oklch(0.69 0.115 55 / 0.16)" stroke="oklch(0.69 0.115 55)" stroke-width="1.5" />
+            <circle cx="104" cy="110" r="3" fill="oklch(0.69 0.115 55)" />
+            <line x1="208" y1="62" x2="298" y2="62" stroke="oklch(0.69 0.115 55)" stroke-width="2" stroke-linecap="round" />
+            <line x1="208" y1="78" x2="268" y2="78" stroke="oklch(0.38 0.008 285)" stroke-width="2" stroke-linecap="round" />
+            <line x1="208" y1="142" x2="288" y2="142" stroke="oklch(0.42 0.008 285)" stroke-width="2" stroke-linecap="round" />
+            <line x1="208" y1="158" x2="254" y2="158" stroke="oklch(0.32 0.008 285)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-4 font-mono text-[0.68rem] text-[var(--fg-muted)]">
+            <div>ZERO CLOUD LOCK-IN</div>
+            <div class="text-right text-[var(--fg)]">ON-DEVICE &amp; ON-PREM</div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <h1 class="mb-6 font-[var(--font-head)] text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.1] tracking-[-0.02em]">
-      AI Consulting.<br />
-      <span class="text-[var(--cyan)]">Local. Private.</span><br />
-      Actually Intelligent.
-    </h1>
-
-    <p class="mx-auto mb-10 max-w-[560px] text-lg leading-relaxed text-[var(--fg-muted)]">
-      Dover's only AI-focused technology consultant — HIPAA &amp; PCI compliant,
-      backed by 20+ years of enterprise experience, and the only person in Kent County
-      deploying AI on your hardware so your data never leaves the building.
-      No Wilmington office. No Philly firm. Just someone local who actually shows up.
-    </p>
-
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="#contact" class="btn-primary">
-        <Icon name="zap" size={18} />
-        Get Started
-      </a>
-      <a href="#services" class="btn-ghost">
-        See Our Services
-        <Icon name="arrow-right" size={16} />
-      </a>
-    </div>
-
-    <div class="mt-16 flex flex-wrap justify-center gap-8 sm:gap-12">
-      {stats.map((stat) => (
-        <div class="text-center">
-          <div class="font-[var(--font-head)] text-3xl font-bold text-[var(--cyan)]">{stat.value}</div>
-          <div class="mt-1 text-xs uppercase tracking-widest text-[var(--fg-muted)]">{stat.label}</div>
+    <div class="mt-16 grid grid-cols-2 gap-6 border-t border-[var(--border)] pt-8 sm:grid-cols-4">
+      {telemetry.map((item) => (
+        <div>
+          <div class="font-[var(--font-head)] text-2xl font-bold tracking-tight text-[var(--fg)] tabular-nums">
+            {item.value}
+          </div>
+          <div class="mt-1 font-mono text-[0.7rem] uppercase tracking-wider text-[var(--fg-muted)]">
+            {item.label}
+          </div>
         </div>
       ))}
     </div>

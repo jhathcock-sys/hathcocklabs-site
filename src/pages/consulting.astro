@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Icon from '../components/Icon.astro';
+import ComplianceCallout from '../components/ComplianceCallout.astro';
+import Process from '../components/Process.astro';
+import About from '../components/About.astro';
+import Footer from '../components/Footer.astro';
+
+const capabilities = (await getCollection('capabilities')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Consulting & Infrastructure Advisory — Hathcock Labs"
+  description="Selective on-premise local AI deployment, HIPAA & PCI DSS architecture, Microsoft Azure/M365 engineering, and disaster recovery consulting in Dover, Delaware."
+  canonicalPath="/consulting"
+>
+  <Navbar />
+  <main class="relative z-10">
+    <section class="py-16 sm:py-24">
+      <div class="section-container">
+        <div class="max-w-3xl">
+          <div class="section-kicker">Selective Consulting · Dover, DE</div>
+          <h1 class="mb-5 font-[var(--font-head)] text-[clamp(2.25rem,5vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+            On-premise AI &amp; resilient systems — <span class="text-[var(--copper)]">custom scoped.</span>
+          </h1>
+          <p class="mb-8 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+            No Wilmington agency layers, no bloated retainer tiers. We partner directly with leadership teams in Dover, Kent County, and regulated industries to deploy private AI, harden infrastructure, and pass audits cleanly.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <a href="/contact?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
+              Scope an Engagement
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a href="/#products" class="btn-ghost">
+              View Studio Products
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell">
+      <div class="section-container">
+        <div class="mb-12 max-w-xl">
+          <div class="section-kicker">Practice Areas</div>
+          <h2 class="font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+            What we architect and deploy.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map(({ data }) => (
+            <article class="surface-card flex flex-col p-7">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
+                <Icon name={data.icon} size={20} />
+              </div>
+              <h3 class="mb-2 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+                {data.title}
+              </h3>
+              <p class="mb-5 text-sm leading-relaxed text-[var(--fg-muted)]">
+                {data.description}
+              </p>
+              <div class="mt-auto flex flex-wrap gap-1.5">
+                {data.tags.map((tag) => (
+                  <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-0.5 font-mono text-[0.7rem] text-[var(--fg-muted)]">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ComplianceCallout />
+    <Process />
+    <About />
+
+    <section class="section-shell">
+      <div class="section-container text-center">
+        <div class="mx-auto max-w-xl">
+          <div class="section-kicker">Custom Scoping</div>
+          <h2 class="mb-4 font-[var(--font-head)] text-3xl font-bold tracking-[-0.025em]">
+            Every environment is different.
+          </h2>
+          <p class="mb-8 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+            We scope fixed-fee architecture projects and selective advisory engagements directly after a free initial technical review.
+          </p>
+          <a href="/contact?topic=Cloud%2C%20Network%20%26%20Security%20Consulting" class="btn-primary">
+            Request a Technical Review
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

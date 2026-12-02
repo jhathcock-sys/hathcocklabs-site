@@ -1,0 +1,42 @@
+[
+  {
+    "id": "local-ai-deployment",
+    "order": 1,
+    "icon": "server",
+    "title": "On-Premise Local AI Deployment",
+    "description": "Deploy private LLM inference and document pipelines directly on your hardware. Zero per-token cloud bills, zero customer or patient data leaving your building.",
+    "tags": ["Private LLM", "On-Premise", "Zero Cloud Leak"]
+  },
+  {
+    "id": "ai-workflow-automation",
+    "order": 2,
+    "icon": "bot",
+    "title": "AI Workflow & Agent Engineering",
+    "description": "Fact-locked document processing, structured JSON extraction, and deterministic automation pipelines engineered for reliability rather than demo hype.",
+    "tags": ["Automation", "Deterministic AI", "Pipelines"]
+  },
+  {
+    "id": "cloud-infrastructure",
+    "order": 3,
+    "icon": "cloud",
+    "title": "Cloud, Network & Security Hardening",
+    "description": "Microsoft Azure migrations, M365 governance, zero-trust networking, and endpoint hardening across multi-site environments — built so it stays quiet at 2am.",
+    "tags": ["Microsoft Azure", "M365", "Zero-Trust", "Hardening"]
+  },
+  {
+    "id": "compliance-readiness",
+    "order": 4,
+    "icon": "shield-check",
+    "title": "HIPAA & PCI DSS Architecture",
+    "description": "Practical security architecture and audit remediation for medical, dental, legal, financial, and retail organizations operating under strict regulatory mandates.",
+    "tags": ["HIPAA", "PCI DSS", "Audit Readiness"]
+  },
+  {
+    "id": "disaster-recovery",
+    "order": 5,
+    "icon": "life-buoy",
+    "title": "Disaster Recovery & Business Continuity",
+    "description": "Tested backup isolation and recovery engineering backed by a proven 24-hour full-organization recovery benchmark across multi-location operations.",
+    "tags": ["DR Planning", "Immutable Backups", "BCP"]
+  }
+]

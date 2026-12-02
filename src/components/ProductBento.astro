@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import ProductPreview from './ProductPreview.astro';
+
+const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="products" class="section-shell">
+  <div class="section-container">
+    <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <div class="section-kicker">01 / Studio Products</div>
+        <h2 class="font-[var(--font-head)] text-[clamp(1.85rem,3.6vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
+          Built in-house. Shipped to last.
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-[var(--fg-muted)]">
+        Every tool we release is engineered around local-first performance, clean math, and zero unnecessary cloud dependency.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {apps.map(({ data }) => (
+        <article
+          class:list={[
+            'surface-card group flex flex-col justify-between p-6 sm:p-7',
+            data.featured ? 'lg:col-span-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8' : 'lg:col-span-6',
+          ]}
+        >
+          <div class:list={['flex flex-col', data.featured ? 'lg:col-span-7' : '']}>
+            <div class="mb-4 flex flex-wrap items-center gap-2.5">
+              <span class="font-mono text-[0.7rem] uppercase tracking-widest text-[var(--copper)]">
+                {data.category}
+              </span>
+              <span class="text-[var(--border)]">·</span>
+              <span class="font-mono text-[0.7rem] text-[var(--fg-muted)]">{data.platform}</span>
+              <span class="ml-auto rounded-full border border-[var(--border)] bg-[var(--bg-recess)] px-2.5 py-0.5 font-mono text-[0.66rem] text-[var(--fg-muted)]">
+                {data.status}
+              </span>
+            </div>
+
+            <h3
+              class="mb-2.5 font-[var(--font-head)] text-2xl font-bold tracking-[-0.02em] text-[var(--fg)]"
+              transition:name={`app-title-${data.slug}`}
+            >
+              {data.name}
+            </h3>
+
+            <p class="mb-5 text-sm leading-relaxed text-[var(--fg-muted)]">
+              {data.summary}
+            </p>
+
+            <div class="mb-6 flex flex-wrap gap-1.5">
+              {data.tags.map((tag) => (
+                <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-0.5 font-mono text-[0.7rem] text-[var(--fg-muted)]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div class="mt-auto">
+              <a
+                href={`/apps/${data.slug}`}
+                class="inline-flex items-center gap-1.5 font-[var(--font-head)] text-sm font-semibold text-[var(--copper)] no-underline transition-colors group-hover:text-[var(--copper-bright)]"
+              >
+                Explore {data.name}
+                <Icon name="arrow-up-right" size={16} class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </div>
+
+          <div class:list={['mt-6', data.featured ? 'lg:col-span-5 lg:mt-0' : '']}>
+            <ProductPreview type={data.previewType} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

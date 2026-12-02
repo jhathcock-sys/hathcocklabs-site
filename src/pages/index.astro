@@ -2,27 +2,91 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import WhyUs from '../components/WhyUs.astro';
-import Services from '../components/Services.astro';
-import ComplianceCallout from '../components/ComplianceCallout.astro';
-import Process from '../components/Process.astro';
-import Pricing from '../components/Pricing.astro';
-import About from '../components/About.astro';
-import ContactForm from '../components/ContactForm.astro';
+import ProductBento from '../components/ProductBento.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../lib/icons';
 import Footer from '../components/Footer.astro';
+
+const principles: Array<{ num: string; icon: IconName; title: string; body: string }> = [
+  {
+    num: '01',
+    icon: 'lock',
+    title: 'Local-First by Default',
+    body: 'Whether it is an iOS study vault or an enterprise LLM node, sensitive data belongs on the user’s hardware — never silently harvested by third-party clouds.',
+  },
+  {
+    num: '02',
+    icon: 'scale',
+    title: 'Deterministic Craft Over Hype',
+    body: 'Real algorithms (EF1 fairness, SuperMemo SM-2, verified VRAM math, SRU hemodynamic cutoffs) instead of brittle wrappers and bloated frameworks.',
+  },
+  {
+    num: '03',
+    icon: 'cpu',
+    title: 'Built Like Industrial Hardware',
+    body: 'Fast load times, strict CSP security headers, tactile interfaces, and zero unnecessary dependencies — software engineered to stay reliable years from now.',
+  },
+];
 ---
 
 <BaseLayout>
   <Navbar />
   <main>
     <Hero />
-    <WhyUs />
-    <Services />
-    <ComplianceCallout />
-    <Process />
-    <Pricing />
-    <About />
-    <ContactForm />
+    <ProductBento />
+
+    <section class="section-shell">
+      <div class="section-container">
+        <div class="mb-12 max-w-xl">
+          <div class="section-kicker">02 / Engineering Ethos</div>
+          <h2 class="font-[var(--font-head)] text-[clamp(1.85rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+            Built for operators, not ad networks.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {principles.map((p) => (
+            <article class="surface-card p-7">
+              <div class="mb-5 flex items-center justify-between">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
+                  <Icon name={p.icon} size={18} />
+                </div>
+                <span class="font-mono text-xs text-[var(--fg-muted)]">{p.num}</span>
+              </div>
+              <h3 class="mb-2 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+                {p.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--fg-muted)]">{p.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell">
+      <div class="section-container">
+        <div class="grid grid-cols-1 items-center gap-8 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-8 sm:p-12 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <div class="section-kicker">03 / Selective Consulting</div>
+            <h2 class="mb-3 font-[var(--font-head)] text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+              Need private AI or hardened infrastructure in Delaware?
+            </h2>
+            <p class="max-w-2xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              Alongside our software studio, Hathcock Labs takes on selective on-premise AI, HIPAA/PCI architecture, Azure/M365, and disaster recovery engagements for organizations in Dover and Kent County.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            <a href="/consulting" class="btn-primary">
+              Consulting Practice
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a href="/contact" class="btn-ghost">
+              Start a Conversation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

@@ -1,24 +1,23 @@
 # Repository Map — `hathcocklabs-site`
 
-- **Remote:** `git@github.com:jhathcock-sys/hathcocklabs-site.git` (`main`)
-- **Domain / Target:** `https://hathcocklabs.io` on Cloudflare Pages (`dist/`)
-- **Role:** Hathcock Labs public consulting site & reusable Astro 5 + Tailwind v4 + Cloudflare Pages baseline.
+- **Remote:** `git@github.com:jhathcock-sys/hathcocklabs-site.git` (`main`, preview branch `astro-v2`)
+- **Cloudflare Worker:** `hathcocklabs` (`https://hathcocklabs.io`, Cloudflare Workers Static Assets `./dist`)
+- **Design System:** Concept B — Warm Architectural Obsidian & Copper (`src/styles/tokens.css`, OKLCH tokens, Astro `<ClientRouter />` View Transitions)
 
 ## Layout
 
-- `astro.config.mjs` — Static Astro 5 config (`@astrojs/sitemap`, `@tailwindcss/vite`)
-- `wrangler.jsonc` — Cloudflare Pages local preview & deploy config (`./dist`)
-- `public/` — Static assets (`logo.svg`, `favicon.svg`), `robots.txt`, and Cloudflare Pages `_headers` (strict CSP/HSTS)
-- `src/content.config.ts` — Astro 5 Content Layer Zod schemas (`services`, `pricing`, `hourlyRates`)
-- `src/data/` — Structured JSON datasets (`services.json`, `pricing.json`, `hourly.json`)
-- `src/styles/tokens.css` — Tailwind v4 theme + OKLCH hairline design tokens
-- `src/layouts/BaseLayout.astro` — SEO/OpenGraph meta, canonical URL, JSON-LD `ProfessionalService`
-- `src/components/` — `Icon`, `Navbar`, `Hero`, `WhyUs`, `Services`, `ComplianceCallout`, `Process`, `Pricing`, `About`, `ContactForm`, `Footer`
-- `src/pages/` — `index.astro`, `404.astro`
+- `astro.config.mjs` — Static Astro 5 config (`@astrojs/sitemap`, `@tailwindcss/vite`, `assetsInlineLimit: 0`)
+- `wrangler.jsonc` — Cloudflare Workers Static Assets config (`name: "hathcocklabs"`, `assets.directory: "./dist"`)
+- `public/` — Static assets (`logo.svg`, `favicon.svg`), `robots.txt`, and Cloudflare `_headers` (strict CSP/HSTS)
+- `src/content.config.ts` — Zod schemas for `apps` and `capabilities`
+- `src/data/` — `apps.json` (SonoPrep Pro, FairShare, Local AI Homelab Kits) and `capabilities.json` (Consulting practice areas)
+- `src/lib/icons.ts` — Build-time zero-JS SVG icon map
+- `src/components/` — `Navbar`, `Hero`, `ProductBento`, `ProductPreview`, `ComplianceCallout`, `Process`, `About`, `ContactForm`, `Footer`, `Icon`
+- `src/pages/` — `index.astro`, `apps/[slug].astro`, `consulting.astro`, `contact.astro`, `404.astro`
 
 ## Standard Commands
 
 - **Check & Build:** `pnpm run build`
 - **Dev Server:** `pnpm run dev`
-- **Cloudflare Preview:** `pnpm run preview:cf`
+- **Cloudflare Local Preview:** `pnpm run preview:cf`
 - **Deploy:** `pnpm run deploy`

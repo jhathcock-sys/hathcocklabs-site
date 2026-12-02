@@ -1,42 +1,44 @@
 ---
 const steps = [
   {
-    num: '1',
-    title: 'Discovery Call',
-    body: "We start by understanding your business — what's working, what's not, and where technology can actually move the needle.",
+    num: '01',
+    title: 'Architecture Review',
+    body: 'We audit your current systems, data boundaries, and operational bottlenecks before recommending hardware or software.',
   },
   {
-    num: '2',
-    title: 'Custom Plan',
-    body: 'No cookie-cutter packages. We design a solution specifically for your needs, budget, and infrastructure.',
+    num: '02',
+    title: 'Custom Scoping',
+    body: 'Every engagement is scoped cleanly to your exact compliance, budget, and uptime requirements — no padded retainers.',
   },
   {
-    num: '3',
-    title: 'Build & Deploy',
-    body: 'We build, test, and deploy everything on-site. You get a working system, not a proposal deck.',
+    num: '03',
+    title: 'On-Site Build & Hardening',
+    body: 'We build, stress-test, and deploy directly on your infrastructure. You receive a documented, working system.',
   },
   {
-    num: '4',
-    title: 'Ongoing Support',
-    body: "We don't disappear after the install. Monitoring, updates, and a local expert just a call away.",
+    num: '04',
+    title: 'Handoff or Advisory',
+    body: 'Clean documentation for your team or ongoing local engineering advisory whenever you need it.',
   },
 ];
 ---
 
 <section id="process" class="section-shell">
   <div class="section-container">
-    <div class="section-label">// How It Works</div>
-    <h2 class="mb-4 font-[var(--font-head)] text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-tight tracking-[-0.02em]">
-      Simple process.<br />Serious results.
+    <div class="section-kicker">How Engagements Work</div>
+    <h2 class="mb-12 font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+      Direct engineering. Zero agency overhead.
     </h2>
 
-    <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step) => (
-        <div class="px-4 py-6 text-center">
-          <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[var(--cyan-dim)] bg-[var(--cyan-glow)] font-[var(--font-head)] text-xl font-bold text-[var(--cyan)]">
+        <div class="surface-card p-6">
+          <div class="mb-4 font-mono text-xs font-semibold tracking-widest text-[var(--copper)]">
             {step.num}
           </div>
-          <h3 class="mb-2 font-[var(--font-head)] text-lg font-semibold">{step.title}</h3>
+          <h3 class="mb-2 font-[var(--font-head)] text-base font-semibold text-[var(--fg)]">
+            {step.title}
+          </h3>
           <p class="text-sm leading-relaxed text-[var(--fg-muted)]">{step.body}</p>
         </div>
       ))}

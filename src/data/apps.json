@@ -1,0 +1,125 @@
+[
+  {
+    "id": "sonoprep",
+    "slug": "sonoprep",
+    "order": 1,
+    "name": "SonoPrep Pro",
+    "tagline": "Clinical-grade ARDMS RVT & SPI vascular exam prep engineered for 100% local-first privacy.",
+    "category": "Clinical Education",
+    "platform": "iOS Native · Local Vault",
+    "status": "In Active Development",
+    "featured": true,
+    "previewType": "sonoprep",
+    "summary": "A multi-sensory vascular sonography exam engine built for ARDMS RVT and SPI candidates — combining real-time Web Audio Doppler synthesis, SRU diagnostic criteria calculators, SuperMemo SM-2 flashcards, and a full 170-question timed mock exam with zero cloud lock-in.",
+    "problem": "Most medical board prep apps are glorified static PDF quiz banks wrapped in aggressive subscriptions and cloud trackers. Vascular sonography is visual, acoustic, and hemodynamic — studying for it should behave like an ultrasound console, not a web form.",
+    "highlights": [
+      {
+        "title": "Real-Time Doppler Waveform & Audio Synthesizer",
+        "detail": "Interactive canvas waveforms (triphasic, tardus-parvus, stenotic turbulence, subclavian pre-steal) paired with a Web Audio API acoustic synthesizer for true Doppler ear training."
+      },
+      {
+        "title": "170-Question Timed ARDMS Mock Engine",
+        "detail": "Domain-weighted exams (Cerebrovascular 30%, Venous 30%, Arterial 25%, Abdomen 10%, Physics 5%) with Inteleos scaled-score prediction (300–700 scale, 555 pass threshold) and Second-Guessing telemetry."
+      },
+      {
+        "title": "Diagnostic Criteria & Hemodynamic Calculators",
+        "detail": "Live SRU Carotid Stenosis stager, ABI calculator with calcification alerts, Venous Reflux duration matrix, Visceral velocity cutoffs (RAR ≥ 3.5), and 2×2 QA contingency tables."
+      },
+      {
+        "title": "SuperMemo SM-2 & Weakness Rehab",
+        "detail": "Spaced-repetition flashcards with confidence calibration, distractor strike-through, and automated re-queuing of missed concepts — stored 100% locally on device."
+      }
+    ],
+    "specs": [
+      { "label": "Bundle ID", "value": "com.hathcocklabs.sonoprep" },
+      { "label": "Target Platform", "value": "iOS (Capacitor Native + Haptics)" },
+      { "label": "Data Architecture", "value": "100% Local-First Vault (Zero Cloud PII)" },
+      { "label": "Exam Coverage", "value": "ARDMS RVT / VT & SPI Physics" }
+    ],
+    "tags": ["iOS Native", "Local-First", "Web Audio DSP", "ARDMS RVT", "SM-2"],
+    "ctaLabel": "Request Early Access",
+    "ctaTopic": "SonoPrep Pro"
+  },
+  {
+    "id": "fairshare",
+    "slug": "fairshare",
+    "order": 2,
+    "name": "FairShare",
+    "tagline": "Provably fair household chore division and expense splitting — right inside Discord.",
+    "category": "Consumer Utility",
+    "platform": "Discord Bot · EF1 Engine",
+    "status": "Active Build",
+    "featured": false,
+    "previewType": "fairshare",
+    "summary": "The first commercial implementation of the EF1 (Envy-Free up to 1 good) fairness algorithm for shared households. FairShare splits chores and expenses via Discord slash commands with an invisible-work Balance Score — no extra app downloads or accounts.",
+    "problem": "Research shows 67% of roommates argue about chores. Expense apps split money without touching labor; calendar apps assign tasks without math. FairShare solves both with provable fairness inside the chat room households already use.",
+    "highlights": [
+      {
+        "title": "EF1 Provably Fair Chore Rotation",
+        "detail": "Uses the Envy-Free up to 1 good (EF1) allocation algorithm so no roommate ends up carrying a systematically lopsided workload."
+      },
+      {
+        "title": "Invisible-Work Balance Score",
+        "detail": "Quantifies recurring household effort alongside shared bills so contributions stay transparent without passive-aggressive spreadsheets."
+      },
+      {
+        "title": "Bill Splitting & IOU Settlement",
+        "detail": "Track shared utilities, groceries, and rent splits with clean settlement records directly from slash commands."
+      },
+      {
+        "title": "Zero-Friction Discord Native UX",
+        "detail": "Built on discord.py, FastAPI, and PostgreSQL — lives natively in your household server with Discord OAuth2 and automated scheduling."
+      }
+    ],
+    "specs": [
+      { "label": "Core Algorithm", "value": "EF1 (Envy-Free up to 1 Good)" },
+      { "label": "Interface", "value": "Discord Slash Commands + Web API" },
+      { "label": "Backend Stack", "value": "Python · FastAPI · PostgreSQL · SQLAlchemy 2.0" },
+      { "label": "Auth Model", "value": "Discord OAuth2 + JWT" }
+    ],
+    "tags": ["EF1 Algorithm", "Discord", "FastAPI", "PostgreSQL"],
+    "ctaLabel": "Inquire About FairShare",
+    "ctaTopic": "FairShare"
+  },
+  {
+    "id": "local-ai-kits",
+    "slug": "local-ai-kits",
+    "order": 3,
+    "name": "Local AI Homelab Kits",
+    "tagline": "Verified hardware blueprints, VRAM math, and zero-trust stacks for private on-premise LLMs.",
+    "category": "Infrastructure & Blueprints",
+    "platform": "On-Premise · Digital Kit",
+    "status": "Releasing Soon",
+    "featured": false,
+    "previewType": "local-ai",
+    "summary": "Field-tested engineering blueprints for running private AI on your own silicon — featuring verified Q4_K_M / Q8_0 VRAM and KV-cache sizing tables, 3-tier hardware BOMs, Docker/OrbStack/Tailscale zero-trust topologies, and printable desk reference charts.",
+    "problem": "Most 'run AI locally' tutorials gloss over context-window VRAM exhaustion, quantization degradation, and network exposure. Organizations and builders need exact hardware math and production-hardened deployment blueprints.",
+    "highlights": [
+      {
+        "title": "Verified VRAM & KV-Cache Sizing Math",
+        "detail": "Real memory footprints across 7B–70B models at Q4_K_M and Q8_0 quantization with context-length KV-cache budgets so you never under-spec GPU or unified memory."
+      },
+      {
+        "title": "3-Tier Hardware Topology BOMs",
+        "detail": "Concrete build sheets spanning compact Apple Silicon workstations, multi-GPU Linux nodes, and split-DNS homelab inference hubs."
+      },
+      {
+        "title": "Zero-Trust Tailscale & Container Stack",
+        "detail": "Sanitized Docker/OrbStack configs with split-DNS, local model routing, and zero public port exposure."
+      },
+      {
+        "title": "Printable Engineering Wall Charts",
+        "detail": "High-density US Letter and 11×17 reference posters covering VRAM budgets, CLI operations, and zero-trust network architecture."
+      }
+    ],
+    "specs": [
+      { "label": "Deliverables", "value": "28-Page Field Manual · 4 Reference Charts · ROI Calculator" },
+      { "label": "Runtime Targets", "value": "Ollama · OrbStack · Docker · Tailscale" },
+      { "label": "Quantization Coverage", "value": "Q4_K_M · Q8_0 · KV-Cache Budgets" },
+      { "label": "Data Residency", "value": "100% On-Premise / Air-Gap Ready" }
+    ],
+    "tags": ["Local LLM", "VRAM Math", "Zero-Trust", "On-Premise", "Tailscale"],
+    "ctaLabel": "Get Notified on Release",
+    "ctaTopic": "Local AI Homelab Kits"
+  }
+]

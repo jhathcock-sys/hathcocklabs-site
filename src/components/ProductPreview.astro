@@ -1,0 +1,130 @@
+---
+interface Props {
+  type: 'sonoprep' | 'fairshare' | 'local-ai';
+  size?: 'card' | 'detail';
+}
+
+const { type, size = 'card' } = Astro.props;
+const isDetail = size === 'detail';
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-recess)] font-mono',
+    isDetail ? 'p-6 sm:p-8' : 'p-4',
+  ]}
+>
+  {type === 'sonoprep' && (
+    <div>
+      <div class="mb-3 flex items-center justify-between text-[0.68rem] tracking-wider text-[var(--fg-muted)]">
+        <span class="inline-flex items-center gap-1.5 text-[var(--copper)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]"></span>
+          DOPPLER PW · ICA PROX
+        </span>
+        <span class="tabular-nums">LOCAL VAULT</span>
+      </div>
+
+      <svg
+        viewBox="0 0 360 88"
+        class:list={['w-full', isDetail ? 'h-32' : 'h-20']}
+        fill="none"
+        aria-hidden="true"
+      >
+        <line x1="0" y1="74" x2="360" y2="74" stroke="oklch(0.32 0.008 285)" stroke-width="1" />
+        <line x1="0" y1="42" x2="360" y2="42" stroke="oklch(0.24 0.006 285)" stroke-dasharray="3 4" stroke-width="1" />
+        <path
+          d="M0 74 L18 74 L28 16 L40 46 L52 38 L70 54 L94 64 L112 74 L132 74 L142 14 L154 44 L168 37 L186 52 L208 64 L228 74 L248 74 L258 18 L270 46 L284 39 L302 54 L326 64 L360 74"
+          stroke="oklch(0.69 0.115 55)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M0 74 L18 74 L28 16 L40 46 L52 38 L70 54 L94 64 L112 74 L132 74 L142 14 L154 44 L168 37 L186 52 L208 64 L228 74 L248 74 L258 18 L270 46 L284 39 L302 54 L326 64 L360 74 Z"
+          fill="url(#dopplerFill)"
+        />
+        <defs>
+          <linearGradient id="dopplerFill" x1="0" y1="14" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="oklch(0.69 0.115 55 / 0.28)" />
+            <stop offset="100%" stop-color="oklch(0.69 0.115 55 / 0)" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="mt-3 grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-3 text-[0.68rem] tabular-nums">
+        <div>
+          <div class="text-[var(--fg-muted)]">ICA PSV</div>
+          <div class="font-semibold text-[var(--fg)]">248 cm/s</div>
+        </div>
+        <div>
+          <div class="text-[var(--fg-muted)]">ICA/CCA</div>
+          <div class="font-semibold text-[var(--copper)]">4.2</div>
+        </div>
+        <div>
+          <div class="text-[var(--fg-muted)]">SRU STAGE</div>
+          <div class="font-semibold text-[var(--fg)]">≥ 70%</div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {type === 'fairshare' && (
+    <div>
+      <div class="mb-3 flex items-center justify-between text-[0.68rem] tracking-wider text-[var(--fg-muted)]">
+        <span class="text-[var(--copper)]">/fairshare balance</span>
+        <span class="rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] px-1.5 py-0.5 text-[0.62rem] text-[var(--copper)]">
+          EF1 VERIFIED
+        </span>
+      </div>
+
+      <div class="space-y-2.5 text-xs tabular-nums">
+        <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2">
+          <span class="text-[var(--fg)]">Alex · Kitchen + Trash</span>
+          <span class="text-[var(--emerald)]">98% eq</span>
+        </div>
+        <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2">
+          <span class="text-[var(--fg)]">Jordan · Floors + Utilities</span>
+          <span class="text-[var(--emerald)]">100% eq</span>
+        </div>
+        <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2">
+          <span class="text-[var(--fg)]">Sam · Bath + Groceries</span>
+          <span class="text-[var(--copper)]">+$0.00 IOU</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {type === 'local-ai' && (
+    <div>
+      <div class="mb-3 flex items-center justify-between text-[0.68rem] tracking-wider text-[var(--fg-muted)]">
+        <span class="text-[var(--copper)]">VRAM + KV-CACHE BUDGET</span>
+        <span class="tabular-nums">ZERO CLOUD</span>
+      </div>
+
+      <div class="space-y-2.5 text-[0.72rem] tabular-nums">
+        <div>
+          <div class="mb-1 flex justify-between">
+            <span class="text-[var(--fg)]">14B · Q4_K_M + 32K ctx</span>
+            <span class="text-[var(--copper)]">11.4 GB</span>
+          </div>
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-card2)]">
+            <div class="h-full w-[48%] rounded-full bg-[var(--copper)]"></div>
+          </div>
+        </div>
+        <div>
+          <div class="mb-1 flex justify-between">
+            <span class="text-[var(--fg)]">32B · Q4_K_M + 16K ctx</span>
+            <span class="text-[var(--fg-muted)]">22.1 GB</span>
+          </div>
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-card2)]">
+            <div class="h-full w-[76%] rounded-full bg-[oklch(0.55_0.06_55)]"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between border-t border-[var(--border)] pt-2 text-[0.66rem] text-[var(--fg-muted)]">
+          <span>TAILSCALE SPLIT-DNS</span>
+          <span class="text-[var(--emerald)]">0 PUBLIC PORTS</span>
+        </div>
+      </div>
+    </div>
+  )}
+</div>

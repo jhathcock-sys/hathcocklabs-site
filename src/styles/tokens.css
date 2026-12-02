@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: oklch(0.10 0.015 240);
-  --color-bg-card: oklch(0.14 0.018 240);
-  --color-bg-card2: oklch(0.17 0.020 240);
-  --color-border-subtle: oklch(0.25 0.025 240);
-  --color-fg: oklch(0.96 0.005 240);
-  --color-fg-muted: oklch(0.65 0.015 240);
-  --color-cyan-accent: oklch(0.78 0.14 195);
-  --color-cyan-bright: oklch(0.85 0.14 195);
-  --color-cyan-dim: oklch(0.55 0.10 195);
-  --color-cyan-glow: oklch(0.78 0.14 195 / 0.15);
-  --color-cyan-glow2: oklch(0.78 0.14 195 / 0.05);
+  --color-bg: oklch(0.145 0.004 285);
+  --color-bg-card: oklch(0.185 0.005 285);
+  --color-bg-card2: oklch(0.215 0.006 285);
+  --color-bg-recess: oklch(0.115 0.004 285);
+  --color-border-subtle: oklch(0.27 0.006 285);
+  --color-fg: oklch(0.955 0.008 85);
+  --color-fg-muted: oklch(0.68 0.01 85);
+  --color-copper: oklch(0.69 0.115 55);
+  --color-copper-bright: oklch(0.76 0.115 55);
+  --color-copper-dim: oklch(0.46 0.075 55);
+  --color-copper-glow: oklch(0.69 0.115 55 / 0.14);
+  --color-emerald-live: oklch(0.72 0.13 160);
 
   --font-head: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -19,23 +20,31 @@
 }
 
 :root {
-  --bg: oklch(0.10 0.015 240);
-  --bg-card: oklch(0.14 0.018 240);
-  --bg-card2: oklch(0.17 0.020 240);
-  --border: oklch(0.25 0.025 240);
-  --fg: oklch(0.96 0.005 240);
-  --fg-muted: oklch(0.65 0.015 240);
-  --cyan: oklch(0.78 0.14 195);
-  --cyan-bright: oklch(0.85 0.14 195);
-  --cyan-dim: oklch(0.55 0.10 195);
-  --cyan-glow: oklch(0.78 0.14 195 / 0.15);
-  --cyan-glow2: oklch(0.78 0.14 195 / 0.05);
+  --bg: oklch(0.145 0.004 285);
+  --bg-card: oklch(0.185 0.005 285);
+  --bg-card2: oklch(0.215 0.006 285);
+  --bg-recess: oklch(0.115 0.004 285);
+  --border: oklch(0.27 0.006 285);
+  --border-copper: oklch(0.46 0.075 55);
+  --fg: oklch(0.955 0.008 85);
+  --fg-muted: oklch(0.68 0.01 85);
+  --copper: oklch(0.69 0.115 55);
+  --copper-bright: oklch(0.76 0.115 55);
+  --copper-dim: oklch(0.46 0.075 55);
+  --copper-glow: oklch(0.69 0.115 55 / 0.14);
+  --emerald: oklch(0.72 0.13 160);
   --radius: 0.75rem;
 }
 
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -47,43 +56,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Precision hairline coordinate grid */
+/* Subtle warm architectural ambient wash at top — zero sci-fi grids */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(oklch(0.78 0.14 195 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.78 0.14 195 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background: radial-gradient(
+    ellipse 70% 45% at 72% -5%,
+    oklch(0.69 0.115 55 / 0.08),
+    transparent 65%
+  );
   pointer-events: none;
   z-index: 0;
-}
-
-@keyframes pulse-dot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.5;
-    transform: scale(0.8);
-  }
-}
-
-.animate-pulse-dot {
-  animation: pulse-dot 2s infinite;
 }
 
 .section-shell {
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--border);
-  padding: 5.5rem 0;
+  padding: 5rem 0;
 }
 
 .section-container {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -94,41 +89,41 @@ body::before {
   }
 }
 
-.section-label {
+.section-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--cyan);
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  color: var(--copper);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
 }
 
 .btn-primary {
-  background: var(--cyan);
-  color: var(--bg);
-  padding: 0.8rem 2rem;
-  border-radius: var(--radius);
+  background: var(--copper);
+  color: oklch(0.13 0.006 55);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.55rem;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: background-color 200ms, transform 200ms, box-shadow 200ms;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   border: none;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  background: var(--cyan-bright);
+  background: var(--copper-bright);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px var(--cyan-glow);
+  box-shadow: 0 8px 24px var(--copper-glow);
 }
 
 .btn-primary:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
   transform: none;
 }
@@ -136,22 +131,38 @@ body::before {
 .btn-ghost {
   background: transparent;
   color: var(--fg);
-  padding: 0.8rem 2rem;
-  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.55rem;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   border: 1px solid var(--border);
-  transition: border-color 200ms, color 200ms, transform 200ms;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .btn-ghost:hover {
-  border-color: var(--cyan-dim);
-  color: var(--cyan);
+  border-color: var(--border-copper);
+  color: var(--copper);
   transform: translateY(-1px);
+}
+
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-copper);
+  background: var(--bg-card2);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

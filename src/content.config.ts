@@ -2,25 +2,66 @@ import { defineCollection, z } from 'astro:content';
 import { file } from 'astro/loaders';
 
 const iconNameSchema = z.enum([
+  'zap',
+  'arrow-right',
+  'arrow-left',
+  'arrow-up-right',
+  'map-pin',
+  'shield',
+  'trending-up',
   'bot',
   'server',
   'cloud',
   'headphones',
   'life-buoy',
   'shield-check',
-  'zap',
-  'arrow-right',
-  'map-pin',
-  'shield',
-  'trending-up',
   'check',
   'send',
   'menu',
   'x',
+  'cpu',
+  'lock',
+  'activity',
+  'scale',
+  'terminal',
+  'layers',
 ]);
 
-const services = defineCollection({
-  loader: file('src/data/services.json'),
+const apps = defineCollection({
+  loader: file('src/data/apps.json'),
+  schema: z.object({
+    id: z.string(),
+    slug: z.string(),
+    order: z.number().int().positive(),
+    name: z.string(),
+    tagline: z.string(),
+    category: z.string(),
+    platform: z.string(),
+    status: z.string(),
+    featured: z.boolean().default(false),
+    previewType: z.enum(['sonoprep', 'fairshare', 'local-ai']),
+    summary: z.string(),
+    problem: z.string(),
+    highlights: z.array(
+      z.object({
+        title: z.string(),
+        detail: z.string(),
+      })
+    ),
+    specs: z.array(
+      z.object({
+        label: z.string(),
+        value: z.string(),
+      })
+    ),
+    tags: z.array(z.string()).min(1),
+    ctaLabel: z.string(),
+    ctaTopic: z.string(),
+  }),
+});
+
+const capabilities = defineCollection({
+  loader: file('src/data/capabilities.json'),
   schema: z.object({
     id: z.string(),
     order: z.number().int().positive(),
@@ -31,43 +72,7 @@ const services = defineCollection({
   }),
 });
 
-const pricing = defineCollection({
-  loader: file('src/data/pricing.json'),
-  schema: z.object({
-    id: z.string(),
-    order: z.number().int().positive(),
-    tierLabel: z.string(),
-    name: z.string(),
-    description: z.string(),
-    priceAmount: z.string(),
-    pricePeriod: z.string().optional(),
-    priceNote: z.string(),
-    featured: z.boolean().default(false),
-    badge: z.string().optional(),
-    features: z.array(
-      z.object({
-        text: z.string(),
-        emphasis: z.boolean().default(false),
-      })
-    ),
-    ctaLabel: z.string(),
-    ctaStyle: z.enum(['primary', 'ghost']),
-  }),
-});
-
-const hourlyRates = defineCollection({
-  loader: file('src/data/hourly.json'),
-  schema: z.object({
-    id: z.string(),
-    order: z.number().int().positive(),
-    rate: z.string(),
-    label: z.string(),
-    note: z.string(),
-  }),
-});
-
 export const collections = {
-  services,
-  pricing,
-  hourlyRates,
+  apps,
+  capabilities,
 };

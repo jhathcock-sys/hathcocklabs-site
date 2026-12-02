@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Contact — Hathcock Labs"
+  description="Get in touch with Hathcock Labs regarding SonoPrep Pro, FairShare, Local AI Homelab Kits, or selective consulting in Dover, Delaware."
+  canonicalPath="/contact"
+>
+  <Navbar />
+  <main class="relative z-10 py-16 sm:py-24">
+    <div class="section-container">
+      <div class="mx-auto mb-12 max-w-[640px] text-center">
+        <div class="section-kicker">Contact &amp; Scoping</div>
+        <h1 class="mb-4 font-[var(--font-head)] text-[clamp(2.2rem,5vw,3.3rem)] font-bold leading-tight tracking-[-0.03em]">
+          Start a direct conversation.
+        </h1>
+        <p class="mb-3 text-base leading-relaxed text-[var(--fg-muted)]">
+          Product feedback, early access requests, or consulting scoping — messages go straight to James Hathcock.
+        </p>
+        <p class="font-mono text-xs text-[var(--fg-muted)]">
+          Direct email:{' '}
+          <a href="mailto:james@hathcocklabs.io" class="text-[var(--copper)] no-underline hover:underline">
+            james@hathcocklabs.io
+          </a>
+        </p>
+      </div>
+
+      <ContactForm />
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

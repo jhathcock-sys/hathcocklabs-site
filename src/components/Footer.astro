@@ -2,25 +2,45 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative z-10 border-t border-[var(--border)] px-6 py-10 sm:px-8">
-  <div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-    <a href="#hero" class="no-underline">
-      <img src="/logo.svg" alt="Hathcock Labs" height="32" class="block h-8 w-auto" />
-    </a>
-    <p class="text-xs text-[var(--fg-muted)]">&copy; {year} Hathcock Labs · Dover, Delaware</p>
-    <ul class="flex list-none gap-6">
+<footer class="relative z-10 border-t border-[var(--border)] py-12">
+  <div class="section-container flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+    <div class="flex flex-col gap-1.5">
+      <a href="/" class="inline-flex items-center gap-2.5 no-underline">
+        <span class="flex h-6 w-6 items-center justify-center rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] font-mono text-[0.65rem] font-semibold text-[var(--copper)]">
+          HL
+        </span>
+        <span class="font-[var(--font-head)] text-sm font-semibold tracking-[-0.01em] text-[var(--fg)]">
+          Hathcock Labs
+        </span>
+      </a>
+      <p class="font-mono text-xs text-[var(--fg-muted)]">
+        &copy; {year} Hathcock Labs · Dover, Delaware
+      </p>
+    </div>
+
+    <ul class="flex flex-wrap list-none gap-6">
       <li>
-        <a href="#services" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]">
-          Services
+        <a href="/apps/sonoprep" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          SonoPrep Pro
         </a>
       </li>
       <li>
-        <a href="#about" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]">
-          About
+        <a href="/apps/fairshare" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          FairShare
         </a>
       </li>
       <li>
-        <a href="#contact" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--cyan)]">
+        <a href="/apps/local-ai-kits" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          Local AI Kits
+        </a>
+      </li>
+      <li>
+        <a href="/consulting" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          Consulting
+        </a>
+      </li>
+      <li>
+        <a href="/contact" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
           Contact
         </a>
       </li>
