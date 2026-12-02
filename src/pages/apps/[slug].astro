@@ -15,12 +15,30 @@ export async function getStaticPaths() {
 }
 
 const { app } = Astro.props;
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.name,
+  applicationCategory: app.category,
+  operatingSystem: app.platform,
+  description: app.summary,
+  url: `https://hathcocklabs.io/apps/${app.slug}`,
+  image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
+  publisher: {
+    '@type': 'Organization',
+    name: 'Hathcock Labs',
+    url: 'https://hathcocklabs.io',
+  },
+};
 ---
 
 <BaseLayout
   title={`${app.name} — Hathcock Labs`}
   description={app.summary}
   canonicalPath={`/apps/${app.slug}`}
+  ogImage={`/images/og/${app.slug}.jpg`}
+  jsonLd={softwareSchema}
 >
   <Navbar />
   <main class="relative z-10">

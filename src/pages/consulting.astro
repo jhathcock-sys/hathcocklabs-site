@@ -11,12 +11,33 @@ import Footer from '../components/Footer.astro';
 const capabilities = (await getCollection('capabilities')).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+const consultingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Hathcock Labs — AI & Infrastructure Consulting',
+  url: 'https://hathcocklabs.io/consulting',
+  email: 'james@hathcocklabs.io',
+  areaServed: [
+    { '@type': 'City', name: 'Dover, DE' },
+    { '@type': 'AdministrativeArea', name: 'Kent County, Delaware' },
+    { '@type': 'State', name: 'Delaware' },
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dover',
+    addressRegion: 'DE',
+    addressCountry: 'US',
+  },
+  serviceType: capabilities.map((c) => c.data.title),
+};
 ---
 
 <BaseLayout
   title="Consulting & Infrastructure Advisory — Hathcock Labs"
   description="Selective on-premise local AI deployment, HIPAA & PCI DSS architecture, Microsoft Azure/M365 engineering, and disaster recovery consulting in Dover, Delaware."
   canonicalPath="/consulting"
+  jsonLd={consultingSchema}
 >
   <Navbar />
   <main class="relative z-10">

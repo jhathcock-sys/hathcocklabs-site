@@ -6,21 +6,30 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title = 'Hathcock Labs — Independent Software Studio & AI Engineering Lab',
   description = 'Independent software studio and AI/security engineering lab in Dover, Delaware. Creators of SonoPrep Pro, FamilySplit, and Local AI Homelab Kits — plus selective on-premise AI and infrastructure consulting.',
   canonicalPath = '/',
+  ogImage = '/images/og/studio.jpg',
+  noindex = false,
+  jsonLd,
 } = Astro.props;
 
-const canonicalURL = new URL(canonicalPath, Astro.site ?? 'https://hathcocklabs.io');
+const siteBase = Astro.site ?? new URL('https://hathcocklabs.io');
+const canonicalURL = new URL(canonicalPath, siteBase);
+const ogImageURL = new URL(ogImage, siteBase);
 
-const structuredData = {
+const orgSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Hathcock Labs',
   url: 'https://hathcocklabs.io',
+  logo: 'https://hathcocklabs.io/logo.svg',
   email: 'james@hathcocklabs.io',
   description,
   address: {
@@ -35,6 +44,9 @@ const structuredData = {
     jobTitle: 'Founder & Principal Systems Engineer',
   },
 };
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [orgSchema, ...extraSchemas];
 ---
 
 <!doctype html>
@@ -45,14 +57,21 @@ const structuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.toString()} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hathcock Labs" />
     <meta property="og:url" content={canonicalURL.toString()} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageURL.toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.toString()} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.svg" />
@@ -65,7 +84,9 @@ const structuredData = {
     />
 
     <ClientRouter />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body>
     <slot />
