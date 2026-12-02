@@ -1,0 +1,2 @@
+/apps/fairshare /apps/familysplit 301
+/apps/fairshare/* /apps/familysplit/:splat 301

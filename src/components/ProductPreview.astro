@@ -1,6 +1,6 @@
 ---
 interface Props {
-  type: 'sonoprep' | 'fairshare' | 'local-ai';
+  type: 'sonoprep' | 'familysplit' | 'local-ai';
   size?: 'card' | 'detail';
 }
 
@@ -68,27 +68,27 @@ const isDetail = size === 'detail';
     </div>
   )}
 
-  {type === 'fairshare' && (
+  {type === 'familysplit' && (
     <div>
       <div class="mb-3 flex items-center justify-between text-[0.68rem] tracking-wider text-[var(--fg-muted)]">
-        <span class="text-[var(--copper)]">/fairshare balance</span>
+        <span class="text-[var(--copper)]">FAMILYSPLIT · /TODAY + /KIOSK</span>
         <span class="rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] px-1.5 py-0.5 text-[0.62rem] text-[var(--copper)]">
-          EF1 VERIFIED
+          EF1 + AWAY MODE
         </span>
       </div>
 
       <div class="space-y-2.5 text-xs tabular-nums">
         <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2">
-          <span class="text-[var(--fg)]">Alex · Kitchen + Trash</span>
-          <span class="text-[var(--emerald)]">98% eq</span>
+          <span class="text-[var(--fg)]">Recurring Chores · Kitchen &amp; Floors</span>
+          <span class="text-[var(--emerald)]">EF1 Balanced</span>
         </div>
         <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2">
-          <span class="text-[var(--fg)]">Jordan · Floors + Utilities</span>
-          <span class="text-[var(--emerald)]">100% eq</span>
+          <span class="text-[var(--fg)]">Kid Kiosk · Allowance Ledger</span>
+          <span class="text-[var(--emerald)]">COPPA Safe</span>
         </div>
         <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2">
-          <span class="text-[var(--fg)]">Sam · Bath + Groceries</span>
-          <span class="text-[var(--copper)]">+$0.00 IOU</span>
+          <span class="text-[var(--fg)]">Shared Bills · Utilities Split</span>
+          <span class="text-[var(--copper)]">Settled</span>
         </div>
       </div>
     </div>

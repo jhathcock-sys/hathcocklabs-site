@@ -61,7 +61,7 @@ const apps = defineCollection({
         })
       )
       .optional(),
-    previewType: z.enum(['sonoprep', 'fairshare', 'local-ai']),
+    previewType: z.enum(['sonoprep', 'familysplit', 'local-ai']),
     summary: z.string(),
     problem: z.string(),
     highlights: z.array(
