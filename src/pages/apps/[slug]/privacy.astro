@@ -27,7 +27,7 @@ const { app } = Astro.props;
     <div class="section-container max-w-3xl">
       <a
         href={`/apps/${app.slug}/`}
-        class="hit-target mb-7 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]"
+        class="hit-target mb-7 inline-flex items-center gap-1.5 font-mono text-label uppercase tracking-wider text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]"
       >
         <Icon name="arrow-left" size={14} />
         Back to {app.name}
@@ -37,12 +37,12 @@ const { app } = Astro.props;
       <h1 class="mb-3 font-head text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
         {app.name} Privacy Policy
       </h1>
-      <p class="mb-8 font-mono text-xs text-[var(--fg-muted)]">
+      <p class="mb-8 font-mono text-label text-[var(--fg-muted)]">
         Effective Date: {app.legal.effectiveDate} <span aria-hidden="true">·</span> Publisher: Hathcock Labs (Dover, DE)
       </p>
 
       <div class="mb-10 rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] p-5 text-base leading-relaxed text-[var(--fg)]">
-        <strong class="font-mono text-xs uppercase tracking-wider text-[var(--copper)]">Summary:</strong>{' '}
+        <strong class="font-mono text-label uppercase tracking-wider text-[var(--copper)]">Summary:</strong>{' '}
         {app.legal.dataSummary}
       </div>
 
@@ -61,7 +61,7 @@ const { app } = Astro.props;
         ))}
       </div>
 
-      <div class="mt-12 flex flex-wrap gap-5 border-t border-[var(--border)] pt-6 font-mono text-xs">
+      <div class="mt-12 flex flex-wrap gap-5 border-t border-[var(--border)] pt-6 font-mono text-label">
         <a href={`/apps/${app.slug}/terms/`} class="hit-target text-[var(--copper)] no-underline hover:underline">
           Terms of Use →
         </a>

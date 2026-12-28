@@ -17,12 +17,17 @@ const fillId = `dopplerFill-${type}-${size}`;
 >
   {type === 'sonoprep' && (
     <div class="relative overflow-hidden">
-      <div class="mb-3 flex items-center justify-between text-xs tracking-wider text-[var(--fg-muted)]">
-        <span class="inline-flex items-center gap-1.5 text-[var(--copper)]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
-          DOPPLER PW <span aria-hidden="true">·</span> ICA PROX
+      <div
+        class:list={[
+          'mb-3 flex gap-1.5 text-label tracking-wider text-[var(--fg-muted)]',
+          isDetail ? 'flex-row items-center justify-between gap-x-4' : 'flex-col',
+        ]}
+      >
+        <span class="inline-flex min-w-0 items-center gap-1.5 text-[var(--copper)]">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
+          <span class="whitespace-nowrap">DOPPLER PW <span aria-hidden="true">·</span> ICA PROX</span>
         </span>
-        <span class="tabular-nums">LOCAL VAULT</span>
+        <span class="shrink-0 whitespace-nowrap tabular-nums">LOCAL VAULT</span>
       </div>
 
       <svg
@@ -52,7 +57,7 @@ const fillId = `dopplerFill-${type}-${size}`;
         </defs>
       </svg>
 
-      <div class="mt-3 grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-3 text-xs tabular-nums">
+      <div class="mt-3 grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-3 text-label tabular-nums">
         <div>
           <div class="text-[var(--fg-muted)]">ICA PSV</div>
           <div class="font-semibold text-[var(--fg)]">248 cm/s</div>
@@ -71,25 +76,25 @@ const fillId = `dopplerFill-${type}-${size}`;
 
   {type === 'familysplit' && (
     <div>
-      <div class="mb-3 flex items-center justify-between text-xs tracking-wider text-[var(--fg-muted)]">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-label tracking-wider text-[var(--fg-muted)]">
         <span class="text-[var(--copper)]">FAMILYSPLIT <span aria-hidden="true">·</span> /TODAY + /KIOSK</span>
-        <span class="rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] px-1.5 py-0.5 text-xs text-[var(--copper)]">
+        <span class="rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] px-1.5 py-0.5 text-label text-[var(--copper)]">
           EF1 + AWAY MODE
         </span>
       </div>
 
-      <div class="space-y-2.5 text-base tabular-nums">
-        <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
-          <span class="text-[var(--fg)]">Recurring chores</span>
-          <span class="text-[var(--emerald)]">EF1 Balanced</span>
+      <div class:list={['space-y-2.5 tabular-nums', isDetail ? 'text-base' : 'text-sm']}>
+        <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
+          <span class="min-w-0 text-[var(--fg)]">Recurring chores</span>
+          <span class="shrink-0 whitespace-nowrap text-[var(--emerald)]">EF1 Balanced</span>
         </div>
-        <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
-          <span class="text-[var(--fg)]">Kid kiosk ledger</span>
-          <span class="text-[var(--emerald)]">COPPA Safe</span>
+        <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
+          <span class="min-w-0 text-[var(--fg)]">Kid kiosk ledger</span>
+          <span class="shrink-0 whitespace-nowrap text-[var(--emerald)]">COPPA Safe</span>
         </div>
-        <div class="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
-          <span class="text-[var(--fg)]">Shared bills</span>
-          <span class="text-[var(--copper)]">Settled</span>
+        <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
+          <span class="min-w-0 text-[var(--fg)]">Shared bills</span>
+          <span class="shrink-0 whitespace-nowrap text-[var(--copper)]">Settled</span>
         </div>
       </div>
     </div>
@@ -97,33 +102,37 @@ const fillId = `dopplerFill-${type}-${size}`;
 
   {type === 'local-ai' && (
     <div>
-      <div class="mb-3 flex items-center justify-between text-xs tracking-wider text-[var(--fg-muted)]">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-label tracking-wider text-[var(--fg-muted)]">
         <span class="text-[var(--copper)]">VRAM + KV-CACHE BUDGET</span>
         <span class="tabular-nums">ZERO CLOUD</span>
       </div>
 
-      <div class="space-y-2.5 text-base tabular-nums">
+      <div class:list={['space-y-2.5 tabular-nums', isDetail ? 'text-base' : 'text-label']}>
         <div>
-          <div class="mb-1 flex justify-between">
-            <span class="text-[var(--fg)]">14B <span aria-hidden="true">·</span> Q4_K_M + 32K ctx</span>
-            <span class="text-[var(--copper)]">11.4 GB</span>
+          <div class="mb-1 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
+            <span class="whitespace-nowrap text-[var(--fg)]">
+              14B <span aria-hidden="true">·</span> Q4_K_M + 32K&nbsp;ctx
+            </span>
+            <span class="whitespace-nowrap text-right text-[var(--copper)]">11.4&nbsp;GB</span>
           </div>
           <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-overlay)]">
             <div class="h-full w-[48%] rounded-full bg-[var(--copper)]"></div>
           </div>
         </div>
         <div>
-          <div class="mb-1 flex justify-between">
-            <span class="text-[var(--fg)]">32B <span aria-hidden="true">·</span> Q4_K_M + 16K ctx</span>
-            <span class="text-[var(--fg-muted)]">22.1 GB</span>
+          <div class="mb-1 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
+            <span class="whitespace-nowrap text-[var(--fg)]">
+              32B <span aria-hidden="true">·</span> Q4_K_M + 16K&nbsp;ctx
+            </span>
+            <span class="whitespace-nowrap text-right text-[var(--fg-muted)]">22.1&nbsp;GB</span>
           </div>
           <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-overlay)]">
             <div class="h-full w-[76%] rounded-full bg-[var(--copper-dim)]"></div>
           </div>
         </div>
-        <div class="flex items-center justify-between border-t border-[var(--border)] pt-2 text-xs text-[var(--fg-muted)]">
-          <span>TAILSCALE SPLIT-DNS</span>
-          <span class="text-[var(--emerald)]">0 PUBLIC PORTS</span>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--border)] pt-2 text-label text-[var(--fg-muted)]">
+          <span class="whitespace-nowrap">TAILSCALE SPLIT-DNS</span>
+          <span class="whitespace-nowrap text-[var(--emerald)]">0 PUBLIC PORTS</span>
         </div>
       </div>
     </div>
