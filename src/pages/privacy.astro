@@ -2,12 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { PAGE_SEO, breadcrumbSchema } from '../lib/seo';
 ---
 
 <BaseLayout
-  title="Privacy Policy — Hathcock Labs"
-  description="Website privacy policy for hathcocklabs.io — zero tracking cookies, Cloudflare edge delivery, and direct contact inquiry handling."
+  title={PAGE_SEO.privacy.title}
+  description={PAGE_SEO.privacy.description}
   canonicalPath="/privacy/"
+  ogImageAlt={PAGE_SEO.privacy.ogImageAlt}
+  jsonLd={breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy/' },
+  ])}
 >
   <Navbar />
   <main id="main-content" class="relative z-10 py-14 sm:py-20">

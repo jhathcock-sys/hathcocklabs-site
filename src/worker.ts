@@ -19,6 +19,8 @@ const clip = (value: unknown, max: number): string => String(value ?? '').slice(
 
 const noContent = (): Response => new Response(null, { status: 204 });
 
+const FILE_EXTENSION = /\.[a-zA-Z0-9]+$/;
+
 async function handleEvent(request: Request, env: Env): Promise<Response> {
   if (request.method === 'OPTIONS' || request.method === 'HEAD') {
     return noContent();
@@ -48,11 +50,30 @@ async function handleEvent(request: Request, env: Env): Promise<Response> {
   return noContent();
 }
 
+function permanentRedirect(url: URL, pathname: string): Response {
+  const next = new URL(url.toString());
+  next.pathname = pathname;
+  return Response.redirect(next.toString(), 308);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
     if (url.pathname === '/api/event' || url.pathname === '/api/event/') {
       return handleEvent(request, env);
+    }
+
+    if (url.pathname === '/sitemap.xml' || url.pathname === '/sitemap.xml/') {
+      return permanentRedirect(url, '/sitemap-index.xml');
+    }
+
+    if (
+      url.pathname !== '/' &&
+      !url.pathname.endsWith('/') &&
+      !FILE_EXTENSION.test(url.pathname)
+    ) {
+      return permanentRedirect(url, `${url.pathname}/`);
     }
 
     return env.ASSETS.fetch(request);

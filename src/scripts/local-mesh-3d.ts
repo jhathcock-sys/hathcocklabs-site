@@ -807,6 +807,68 @@ function formatTelemetry(
   return `${node.shortLabel} · ${node.egress} · ${spec.vramLabel} VRAM · ${spec.contextLabel} · ${tokPerSec} tok/s · ${phaseBit}`;
 }
 
+const NARROW_LABELS: Record<string, string> = {
+  'INFERENCE CORE': 'CORE',
+  'SONOPREP iOS': 'SONO',
+  WORKSTATION: 'MAC',
+  'LOCAL VAULT': 'VAULT',
+  'PUBLIC CLOUD': 'CLOUD',
+  'WAN TELEMETRY': 'WAN',
+  'CORE ALPHA': 'ALPHA',
+  'CORE BETA': 'BETA',
+  'MESH ROUTER': 'ROUTER',
+  FAMILYSPLIT: 'SPLIT',
+  'ENG STUDIO': 'ENG',
+  'OPS DESK': 'OPS',
+  'SHARED VAULT': 'VAULT',
+  'SAAS MODEL': 'SAAS',
+  '4U GPU RACK': 'RACK',
+  'MESH SWITCH': 'SWITCH',
+  'CLINICAL LAB': 'LAB',
+  'FIELD iOS': 'iOS',
+  'ENG POD': 'ENG',
+  'LEGAL / FIN': 'LEGAL',
+};
+
+interface LabelCandidate {
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  priority: number;
+  fill: string;
+  font: string;
+}
+
+function labelsOverlap(a: LabelCandidate, b: LabelCandidate): boolean {
+  return !(
+    a.x + a.width / 2 + 3 < b.x - b.width / 2 ||
+    a.x - a.width / 2 - 3 > b.x + b.width / 2 ||
+    a.y + 2 < b.y - b.height ||
+    a.y - a.height - 2 > b.y
+  );
+}
+
+function resolveLabelCollisions(labels: LabelCandidate[], minY: number, maxY: number): LabelCandidate[] {
+  const ordered = [...labels].sort((a, b) => b.priority - a.priority || a.y - b.y);
+  const placed: LabelCandidate[] = [];
+  for (const label of ordered) {
+    const candidate = { ...label };
+    const offsets = [0, -11, 11, -22, 22, -33, 33];
+    let fitted = false;
+    for (const offset of offsets) {
+      candidate.y = Math.min(maxY, Math.max(minY, label.y + offset));
+      if (!placed.some((other) => labelsOverlap(candidate, other))) {
+        fitted = true;
+        break;
+      }
+    }
+    if (fitted || candidate.priority >= 3) placed.push({ ...candidate });
+  }
+  return placed;
+}
+
 let activeCleanup: (() => void) | null = null;
 
 export function initLocalMeshHero3D(): void {
@@ -832,6 +894,8 @@ function mountLocalMeshHero3D(): (() => void) | null {
   if (!ctx) return null;
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+  const narrowViewportQuery = window.matchMedia('(max-width: 767px)');
 
   const state = {
     topologyId: 'team' as TopologyId,
@@ -872,6 +936,10 @@ function mountLocalMeshHero3D(): (() => void) | null {
   let width = 320;
   let height = 320;
   let dpr = 1;
+  let cachedBgGrad: CanvasGradient | null = null;
+  let cachedBgKey = '';
+  let cachedScrim: CanvasGradient | null = null;
+  let cachedScrimKey = '';
   let rafId = 0;
   let lastTs = performance.now();
   let running = false;
@@ -980,15 +1048,27 @@ function mountLocalMeshHero3D(): (() => void) | null {
     requestFrame();
   };
 
+  const mobileLike = (): boolean =>
+    coarsePointerQuery.matches || narrowViewportQuery.matches || window.innerWidth < 768;
+
+  const targetDpr = (): number => {
+    const native = Math.min(window.devicePixelRatio || 1, 2);
+    if (state.reducedMotion) return native;
+    if (mobileLike()) return 1;
+    return native;
+  };
+
   const resize = (): void => {
     const rect = viewport.getBoundingClientRect();
     width = Math.max(280, Math.round(rect.width));
     height = Math.max(280, Math.round(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = targetDpr();
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
+    cachedBgGrad = null;
+    cachedScrim = null;
     requestFrame();
   };
 
@@ -1159,31 +1239,39 @@ function mountLocalMeshHero3D(): (() => void) | null {
     const cy = hudTop + sceneHeight * 0.56;
     const fov = Math.min(width, sceneHeight) * 1.08;
 
-    const bgGrad = ctx.createRadialGradient(cx, cy - 20, 24, cx, cy, Math.max(width, height) * 0.65);
-    bgGrad.addColorStop(0, rgba(217, 130, 59, 0.1 + coreFlare * 0.12));
-    bgGrad.addColorStop(0.45, 'rgba(19, 22, 28, 0.55)');
-    bgGrad.addColorStop(1, 'rgba(7, 8, 11, 0.95)');
-    ctx.fillStyle = bgGrad;
+    const flareBucket = Math.round(coreFlare * 8);
+    const bgKey = `${width}x${height}:${cx.toFixed(1)}:${cy.toFixed(1)}:${flareBucket}`;
+    if (!cachedBgGrad || cachedBgKey !== bgKey) {
+      cachedBgGrad = ctx.createRadialGradient(cx, cy - 20, 24, cx, cy, Math.max(width, height) * 0.65);
+      cachedBgGrad.addColorStop(0, rgba(217, 130, 59, 0.1 + (flareBucket / 8) * 0.12));
+      cachedBgGrad.addColorStop(0.45, 'rgba(19, 22, 28, 0.55)');
+      cachedBgGrad.addColorStop(1, 'rgba(7, 8, 11, 0.95)');
+      cachedBgKey = bgKey;
+    }
+    ctx.fillStyle = cachedBgGrad;
     ctx.fillRect(0, 0, width, height);
 
     ctx.lineWidth = 1;
     const gridExtent = 6;
-    for (let g = -gridExtent; g <= gridExtent; g++) {
-      ctx.strokeStyle = rgba(148, 163, 184, g === 0 ? 0.16 : 0.065);
-      const a1 = projectPoint({ x: g, y: 0, z: -gridExtent }, state.yaw, state.pitch, state.dist, cx, cy, fov);
-      const b1 = projectPoint({ x: g, y: 0, z: gridExtent }, state.yaw, state.pitch, state.dist, cx, cy, fov);
+    const strokeGrid = (axisOnly: boolean): void => {
       ctx.beginPath();
-      ctx.moveTo(a1.x, a1.y);
-      ctx.lineTo(b1.x, b1.y);
+      for (let g = -gridExtent; g <= gridExtent; g++) {
+        if (axisOnly ? g !== 0 : g === 0) continue;
+        const a1 = projectPoint({ x: g, y: 0, z: -gridExtent }, state.yaw, state.pitch, state.dist, cx, cy, fov);
+        const b1 = projectPoint({ x: g, y: 0, z: gridExtent }, state.yaw, state.pitch, state.dist, cx, cy, fov);
+        ctx.moveTo(a1.x, a1.y);
+        ctx.lineTo(b1.x, b1.y);
+        const a2 = projectPoint({ x: -gridExtent, y: 0, z: g }, state.yaw, state.pitch, state.dist, cx, cy, fov);
+        const b2 = projectPoint({ x: gridExtent, y: 0, z: g }, state.yaw, state.pitch, state.dist, cx, cy, fov);
+        ctx.moveTo(a2.x, a2.y);
+        ctx.lineTo(b2.x, b2.y);
+      }
       ctx.stroke();
-
-      const a2 = projectPoint({ x: -gridExtent, y: 0, z: g }, state.yaw, state.pitch, state.dist, cx, cy, fov);
-      const b2 = projectPoint({ x: gridExtent, y: 0, z: g }, state.yaw, state.pitch, state.dist, cx, cy, fov);
-      ctx.beginPath();
-      ctx.moveTo(a2.x, a2.y);
-      ctx.lineTo(b2.x, b2.y);
-      ctx.stroke();
-    }
+    };
+    ctx.strokeStyle = rgba(148, 163, 184, 0.065);
+    strokeGrid(false);
+    ctx.strokeStyle = rgba(148, 163, 184, 0.16);
+    strokeGrid(true);
 
     const radius = state.perimeterRadius;
     drawRing(
@@ -1453,6 +1541,8 @@ function mountLocalMeshHero3D(): (() => void) | null {
       .sort((a, b) => b.depth - a.depth);
 
     const newHits: ScreenHit[] = [];
+    const labelCandidates: LabelCandidate[] = [];
+    const narrowLabels = width <= 420;
 
     for (const item of sortedNodes) {
       const node = item.node;
@@ -1705,14 +1795,16 @@ function mountLocalMeshHero3D(): (() => void) | null {
       const labelY = boxInfo.topCenter.y - (node.spec.kind === 'core' ? 18 : 13);
       const labelX =
         node.spec.kind === 'core' && Math.abs(node.x) > 0.2
-          ? boxInfo.topCenter.x + (node.x < 0 ? -22 : 22)
+          ? boxInfo.topCenter.x + (node.x < 0 ? (narrowLabels ? -16 : -22) : narrowLabels ? 16 : 22)
           : boxInfo.topCenter.x;
-      ctx.font =
-        isSelected || isHovered
+      const labelFont = narrowLabels
+        ? isSelected || isHovered
+          ? '600 9px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '500 8.5px ui-monospace, SFMono-Regular, Menlo, monospace'
+        : isSelected || isHovered
           ? '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace'
           : '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillStyle =
+      const labelFill =
         node.spec.kind === 'cloud'
           ? isSelected || isHovered
             ? '#FCA5A5'
@@ -1722,8 +1814,21 @@ function mountLocalMeshHero3D(): (() => void) | null {
             : 'rgba(226, 232, 240, 0.78)';
       const showLabel =
         !compactHud || isSelected || isHovered || node.spec.kind === 'core' || node.spec.kind === 'vault';
-      if (showLabel && labelY > hudTop - 4) {
-        ctx.fillText(node.spec.shortLabel, labelX, labelY);
+      if (showLabel && labelY > hudTop - 4 && node.active) {
+        const text = narrowLabels
+          ? (NARROW_LABELS[node.spec.shortLabel] ?? node.spec.shortLabel)
+          : node.spec.shortLabel;
+        ctx.font = labelFont;
+        labelCandidates.push({
+          text,
+          x: labelX,
+          y: labelY,
+          width: ctx.measureText(text).width,
+          height: narrowLabels ? 10 : 12,
+          priority: isSelected || isHovered ? 4 : node.spec.kind === 'core' ? 3 : node.spec.kind === 'vault' ? 2 : 1,
+          fill: labelFill,
+          font: labelFont,
+        });
       }
       ctx.restore();
 
@@ -1740,10 +1845,22 @@ function mountLocalMeshHero3D(): (() => void) | null {
 
     state.hits = newHits;
 
-    const topScrim = ctx.createLinearGradient(0, 0, 0, hudTop);
-    topScrim.addColorStop(0, 'rgba(11, 12, 15, 0.88)');
-    topScrim.addColorStop(1, 'rgba(11, 12, 15, 0)');
-    ctx.fillStyle = topScrim;
+    const resolvedLabels = resolveLabelCollisions(labelCandidates, hudTop + 8, height - hudBottom - 8);
+    ctx.textAlign = 'center';
+    for (const label of resolvedLabels) {
+      ctx.font = label.font;
+      ctx.fillStyle = label.fill;
+      ctx.fillText(label.text, label.x, label.y);
+    }
+
+    const scrimKey = `${width}x${hudTop}`;
+    if (!cachedScrim || cachedScrimKey !== scrimKey) {
+      cachedScrim = ctx.createLinearGradient(0, 0, 0, hudTop);
+      cachedScrim.addColorStop(0, 'rgba(11, 12, 15, 0.88)');
+      cachedScrim.addColorStop(1, 'rgba(11, 12, 15, 0)');
+      cachedScrimKey = scrimKey;
+    }
+    ctx.fillStyle = cachedScrim;
     ctx.fillRect(0, 0, width, hudTop);
 
     ctx.textAlign = 'left';
@@ -1950,7 +2067,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
       state.hoverParallaxX = 0;
       state.hoverParallaxY = 0;
     }
-    requestFrame();
+    resize();
   };
 
   const onVisibility = (): void => {

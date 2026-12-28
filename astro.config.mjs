@@ -6,7 +6,11 @@ export default defineConfig({
   site: 'https://hathcocklabs.io',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      lastmod: new Date(),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: {

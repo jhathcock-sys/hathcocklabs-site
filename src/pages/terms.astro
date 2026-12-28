@@ -2,12 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { PAGE_SEO, breadcrumbSchema } from '../lib/seo';
 ---
 
 <BaseLayout
-  title="Terms of Use — Hathcock Labs"
-  description="Website terms of use for hathcocklabs.io and links to product-specific terms."
+  title={PAGE_SEO.terms.title}
+  description={PAGE_SEO.terms.description}
   canonicalPath="/terms/"
+  ogImageAlt={PAGE_SEO.terms.ogImageAlt}
+  jsonLd={breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Terms of Use', path: '/terms/' },
+  ])}
 >
   <Navbar />
   <main id="main-content" class="relative z-10 py-14 sm:py-20">

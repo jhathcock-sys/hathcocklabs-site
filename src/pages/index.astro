@@ -6,6 +6,7 @@ import ProductBento from '../components/ProductBento.astro';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../lib/icons';
 import Footer from '../components/Footer.astro';
+import { PAGE_SEO, websiteSchema } from '../lib/seo';
 
 const principles: Array<{ num: string; icon: IconName; title: string; body: string }> = [
   {
@@ -29,7 +30,13 @@ const principles: Array<{ num: string; icon: IconName; title: string; body: stri
 ];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={PAGE_SEO.home.title}
+  description={PAGE_SEO.home.description}
+  canonicalPath="/"
+  ogImageAlt={PAGE_SEO.home.ogImageAlt}
+  jsonLd={websiteSchema()}
+>
   <Navbar />
   <main id="main-content">
     <Hero />
