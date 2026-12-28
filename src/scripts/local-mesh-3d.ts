@@ -6,7 +6,7 @@
  */
 
 type TopologyId = 'single' | 'team' | 'rack';
-type NodeKind = 'core' | 'router' | 'vault' | 'ios' | 'workstation' | 'cloud';
+type NodeKind = 'core' | 'router' | 'vault' | 'workflow' | 'workstation' | 'cloud';
 type InferencePhase = 'idle' | 'dispatch' | 'compute' | 'stream';
 
 interface MeshNodeSpec {
@@ -14,6 +14,7 @@ interface MeshNodeSpec {
   label: string;
   shortLabel: string;
   role: string;
+  note: string;
   kind: NodeKind;
   hardware: string;
   latency: string;
@@ -44,6 +45,9 @@ interface TopologySpec {
   inferenceSourceId: string;
   inferenceHopId?: string;
   inferenceCoreId: string;
+  referenceLatency?: string;
+  destinationHref: string;
+  destinationLabel: string;
   nodes: MeshNodeSpec[];
   links: MeshLinkSpec[];
 }
@@ -116,70 +120,76 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
   single: {
     id: 'single',
     name: 'Single Node',
-    vramLabel: '11.4 GB',
+    vramLabel: '24 GB',
     contextLabel: '32K ctx',
-    baseTokPerSec: 48,
-    peakTokPerSec: 64,
+    baseTokPerSec: 68,
+    peakTokPerSec: 86,
     perimeterRadius: 3.35,
     doubleRing: false,
     defaultSelectedId: 'core-a',
-    inferenceSourceId: 'ios-sonoprep',
+    inferenceSourceId: 'n8n-local',
     inferenceCoreId: 'core-a',
+    destinationHref: '/apps/local-ai-kits/',
+    destinationLabel: 'Explore Local AI Kits →',
     nodes: [
       {
         id: 'core-a',
-        label: 'Local Inference Core',
-        shortLabel: 'INFERENCE CORE',
-        role: 'On-premise GPU compute monolith',
+        label: 'Ollama / Local LLM Core',
+        shortLabel: 'OLLAMA CORE',
+        role: 'On-premise GPU inference host',
+        note: 'Ollama serves the local model on this workstation GPU so prompts never leave the machine.',
         kind: 'core',
-        hardware: 'Apple Silicon / 11.4 GB active VRAM',
+        hardware: 'Apple Silicon / Linux GPU · 24 GB VRAM',
         latency: '0.4 ms local bus',
         egress: '0 B outbound',
         encryption: 'Air-Gapped · Local TLS 1.3',
-        statusLabel: 'Verified Local',
+        statusLabel: 'Inside 0 B Egress',
         pos: [0, 0, 0],
         size: [1.15, 0.72, 1.15],
         stacks: 1,
       },
       {
-        id: 'ios-sonoprep',
-        label: 'SonoPrep RVT & SPI (iOS)',
-        shortLabel: 'SONOPREP iOS',
-        role: 'Local-first clinical study edge client',
-        kind: 'ios',
-        hardware: 'iPhone / iPad · On-device + LAN mesh',
-        latency: '1.1 ms LAN',
+        id: 'n8n-local',
+        label: 'n8n Local Workflows',
+        shortLabel: 'N8N FLOWS',
+        role: 'On-prem automation runner',
+        note: 'n8n orchestrates local document and prompt jobs against the Ollama core without a public webhook.',
+        kind: 'workflow',
+        hardware: 'Self-hosted n8n · LAN only',
+        latency: '0.9 ms LAN',
         egress: '0 B outbound',
-        encryption: 'mTLS · Peer-pinned key',
-        statusLabel: 'Connected LAN',
-        pos: [-2.15, 0.12, 1.15],
-        size: [0.56, 0.14, 0.86],
+        encryption: 'mTLS · Local WireGuard',
+        statusLabel: 'Inside 0 B Egress',
+        pos: [-2.4, 0.1, 1.35],
+        size: [0.78, 0.28, 0.7],
       },
       {
         id: 'ws-studio',
-        label: 'Mac Workstation',
+        label: 'Mac / Linux Workstation',
         shortLabel: 'WORKSTATION',
-        role: 'Operator console & local prompt client',
+        role: 'Operator console and local prompt client',
+        note: 'The operator workstation talks only to the local Ollama core and encrypted vault on the private LAN.',
         kind: 'workstation',
-        hardware: 'macOS · Local mesh daemon',
+        hardware: 'macOS / Linux · Local mesh daemon',
         latency: '0.8 ms LAN',
         egress: '0 B outbound',
         encryption: 'mTLS · Local WireGuard',
-        statusLabel: 'Connected LAN',
-        pos: [2.1, 0.08, 1.05],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [2.45, 0.08, 1.4],
         size: [0.88, 0.24, 0.66],
       },
       {
         id: 'vault-main',
         label: 'Encrypted Local Vault',
         shortLabel: 'LOCAL VAULT',
-        role: 'At-rest RAG index & document store',
+        role: 'At-rest RAG index and document store',
+        note: 'Embeddings and source documents stay sealed on local NVMe with hardware-backed keys.',
         kind: 'vault',
         hardware: 'NVMe RAID-1 · AES-256-GCM',
         latency: '0.6 ms LAN',
         egress: '0 B outbound',
         encryption: 'Hardware-key sealed',
-        statusLabel: 'Sealed Local',
+        statusLabel: 'Inside 0 B Egress',
         pos: [0.05, 0.16, -2.05],
         size: [0.82, 0.62, 0.82],
       },
@@ -187,7 +197,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-1',
         label: 'Public Cloud API',
         shortLabel: 'PUBLIC CLOUD',
-        role: 'External internet endpoint (blocked)',
+        role: 'External internet endpoint',
+        note: 'Public model APIs are dropped at the 0 B egress perimeter and never receive prompts or documents.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Blocked at perimeter',
@@ -201,7 +212,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-2',
         label: 'External Telemetry',
         shortLabel: 'WAN TELEMETRY',
-        role: 'Third-party analytics collector (blocked)',
+        role: 'Third-party analytics collector',
+        note: 'Outbound analytics collectors are blocked so usage traces cannot leave the local kit.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Blocked at perimeter',
@@ -213,7 +225,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
       },
     ],
     links: [
-      { from: 'ios-sonoprep', to: 'core-a', kind: 'primary' },
+      { from: 'n8n-local', to: 'core-a', kind: 'primary' },
       { from: 'ws-studio', to: 'core-a', kind: 'primary' },
       { from: 'vault-main', to: 'core-a', kind: 'vault' },
     ],
@@ -221,28 +233,32 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
   team: {
     id: 'team',
     name: 'Team Mesh',
-    vramLabel: '28.6 GB',
+    vramLabel: '48 GB',
     contextLabel: '64K ctx',
     baseTokPerSec: 92,
     peakTokPerSec: 128,
     perimeterRadius: 3.95,
     doubleRing: false,
     defaultSelectedId: 'core-a',
-    inferenceSourceId: 'ios-familysplit',
+    inferenceSourceId: 'n8n-host',
     inferenceHopId: 'router-mesh',
     inferenceCoreId: 'core-a',
+    referenceLatency: '0.3 ms LAN',
+    destinationHref: '/apps/local-ai-kits/',
+    destinationLabel: 'Explore Local AI Kits →',
     nodes: [
       {
         id: 'core-a',
         label: 'Inference Node Alpha',
         shortLabel: 'CORE ALPHA',
         role: 'Primary tensor-parallel inference node',
+        note: 'Alpha holds the primary local model shard and answers team prompts over the private mesh.',
         kind: 'core',
-        hardware: 'Dual-node cluster · 14.3 GB share',
+        hardware: 'Dual-node cluster · 24 GB share',
         latency: '0.3 ms fabric',
         egress: '0 B outbound',
         encryption: 'Air-Gapped · Local TLS 1.3',
-        statusLabel: 'Verified Local',
+        statusLabel: 'Inside 0 B Egress',
         pos: [-0.82, 0, -0.35],
         size: [1.02, 0.78, 1.02],
         stacks: 1,
@@ -251,13 +267,14 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'core-b',
         label: 'Inference Node Beta',
         shortLabel: 'CORE BETA',
-        role: 'Secondary inference & embedding node',
+        role: 'Secondary inference and embedding node',
+        note: 'Beta runs embeddings and overflow generation so the team mesh stays on local GPUs.',
         kind: 'core',
-        hardware: 'Dual-node cluster · 14.3 GB share',
+        hardware: 'Dual-node cluster · 24 GB share',
         latency: '0.3 ms fabric',
         egress: '0 B outbound',
         encryption: 'Air-Gapped · Local TLS 1.3',
-        statusLabel: 'Verified Local',
+        statusLabel: 'Inside 0 B Egress',
         pos: [0.85, 0, -0.35],
         size: [1.02, 0.78, 1.02],
         stacks: 1,
@@ -266,55 +283,44 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'router-mesh',
         label: 'Local Mesh Router',
         shortLabel: 'MESH ROUTER',
-        role: 'Zero-trust LAN scheduler & load balancer',
+        role: 'Zero-trust LAN scheduler and load balancer',
+        note: 'The mesh router schedules team jobs across Alpha and Beta without a WAN default route.',
         kind: 'router',
         hardware: '10 GbE · Hardware mTLS termination',
         latency: '0.5 ms LAN',
         egress: '0 B outbound',
         encryption: 'Strict RFC1918 ACL',
-        statusLabel: 'Routing Local',
+        statusLabel: 'Inside 0 B Egress',
         pos: [0, 0.04, 1.15],
         size: [0.84, 0.34, 0.7],
       },
       {
-        id: 'ios-sonoprep',
-        label: 'SonoPrep RVT & SPI (iOS)',
-        shortLabel: 'SONOPREP iOS',
-        role: 'Mobile edge client',
-        kind: 'ios',
-        hardware: 'iOS 19 · Local Bonjour discovery',
-        latency: '1.4 ms LAN',
+        id: 'n8n-host',
+        label: 'n8n Automation Host',
+        shortLabel: 'N8N HOST',
+        role: 'Team workflow automation runner',
+        note: 'n8n fans document and retrieval jobs through the local mesh router to the inference pair.',
+        kind: 'workflow',
+        hardware: 'Self-hosted n8n · RFC1918 only',
+        latency: '1.1 ms LAN',
         egress: '0 B outbound',
-        encryption: 'mTLS · Peer-pinned key',
-        statusLabel: 'Connected LAN',
-        pos: [-2.65, 0.14, 1.55],
-        size: [0.52, 0.14, 0.8],
-      },
-      {
-        id: 'ios-familysplit',
-        label: 'FamilySplit Client',
-        shortLabel: 'FAMILYSPLIT',
-        role: 'Local-first household & web edge node',
-        kind: 'ios',
-        hardware: 'iOS + Local PWA · Optional Discord Sync',
-        latency: '1.2 ms LAN',
-        egress: '0 B outbound',
-        encryption: 'mTLS · Local sync key',
-        statusLabel: 'Connected LAN',
-        pos: [-1.15, 0.12, 2.55],
-        size: [0.54, 0.14, 0.82],
+        encryption: 'mTLS · Local WireGuard',
+        statusLabel: 'Inside 0 B Egress',
+        pos: [-2.45, 0.1, 1.85],
+        size: [0.8, 0.28, 0.7],
       },
       {
         id: 'ws-studio',
         label: 'Engineering Mac',
         shortLabel: 'ENG STUDIO',
         role: 'Primary development workstation',
+        note: 'Engineering uses this Mac as a local CLI and IDE client against the private inference mesh.',
         kind: 'workstation',
         hardware: 'macOS · Local CLI & IDE bridge',
         latency: '0.9 ms LAN',
         egress: '0 B outbound',
         encryption: 'mTLS · Local WireGuard',
-        statusLabel: 'Connected LAN',
+        statusLabel: 'Inside 0 B Egress',
         pos: [2.55, 0.08, 1.45],
         size: [0.84, 0.24, 0.64],
       },
@@ -322,27 +328,29 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'ws-ops',
         label: 'Ops Workstation',
         shortLabel: 'OPS DESK',
-        role: 'Team document & analytics workstation',
+        role: 'Team document and analytics workstation',
+        note: 'Ops reviews local documents and runbooks on a workstation that never leaves the RFC1918 mesh.',
         kind: 'workstation',
         hardware: 'macOS / Linux · Local agent client',
         latency: '1.0 ms LAN',
         egress: '0 B outbound',
         encryption: 'mTLS · Local WireGuard',
-        statusLabel: 'Connected LAN',
-        pos: [1.3, 0.08, 2.5],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [1.15, 0.08, 2.55],
         size: [0.82, 0.24, 0.62],
       },
       {
         id: 'vault-main',
         label: 'Shared Encrypted Vault',
         shortLabel: 'SHARED VAULT',
-        role: 'Team vector store & encrypted backups',
+        role: 'Team vector store and encrypted backups',
+        note: 'The shared vault keeps team embeddings and backups encrypted with a local zero-knowledge key.',
         kind: 'vault',
         hardware: '24 TB NVMe NAS · AES-256-GCM',
         latency: '0.7 ms LAN',
         egress: '0 B outbound',
         encryption: 'Zero-knowledge local key',
-        statusLabel: 'Sealed Local',
+        statusLabel: 'Inside 0 B Egress',
         pos: [0, 0.18, -2.45],
         size: [0.92, 0.68, 0.92],
       },
@@ -350,7 +358,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-1',
         label: 'Public Cloud API',
         shortLabel: 'PUBLIC CLOUD',
-        role: 'External internet endpoint (blocked)',
+        role: 'External internet endpoint',
+        note: 'Public cloud APIs are blocked at the perimeter so team prompts cannot leave the building.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Blocked at perimeter',
@@ -364,7 +373,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-2',
         label: 'External Telemetry',
         shortLabel: 'WAN TELEMETRY',
-        role: 'Third-party analytics collector (blocked)',
+        role: 'Third-party analytics collector',
+        note: 'Third-party telemetry collectors are denied so mesh usage never phones home.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Blocked at perimeter',
@@ -378,7 +388,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-3',
         label: 'SaaS Model Host',
         shortLabel: 'SAAS MODEL',
-        role: 'Remote cloud LLM endpoint (blocked)',
+        role: 'Remote cloud LLM endpoint',
+        note: 'Hosted SaaS model endpoints stay unreachable; inference remains on the local Alpha and Beta nodes.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Blocked at perimeter',
@@ -395,8 +406,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
       { from: 'router-mesh', to: 'core-b', kind: 'primary' },
       { from: 'vault-main', to: 'core-a', kind: 'vault' },
       { from: 'vault-main', to: 'core-b', kind: 'vault' },
-      { from: 'ios-sonoprep', to: 'router-mesh', kind: 'edge' },
-      { from: 'ios-familysplit', to: 'router-mesh', kind: 'edge' },
+      { from: 'n8n-host', to: 'router-mesh', kind: 'edge' },
       { from: 'ws-studio', to: 'router-mesh', kind: 'edge' },
       { from: 'ws-ops', to: 'router-mesh', kind: 'edge' },
     ],
@@ -404,29 +414,33 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
   rack: {
     id: 'rack',
     name: 'Air-Gapped Rack',
-    vramLabel: '96.0 GB',
+    vramLabel: '192 GB',
     contextLabel: '128K ctx',
-    baseTokPerSec: 164,
-    peakTokPerSec: 218,
+    baseTokPerSec: 140,
+    peakTokPerSec: 188,
     perimeterRadius: 4.35,
     doubleRing: true,
     defaultSelectedId: 'core-a',
     inferenceSourceId: 'ws-clinical',
     inferenceHopId: 'router-mesh',
     inferenceCoreId: 'core-a',
+    referenceLatency: '0.2 ms fabric',
+    destinationHref: '/consulting/',
+    destinationLabel: 'Selective Consulting →',
     nodes: [
       {
         id: 'core-a',
         label: '4U Stacked Inference Rack',
         shortLabel: '4U GPU RACK',
         role: '3-slab air-gapped enterprise GPU cluster',
+        note: 'The 4U rack keeps consulting-grade models on stacked local GPUs with no WAN uplink.',
         kind: 'core',
-        hardware: '3x Compute Blades · 96.0 GB VRAM',
+        hardware: '3x Compute Blades · 192 GB VRAM',
         latency: '0.2 ms backplane',
         egress: '0 B outbound',
         encryption: 'Physical Air-Gap · FIPS local TLS',
-        statusLabel: 'Hardened Local',
-        pos: [0, 0, -0.55],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [0, 0, -1.2],
         size: [1.38, 1.38, 1.24],
         stacks: 3,
       },
@@ -434,105 +448,98 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'router-mesh',
         label: 'Encrypted Mesh Switch',
         shortLabel: 'MESH SWITCH',
-        role: '25 GbE isolated VLAN & policy switch',
+        role: '25 GbE isolated VLAN and policy switch',
+        note: 'The mesh switch isolates department VLANs and has no physical WAN port.',
         kind: 'router',
         hardware: '25 GbE · Hardware MACsec + mTLS',
         latency: '0.3 ms fabric',
         egress: '0 B outbound',
         encryption: 'Physical WAN port absent',
-        statusLabel: 'Hardened Local',
-        pos: [0, 0.04, 1.15],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [0.18, 0.04, 1.95],
         size: [1.05, 0.36, 0.72],
       },
       {
         id: 'vault-main',
         label: 'Immutable Local Vault',
         shortLabel: 'LOCAL VAULT',
-        role: 'Encrypted corpus, audit log & snapshots',
+        role: 'Encrypted corpus, audit log, and snapshots',
+        note: 'Immutable snapshots and the audit corpus stay on the local array behind HSM-backed keys.',
         kind: 'vault',
         hardware: '64 TB NVMe Array · WORM snapshots',
         latency: '0.5 ms fabric',
         egress: '0 B outbound',
         encryption: 'HSM-backed AES-256-GCM',
-        statusLabel: 'Sealed Local',
-        pos: [0, 0.22, -2.75],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [0, 0.22, -3.15],
         size: [1.04, 0.76, 0.96],
       },
       {
         id: 'ws-clinical',
         label: 'Clinical / Lab Terminal',
         shortLabel: 'CLINICAL LAB',
-        role: 'Zero-egress research & diagnostic node',
+        role: 'Zero-egress research and diagnostic node',
+        note: 'Clinical and lab staff query local models from a hardened terminal on the air-gapped VLAN.',
         kind: 'workstation',
         hardware: 'Hardened Workstation · Local SSO',
         latency: '0.7 ms LAN',
         egress: '0 B outbound',
         encryption: 'MACsec + mTLS',
-        statusLabel: 'Verified Local',
-        pos: [-2.85, 0.08, 0.85],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [-2.95, 0.08, 0.55],
         size: [0.82, 0.24, 0.62],
-      },
-      {
-        id: 'ios-sonoprep',
-        label: 'Field iOS Fleet',
-        shortLabel: 'FIELD iOS',
-        role: 'Local-sync clinical & field tablets',
-        kind: 'ios',
-        hardware: 'Managed iOS · Local Wi-Fi VLAN',
-        latency: '1.3 ms LAN',
-        egress: '0 B outbound',
-        encryption: 'Pinned cert · No WAN route',
-        statusLabel: 'Verified Local',
-        pos: [-2.05, 0.14, 2.55],
-        size: [0.54, 0.14, 0.84],
       },
       {
         id: 'ws-studio',
         label: 'Engineering Pod',
         shortLabel: 'ENG POD',
-        role: 'Code & internal tooling inference client',
+        role: 'Code and internal tooling inference client',
+        note: 'The engineering pod reaches the rack only through the encrypted mesh switch on 10 GbE.',
         kind: 'workstation',
         hardware: 'macOS / Linux · 10 GbE LAN',
         latency: '0.6 ms LAN',
         egress: '0 B outbound',
         encryption: 'MACsec + mTLS',
-        statusLabel: 'Verified Local',
-        pos: [0, 0.08, 2.95],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [-1.55, 0.08, 2.85],
         size: [0.84, 0.24, 0.62],
       },
       {
         id: 'ws-ops',
         label: 'Operations Desk',
         shortLabel: 'OPS DESK',
-        role: 'Internal document & workflow node',
+        role: 'Internal document and workflow node',
+        note: 'Operations runs internal document workflows against the rack without a public model host.',
         kind: 'workstation',
         hardware: 'Hardened Workstation · Local SSO',
         latency: '0.7 ms LAN',
         egress: '0 B outbound',
         encryption: 'MACsec + mTLS',
-        statusLabel: 'Verified Local',
-        pos: [2.05, 0.08, 2.5],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [2.35, 0.08, 2.95],
         size: [0.82, 0.24, 0.62],
       },
       {
         id: 'ws-finance',
         label: 'Finance & Legal Node',
         shortLabel: 'LEGAL / FIN',
-        role: 'Confidential contract & ledger analysis',
+        role: 'Confidential contract and ledger analysis',
+        note: 'Finance and legal analysis stays on a dedicated air-gap VLAN attached to the local rack.',
         kind: 'workstation',
         hardware: 'Hardened Workstation · Air-Gap VLAN',
         latency: '0.7 ms LAN',
         egress: '0 B outbound',
         encryption: 'MACsec + mTLS',
-        statusLabel: 'Verified Local',
-        pos: [2.85, 0.08, 0.85],
+        statusLabel: 'Inside 0 B Egress',
+        pos: [2.95, 0.08, 0.55],
         size: [0.82, 0.24, 0.62],
       },
       {
         id: 'cloud-ext-1',
         label: 'Public Cloud API',
         shortLabel: 'PUBLIC CLOUD',
-        role: 'External internet endpoint (blocked)',
+        role: 'External internet endpoint',
+        note: 'Public cloud APIs have no route into the rack; the consulting fabric is physically air-gapped.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Physically air-gapped',
@@ -546,7 +553,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-2',
         label: 'External Telemetry',
         shortLabel: 'WAN TELEMETRY',
-        role: 'Third-party analytics collector (blocked)',
+        role: 'Third-party analytics collector',
+        note: 'External telemetry collectors cannot reach the rack because the WAN path is physically absent.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Physically air-gapped',
@@ -560,7 +568,8 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         id: 'cloud-ext-3',
         label: 'SaaS Model Host',
         shortLabel: 'SAAS MODEL',
-        role: 'Remote cloud LLM endpoint (blocked)',
+        role: 'Remote cloud LLM endpoint',
+        note: 'SaaS model hosts remain outside the double-ring perimeter with zero permitted egress.',
         kind: 'cloud',
         hardware: 'Untrusted WAN',
         latency: 'Physically air-gapped',
@@ -575,7 +584,6 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
       { from: 'router-mesh', to: 'core-a', kind: 'primary' },
       { from: 'vault-main', to: 'core-a', kind: 'vault' },
       { from: 'ws-clinical', to: 'router-mesh', kind: 'edge' },
-      { from: 'ios-sonoprep', to: 'router-mesh', kind: 'edge' },
       { from: 'ws-studio', to: 'router-mesh', kind: 'edge' },
       { from: 'ws-ops', to: 'router-mesh', kind: 'edge' },
       { from: 'ws-finance', to: 'router-mesh', kind: 'edge' },
@@ -599,7 +607,7 @@ function rgba(r: number, g: number, b: number, a: number): string {
 }
 
 function distForTopology(id: TopologyId): number {
-  if (id === 'rack') return 13.3;
+  if (id === 'rack') return 14.1;
   if (id === 'single') return 11.1;
   return 12.0;
 }
@@ -790,26 +798,18 @@ function seedNodes(topologyId: TopologyId): Map<string, AnimatedNodeState> {
   return nodes;
 }
 
-function formatTelemetry(
-  spec: TopologySpec,
-  node: MeshNodeSpec,
-  tokPerSec: number,
-  phase: InferencePhase,
-): string {
-  const phaseBit =
-    phase === 'dispatch'
-      ? 'dispatching'
-      : phase === 'compute'
-        ? 'computing'
-        : phase === 'stream'
-          ? 'streaming'
-          : node.latency;
-  return `${node.shortLabel} · ${node.egress} · ${spec.vramLabel} VRAM · ${spec.contextLabel} · ${tokPerSec} tok/s · ${phaseBit}`;
+function formatTelemetry(spec: TopologySpec, tokPerSec: number): string {
+  const latencyBit = spec.referenceLatency ? ` · ${spec.referenceLatency}` : '';
+  return `Reference profile · ${spec.name} · 0 B outbound · ${spec.vramLabel} VRAM · ${spec.contextLabel} · ${tokPerSec} tok/s${latencyBit}`;
+}
+
+function perimeterStatus(node: MeshNodeSpec): string {
+  return node.kind === 'cloud' ? 'Blocked outside 0 B Egress perimeter' : 'Inside 0 B Egress perimeter';
 }
 
 const NARROW_LABELS: Record<string, string> = {
-  'INFERENCE CORE': 'CORE',
-  'SONOPREP iOS': 'SONO',
+  'OLLAMA CORE': 'OLLAMA',
+  'N8N FLOWS': 'N8N',
   WORKSTATION: 'MAC',
   'LOCAL VAULT': 'VAULT',
   'PUBLIC CLOUD': 'CLOUD',
@@ -817,7 +817,7 @@ const NARROW_LABELS: Record<string, string> = {
   'CORE ALPHA': 'ALPHA',
   'CORE BETA': 'BETA',
   'MESH ROUTER': 'ROUTER',
-  FAMILYSPLIT: 'SPLIT',
+  'N8N HOST': 'N8N',
   'ENG STUDIO': 'ENG',
   'OPS DESK': 'OPS',
   'SHARED VAULT': 'VAULT',
@@ -825,7 +825,6 @@ const NARROW_LABELS: Record<string, string> = {
   '4U GPU RACK': 'RACK',
   'MESH SWITCH': 'SWITCH',
   'CLINICAL LAB': 'LAB',
-  'FIELD iOS': 'iOS',
   'ENG POD': 'ENG',
   'LEGAL / FIN': 'LEGAL',
 };
@@ -855,7 +854,7 @@ function resolveLabelCollisions(labels: LabelCandidate[], minY: number, maxY: nu
   const placed: LabelCandidate[] = [];
   for (const label of ordered) {
     const candidate = { ...label };
-    const offsets = [0, -11, 11, -22, 22, -33, 33];
+    const offsets = [0, -11, 11, -22, 22, -33, 33, -44, 44];
     let fitted = false;
     for (const offset of offsets) {
       candidate.y = Math.min(maxY, Math.max(minY, label.y + offset));
@@ -884,6 +883,12 @@ function mountLocalMeshHero3D(): (() => void) | null {
   const viewport = root.querySelector<HTMLElement>('[data-mesh-viewport]');
   const fallback = root.querySelector<HTMLElement>('[data-mesh-fallback]');
   const telemetryEl = root.querySelector<HTMLElement>('[data-mesh-telemetry]');
+  const inspectorEl = root.querySelector<HTMLElement>('[data-mesh-inspector]');
+  const inspectorNameEl = root.querySelector<HTMLElement>('[data-mesh-inspector-name]');
+  const inspectorRoleEl = root.querySelector<HTMLElement>('[data-mesh-inspector-role]');
+  const inspectorStatusEl = root.querySelector<HTMLElement>('[data-mesh-inspector-status]');
+  const inspectorNoteEl = root.querySelector<HTMLElement>('[data-mesh-inspector-note]');
+  const inspectorLinkEl = root.querySelector<HTMLAnchorElement>('[data-mesh-inspector-link]');
   const inferenceBtn = root.querySelector<HTMLButtonElement>('[data-mesh-inference]');
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-mesh-reset]');
   const topologyButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mesh-topology]'));
@@ -954,20 +959,47 @@ function mountLocalMeshHero3D(): (() => void) | null {
     return spec.nodes.find((node) => node.id === state.selectedNodeId) ?? spec.nodes[0];
   };
 
-  const focusedNode = (): MeshNodeSpec => {
-    const spec = currentSpec();
-    const focusId = state.hoveredNodeId ?? state.selectedNodeId;
-    return spec.nodes.find((node) => node.id === focusId) ?? selectedOrDefault();
-  };
-
   const syncTelemetry = (): void => {
     if (!telemetryEl) return;
-    telemetryEl.textContent = formatTelemetry(
-      currentSpec(),
-      focusedNode(),
-      state.lastTok,
-      state.lastPhase,
+    telemetryEl.textContent = formatTelemetry(currentSpec(), state.lastTok);
+  };
+
+  const syncInspector = (): void => {
+    const spec = currentSpec();
+    const node = selectedOrDefault();
+    if (inspectorNameEl) inspectorNameEl.textContent = node.label;
+    if (inspectorRoleEl) inspectorRoleEl.textContent = node.role;
+    if (inspectorStatusEl) inspectorStatusEl.textContent = perimeterStatus(node);
+    if (inspectorNoteEl) inspectorNoteEl.textContent = node.note;
+    if (inspectorEl) {
+      inspectorEl.dataset.blocked = node.kind === 'cloud' ? 'true' : 'false';
+    }
+    if (!inspectorLinkEl) return;
+    if (node.kind === 'cloud') {
+      inspectorLinkEl.hidden = true;
+      inspectorLinkEl.removeAttribute('href');
+      inspectorLinkEl.textContent = '';
+      return;
+    }
+    inspectorLinkEl.hidden = false;
+    inspectorLinkEl.href = spec.destinationHref;
+    inspectorLinkEl.textContent = spec.destinationLabel;
+  };
+
+  const selectNode = (id: string): void => {
+    state.selectedNodeId = id;
+    syncInspector();
+    requestFrame();
+  };
+
+  const cycleSelectedNode = (direction: number): void => {
+    const nodes = currentSpec().nodes;
+    const index = Math.max(
+      0,
+      nodes.findIndex((node) => node.id === state.selectedNodeId),
     );
+    const next = nodes[(index + direction + nodes.length) % nodes.length];
+    if (next) selectNode(next.id);
   };
 
   const syncTopologyButtons = (): void => {
@@ -985,16 +1017,14 @@ function mountLocalMeshHero3D(): (() => void) | null {
     const blockedCount = spec.nodes.filter((node) => node.kind === 'cloud').length;
     canvas.setAttribute(
       'aria-label',
-      `Interactive 3D Local Mesh topology showing ${spec.name} with ${localCount} local nodes inside an air-gapped perimeter and ${blockedCount} blocked external cloud endpoints. Drag to orbit, click a node to inspect, or use arrow keys.`,
+      `Interactive 3D Local Mesh topology showing ${spec.name} private on-premise AI with ${localCount} local nodes, zero iOS app nodes, inside an air-gapped perimeter and ${blockedCount} blocked external cloud endpoints. Drag to orbit, click a node to inspect, use [ and ] to cycle nodes, or use arrow keys.`,
     );
   };
 
   const applyTopology = (next: TopologyId): void => {
     state.topologyId = next;
     const spec = TOPOLOGIES[next];
-    if (!spec.nodes.some((node) => node.id === state.selectedNodeId)) {
-      state.selectedNodeId = spec.defaultSelectedId;
-    }
+    state.selectedNodeId = spec.defaultSelectedId;
     state.lastTok = spec.baseTokPerSec;
     state.lastPhase = 'idle';
     state.inference.active = false;
@@ -1029,6 +1059,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
     syncTopologyButtons();
     syncCanvasLabel();
     syncTelemetry();
+    syncInspector();
     requestFrame();
   };
 
@@ -1770,7 +1801,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
             accentEdge: isSelected || isHovered ? '#F5A663' : 'rgba(217, 130, 59, 0.58)',
           },
         );
-        ctx.fillStyle = node.spec.kind === 'ios' ? '#F5A663' : '#34D399';
+        ctx.fillStyle = node.spec.kind === 'workflow' ? '#F5A663' : '#34D399';
         ctx.beginPath();
         ctx.arc(boxInfo.topCenter.x, boxInfo.topCenter.y, 2.4, 0, Math.PI * 2);
         ctx.fill();
@@ -1792,7 +1823,14 @@ function mountLocalMeshHero3D(): (() => void) | null {
         ctx.setLineDash([]);
       }
 
-      const labelY = boxInfo.topCenter.y - (node.spec.kind === 'core' ? 18 : 13);
+      const sideNode = Math.abs(node.x) > 1.15 && node.spec.kind !== 'cloud';
+      const labelY =
+        node.spec.kind === 'router' && narrowLabels
+          ? boxInfo.centerProj.y + Math.max(16, boxInfo.radius * 0.55)
+          : sideNode
+            ? boxInfo.centerProj.y + Math.max(14, boxInfo.radius * 0.7)
+            : boxInfo.topCenter.y -
+              (node.spec.kind === 'core' ? 20 : node.spec.kind === 'router' ? 16 : 13);
       const labelX =
         node.spec.kind === 'core' && Math.abs(node.x) > 0.2
           ? boxInfo.topCenter.x + (node.x < 0 ? (narrowLabels ? -16 : -22) : narrowLabels ? 16 : 22)
@@ -1813,7 +1851,12 @@ function mountLocalMeshHero3D(): (() => void) | null {
             ? '#FFF7ED'
             : 'rgba(226, 232, 240, 0.78)';
       const showLabel =
-        !compactHud || isSelected || isHovered || node.spec.kind === 'core' || node.spec.kind === 'vault';
+        !compactHud ||
+        isSelected ||
+        isHovered ||
+        node.spec.kind === 'core' ||
+        node.spec.kind === 'vault' ||
+        node.spec.kind === 'router';
       if (showLabel && labelY > hudTop - 4 && node.active) {
         const text = narrowLabels
           ? (NARROW_LABELS[node.spec.shortLabel] ?? node.spec.shortLabel)
@@ -1825,7 +1868,14 @@ function mountLocalMeshHero3D(): (() => void) | null {
           y: labelY,
           width: ctx.measureText(text).width,
           height: narrowLabels ? 10 : 12,
-          priority: isSelected || isHovered ? 4 : node.spec.kind === 'core' ? 3 : node.spec.kind === 'vault' ? 2 : 1,
+          priority:
+            isSelected || isHovered
+              ? 4
+              : node.spec.kind === 'core'
+                ? 3
+                : node.spec.kind === 'router' || node.spec.kind === 'vault'
+                  ? 2
+                  : 1,
           fill: labelFill,
           font: labelFont,
         });
@@ -1995,7 +2045,6 @@ function mountLocalMeshHero3D(): (() => void) | null {
     if (hit !== state.hoveredNodeId) {
       state.hoveredNodeId = hit;
       canvas.style.cursor = hit ? 'pointer' : 'grab';
-      syncTelemetry();
       requestFrame();
     }
   };
@@ -2011,11 +2060,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
     }
     if (wasClick) {
       const hit = hitTest(event.clientX, event.clientY);
-      if (hit) {
-        state.selectedNodeId = hit;
-        syncTelemetry();
-        requestFrame();
-      }
+      if (hit) selectNode(hit);
     }
   };
 
@@ -2024,7 +2069,6 @@ function mountLocalMeshHero3D(): (() => void) | null {
     state.hoverParallaxY = 0;
     if (state.hoveredNodeId !== null) {
       state.hoveredNodeId = null;
-      syncTelemetry();
       requestFrame();
     }
   };
@@ -2052,6 +2096,12 @@ function mountLocalMeshHero3D(): (() => void) | null {
     } else if (event.key === 'r' || event.key === 'R') {
       event.preventDefault();
       resetView();
+    } else if (event.key === '[' || event.key === ',') {
+      event.preventDefault();
+      cycleSelectedNode(-1);
+    } else if (event.key === ']' || event.key === '.') {
+      event.preventDefault();
+      cycleSelectedNode(1);
     }
   };
 
@@ -2096,6 +2146,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
   syncTopologyButtons();
   syncCanvasLabel();
   syncTelemetry();
+  syncInspector();
 
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
