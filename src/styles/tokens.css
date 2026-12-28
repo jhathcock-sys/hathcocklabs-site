@@ -411,6 +411,53 @@ h6,
   transform: translateY(-1px);
 }
 
+.card-title-link {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: color var(--duration-micro) ease;
+}
+
+.card-title-link h3 {
+  transition: color var(--duration-micro) ease;
+}
+
+.card-title-link:hover h3 {
+  color: var(--copper);
+}
+
+.card-preview-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--surface-recess);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-micro) ease,
+    box-shadow var(--duration-micro) ease,
+    transform var(--duration-micro) var(--ease-out);
+}
+
+.card-preview-link > [aria-hidden='true'] {
+  display: block;
+}
+
+.card-preview-link:hover {
+  border-color: var(--border-copper);
+  box-shadow: 0 10px 24px -16px var(--copper-glow);
+}
+
+.card-preview-link img {
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+
+.card-preview-link:hover img {
+  transform: scale(1.02);
+}
+
 .surface-card {
   position: relative;
   background: var(--surface-raised);
@@ -555,7 +602,9 @@ html[data-theme="light"] .theme-icon-dark {
 
   .btn-primary:hover,
   .btn-ghost:hover,
-  .surface-card:hover {
+  .surface-card:hover,
+  .card-preview-link:hover,
+  .card-preview-link:hover img {
     transform: none;
   }
 }

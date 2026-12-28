@@ -56,6 +56,13 @@ function permanentRedirect(url: URL, pathname: string): Response {
   return Response.redirect(next.toString(), 308);
 }
 
+function productsSectionRedirect(url: URL): Response {
+  const next = new URL(url.toString());
+  next.pathname = '/';
+  next.hash = 'products';
+  return Response.redirect(next.toString(), 308);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -66,6 +73,10 @@ export default {
 
     if (url.pathname === '/sitemap.xml' || url.pathname === '/sitemap.xml/') {
       return permanentRedirect(url, '/sitemap-index.xml');
+    }
+
+    if (url.pathname === '/apps' || url.pathname === '/apps/') {
+      return productsSectionRedirect(url);
     }
 
     if (
