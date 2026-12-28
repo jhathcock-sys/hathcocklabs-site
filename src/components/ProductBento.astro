@@ -99,9 +99,12 @@ const exploreLabels: Record<string, string> = {
               'card-preview-link mb-5',
               data.slug === 'local-ai-kits' ? '' : 'border border-[var(--border)]',
             ]}
-            aria-label={`View ${data.name} details`}
+            aria-label={data.slug === 'local-ai-kits' ? null : `View ${data.name} details`}
             transition:name={`app-hero-${data.slug}`}
           >
+            {data.slug === 'local-ai-kits' && (
+              <span class="sr-only">View {data.name} details</span>
+            )}
             <span aria-hidden="true">
               {data.slug === 'local-ai-kits' ? (
                 <StackDiagram size="card" decorative labelledBy={`card-stack-${data.slug}`} />
