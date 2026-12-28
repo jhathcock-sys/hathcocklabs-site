@@ -7,6 +7,10 @@ const topologies = [
 ---
 
 <div class="mesh-hero" data-local-mesh>
+  <div class="mesh-hero-caption">
+    <span class="mesh-demo-label">INTERACTIVE TOPOLOGY DEMO</span>
+    <span class="mesh-demo-note">Architecture visualization — not live hardware telemetry</span>
+  </div>
   <div class="mesh-hero-toolbar">
     <div class="mesh-topology" role="radiogroup" aria-label="Local mesh topology">
       {topologies.map((topology) => (
@@ -126,6 +130,27 @@ const topologies = [
     flex-direction: column;
     gap: 0.7rem;
     min-width: 0;
+  }
+
+  .mesh-hero-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.85rem;
+  }
+
+  .mesh-demo-label {
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--copper);
+  }
+
+  .mesh-demo-note {
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    color: var(--fg-muted);
   }
 
   .mesh-hero-toolbar {

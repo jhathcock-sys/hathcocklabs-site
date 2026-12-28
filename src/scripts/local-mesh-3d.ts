@@ -143,7 +143,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
       },
       {
         id: 'ios-sonoprep',
-        label: 'SonoPrep Pro (iOS)',
+        label: 'SonoPrep RVT & SPI (iOS)',
         shortLabel: 'SONOPREP iOS',
         role: 'Local-first clinical study edge client',
         kind: 'ios',
@@ -278,7 +278,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
       },
       {
         id: 'ios-sonoprep',
-        label: 'SonoPrep Pro (iOS)',
+        label: 'SonoPrep RVT & SPI (iOS)',
         shortLabel: 'SONOPREP iOS',
         role: 'Mobile edge client',
         kind: 'ios',
@@ -296,7 +296,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         shortLabel: 'FAMILYSPLIT',
         role: 'Local-first household & web edge node',
         kind: 'ios',
-        hardware: 'iOS + Local PWA · Zero-cloud sync',
+        hardware: 'iOS + Local PWA · Optional Discord Sync',
         latency: '1.2 ms LAN',
         egress: '0 B outbound',
         encryption: 'mTLS · Local sync key',

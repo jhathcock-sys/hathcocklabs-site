@@ -3,13 +3,20 @@ import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import ProductPreview from './ProductPreview.astro';
 import StackDiagram from './StackDiagram.astro';
+import { withSiteUtm } from '../lib/utm';
 
 const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+
+const lanes = [
+  { href: '#ios-apps', label: 'iOS Apps', detail: 'SonoPrep & FamilySplit' },
+  { href: '/apps/local-ai-kits/', label: 'Local AI Kits', detail: 'VRAM math & blueprints' },
+  { href: '/consulting/', label: 'Consulting', detail: 'Private on-prem AI' },
+];
 ---
 
 <section id="products" class="section-shell">
   <div class="section-container">
-    <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
       <div>
         <div class="section-kicker">01 / Studio Products</div>
         <h2 class="font-head text-[clamp(1.85rem,3.6vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
@@ -21,7 +28,22 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+    <nav class="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Studio audiences">
+      {lanes.map((lane) => (
+        <a
+          href={lane.href}
+          class="surface-card flex min-h-11 items-center justify-between gap-3 px-4 py-3 no-underline"
+        >
+          <span>
+            <span class="block font-head text-base font-semibold text-[var(--fg)]">{lane.label}</span>
+            <span class="block font-mono text-label text-[var(--fg-muted)]">{lane.detail}</span>
+          </span>
+          <Icon name="arrow-right" size={16} class="shrink-0 text-[var(--copper)]" />
+        </a>
+      ))}
+    </nav>
+
+    <div id="ios-apps" class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
       {apps.map(({ data }) => (
         <article
           data-reveal
@@ -107,9 +129,10 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
               </a>
               {data.liveUrl && (
                 <a
-                  href={data.liveUrl}
+                  href={data.slug === 'local-ai-kits' ? withSiteUtm(data.liveUrl, 'local-ai-kits') : data.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-event={data.slug === 'local-ai-kits' ? 'gumroad_click' : 'app_store_click'}
                   class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-label font-medium text-[var(--copper)] no-underline transition-colors hover:bg-[var(--copper)] hover:text-[var(--btn-primary-fg)]"
                 >
                   {data.liveLabel ?? 'Open Live App'}

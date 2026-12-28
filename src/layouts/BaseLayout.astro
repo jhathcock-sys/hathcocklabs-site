@@ -14,7 +14,7 @@ interface Props {
 
 const {
   title = 'Hathcock Labs — Independent Software Studio & AI Engineering Lab',
-  description = 'Independent software studio and AI/security engineering lab in Dover, Delaware. Creators of SonoPrep Pro, FamilySplit, and Local AI Homelab Kits — plus selective on-premise AI and infrastructure consulting.',
+  description = 'Independent software studio and AI/security engineering lab in Dover, Delaware. Creators of SonoPrep RVT & SPI, FamilySplit: Bills & Chores, and Local AI Homelab Kits — plus selective on-premise AI and infrastructure consulting.',
   canonicalPath = '/',
   ogImage = '/images/og/studio.jpg',
   noindex = false,
@@ -56,6 +56,7 @@ const allSchemas = [orgSchema, ...extraSchemas];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline src="/theme-init.js"></script>
+    <script is:inline src="/track.js" defer></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.toString()} />

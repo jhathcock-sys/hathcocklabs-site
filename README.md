@@ -10,12 +10,13 @@ Public website for **Hathcock Labs** (Dover, DE): local-first iOS apps, Local AI
 - **Self-hosted latin WOFF2 fonts** in `public/fonts/` (Space Grotesk, Inter, JetBrains Mono) with `font-display: swap` — no Google Fonts or other font CDNs
 - **Zero third-party runtime JS** (build-time inline SVG icons; no CDN script dependencies)
 - **Cloudflare Workers static assets** (`wrangler.jsonc`, strict CSP/HSTS in `public/_headers`, `@astrojs/sitemap`, `public/robots.txt`)
+- **First-party conversion events** via `POST /api/event` into the Workers Analytics Engine binding `ANALYTICS` (dataset `hathcocklabs_events`). The handler returns `204` even if the binding is absent in local/CI.
 
 ## Content
 
 Zod-typed collections in `src/data/`:
 
-- `apps.json` — SonoPrep Pro, FamilySplit, and Local AI Homelab Kits, including gallery, specs, legal, and support metadata
+- `apps.json` — SonoPrep RVT & SPI, FamilySplit: Bills & Chores, and Local AI Homelab Kits, including gallery, specs, legal, and support metadata
 - `capabilities.json` — consulting practice areas rendered on `/consulting/`
 
 ## Commands
@@ -29,6 +30,10 @@ pnpm run preview    # Local Astro static preview
 pnpm run preview:cf # Local Cloudflare runtime preview via Wrangler
 pnpm run deploy     # Build and deploy dist/ to Cloudflare
 ```
+
+## Analytics Engine binding
+
+After the first production deploy, confirm the Worker has an Analytics Engine dataset binding named `ANALYTICS` pointing at `hathcocklabs_events`. Wrangler creates the dataset on first write. If the Cloudflare account has not enabled Workers Analytics Engine yet, enable it in the dashboard, then redeploy. Until that binding exists, `/api/event` still returns `204 No Content`.
 
 ## Cloning as a Baseline for New Sites
 
