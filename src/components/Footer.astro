@@ -1,7 +1,9 @@
 ---
 import BrandMark from './BrandMark.astro';
+import { RACK_TELEMETRY, VRAM_WALL_CHART, withSiteUtm } from '../lib/utm';
 
 const year = new Date().getFullYear();
+const vramChartUrl = withSiteUtm(VRAM_WALL_CHART, 'vram-wall-chart');
 ---
 
 <footer class="relative z-10 border-t border-[var(--border)] py-12">
@@ -19,12 +21,12 @@ const year = new Date().getFullYear();
       <ul class="flex flex-wrap list-none gap-x-2 gap-y-1">
         <li>
           <a href="/apps/sonoprep/" class="footer-link min-h-[44px] px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)] md:min-h-0">
-            SonoPrep Pro
+            SonoPrep RVT &amp; SPI
           </a>
         </li>
         <li>
           <a href="/apps/familysplit/" class="footer-link min-h-[44px] px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)] md:min-h-0">
-            FamilySplit
+            FamilySplit: Bills &amp; Chores
           </a>
         </li>
         <li>
@@ -44,6 +46,28 @@ const year = new Date().getFullYear();
         </li>
       </ul>
       <ul class="flex flex-wrap list-none gap-x-2 gap-y-1 font-mono text-label">
+        <li>
+          <a
+            href={RACK_TELEMETRY}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="rack_telemetry_click"
+            class="footer-link min-h-[44px] px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)] md:min-h-0"
+          >
+            Rack Telemetry
+          </a>
+        </li>
+        <li>
+          <a
+            href={vramChartUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="gumroad_click"
+            class="footer-link min-h-[44px] px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)] md:min-h-0"
+          >
+            $0 VRAM Wall Chart
+          </a>
+        </li>
         <li>
           <a href="/privacy/" class="footer-link min-h-[44px] px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)] md:min-h-0">
             Privacy Policy

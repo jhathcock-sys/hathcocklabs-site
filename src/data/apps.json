@@ -3,34 +3,34 @@
     "id": "sonoprep",
     "slug": "sonoprep",
     "order": 1,
-    "name": "SonoPrep Pro",
+    "name": "SonoPrep RVT & SPI",
     "tagline": "Clinical-grade ARDMS RVT & SPI vascular exam prep engineered for 100% local-first privacy.",
     "category": "Clinical Education",
-    "platform": "iOS Native · Local Vault",
+    "platform": "iOS App · Local Vault",
     "status": "Available on App Store",
     "featured": true,
     "heroImage": "/images/apps/sonoprep.webp",
-    "heroAlt": "SonoPrep Pro — Master ARDMS RVT & SPI Exams on iOS with 170-question timed mocks, Doppler audio lab, SM-2 flashcards, and SRU/ABI calculators",
+    "heroAlt": "SonoPrep RVT & SPI — Master ARDMS RVT & SPI Exams on iOS with 170-question timed mocks, Doppler audio lab, SM-2 flashcards, and SRU/ABI calculators",
     "appIcon": "/images/apps/sonoprep-icon.webp",
     "gallery": [
       {
         "src": "/images/apps/sonoprep-dashboard.webp",
-        "alt": "SonoPrep Pro ARDMS Readiness Dashboard showing 588/700 scaled score ring and 30-day sprint planner",
+        "alt": "SonoPrep RVT & SPI ARDMS Readiness Dashboard showing 588/700 scaled score ring and 30-day sprint planner",
         "caption": "ARDMS Scaled Readiness (588/700) & 30-Day Board Sprint"
       },
       {
         "src": "/images/apps/sonoprep-doppler.webp",
-        "alt": "SonoPrep Pro Interactive Doppler Waveform Simulator with triphasic arterial waveform and audio synthesizer",
+        "alt": "SonoPrep RVT & SPI Interactive Doppler Waveform Simulator with triphasic arterial waveform and audio synthesizer",
         "caption": "Real-Time Doppler Waveform & Web Audio Synthesizer"
       },
       {
         "src": "/images/apps/sonoprep-hotspot.webp",
-        "alt": "SonoPrep Pro Vascular Anatomy Hotspot Trainer highlighting the Middle Cerebral Artery on the Circle of Willis",
+        "alt": "SonoPrep RVT & SPI Vascular Anatomy Hotspot Trainer highlighting the Middle Cerebral Artery on the Circle of Willis",
         "caption": "Interactive Vascular Anatomy Hotspot Trainer (Circle of Willis)"
       },
       {
         "src": "/images/apps/sonoprep-cheatsheet.webp",
-        "alt": "SonoPrep Pro printable SRU Carotid Stenosis Velocity Criteria and TCD depth reference sheet",
+        "alt": "SonoPrep RVT & SPI printable SRU Carotid Stenosis Velocity Criteria and TCD depth reference sheet",
         "caption": "Printable SRU Carotid Stenosis & TCD Reference Sheets"
       }
     ],
@@ -56,25 +56,80 @@
       }
     ],
     "specs": [
-      { "label": "Bundle ID", "value": "com.hathcocklabs.sonoprep" },
-      { "label": "Target Platform", "value": "iOS (Capacitor Native + Haptics)" },
-      { "label": "Data Architecture", "value": "100% Local-First Vault (Zero Cloud PII)" },
-      { "label": "Exam Coverage", "value": "ARDMS RVT / VT & SPI Physics" }
+      {
+        "label": "Target Platform",
+        "value": "iOS (Capacitor Native + Haptics)"
+      },
+      {
+        "label": "Data Architecture",
+        "value": "100% Local-First Vault (Zero Cloud PII)"
+      },
+      {
+        "label": "Exam Coverage",
+        "value": "ARDMS RVT / VT & SPI Physics"
+      },
+      {
+        "label": "App Store Price",
+        "value": "Free"
+      }
     ],
-    "tags": ["iOS Native", "Local-First", "Web Audio DSP", "ARDMS RVT", "SM-2"],
-    "ctaLabel": "Inquire About SonoPrep Pro",
-    "ctaTopic": "SonoPrep Pro",
+    "tags": [
+      "iOS App",
+      "Local-First",
+      "Web Audio DSP",
+      "ARDMS RVT",
+      "SM-2"
+    ],
+    "ctaLabel": "Inquire About SonoPrep RVT & SPI",
+    "ctaTopic": "SonoPrep RVT & SPI",
     "liveUrl": "https://apps.apple.com/us/app/sonoprep-rvt-spi/id6842083353",
     "liveLabel": "View on App Store",
     "comparison": {
-      "heading": "How SonoPrep Pro compares to legacy ARDMS prep.",
-      "subheading": "Built as a native iOS clinical instrument — without recurring $50–$150/month subscription traps or desktop-only lock-in.",
-      "columns": ["SonoPrep Pro", "Prepry", "URR", "Edelman / Davies"],
+      "heading": "How SonoPrep RVT & SPI compares to legacy ARDMS prep.",
+      "subheading": "Built as a native iOS clinical instrument — without recurring $50–$150/month subscription traps (as of Dec 2026) or desktop-only lock-in.",
+      "columns": [
+        "SonoPrep RVT & SPI",
+        "Prepry",
+        "URR",
+        "Edelman / Davies"
+      ],
       "rows": [
-        { "feature": "Real-Time Doppler Audio & Waveform Sim", "values": ["Built-in (Web Audio DSP)", "None", "Static images only", "None"] },
-        { "feature": "Interactive SRU / ABI / 2×2 Calculators", "values": ["Built-in", "None", "None", "Textbooks only"] },
-        { "feature": "Native iOS & Offline Local Vault", "values": ["100% Local-First", "Cloud account required", "Desktop web-first", "Desktop / print only"] },
-        { "feature": "Pricing Model", "values": ["Zero SaaS trap", "~$50/mo or $200/yr", "~$100–$150/mo", "$100–$450+ per course"] }
+        {
+          "feature": "Real-Time Doppler Audio & Waveform Sim",
+          "values": [
+            "Built-in (Web Audio DSP)",
+            "None",
+            "Static images only",
+            "None"
+          ]
+        },
+        {
+          "feature": "Interactive SRU / ABI / 2×2 Calculators",
+          "values": [
+            "Built-in",
+            "None",
+            "None",
+            "Textbooks only"
+          ]
+        },
+        {
+          "feature": "Native iOS & Offline Local Vault",
+          "values": [
+            "100% Local-First",
+            "Cloud account required",
+            "Desktop web-first",
+            "Desktop / print only"
+          ]
+        },
+        {
+          "feature": "Pricing Model",
+          "values": [
+            "Zero SaaS trap",
+            "~$50/mo or $200/yr (as of Dec 2026)",
+            "~$100–$150/mo (as of Dec 2026)",
+            "$100–$450+ per course (as of Dec 2026)"
+          ]
+        }
       ]
     },
     "legal": {
@@ -85,28 +140,28 @@
         {
           "heading": "1. Data We Collect (None)",
           "paragraphs": [
-            "SonoPrep Pro (Bundle ID: com.hathcocklabs.sonoprep) is engineered as a 100% local-first iOS application. Hathcock Labs does not collect, transmit, sell, or share personal information, Protected Health Information (PHI), device identifiers, location data, or study telemetry.",
-            "No user account or login is required to use SonoPrep Pro."
+            "SonoPrep RVT & SPI (Bundle ID: com.hathcocklabs.sonoprep) is engineered as a 100% local-first iOS application. Hathcock Labs does not collect, transmit, sell, or share personal information, Protected Health Information (PHI), device identifiers, location data, or study telemetry.",
+            "No user account or login is required to use SonoPrep RVT & SPI."
           ]
         },
         {
           "heading": "2. On-Device Storage",
           "paragraphs": [
             "Your mock exam history, SuperMemo SM-2 flashcard schedules, confidence ratings, and custom study notes are stored exclusively on your device inside the app's sandboxed local storage.",
-            "You can permanently delete all stored study data at any time by using the in-app reset option or by uninstalling SonoPrep Pro from your iOS device."
+            "You can permanently delete all stored study data at any time by using the in-app reset option or by uninstalling SonoPrep RVT & SPI from your iOS device."
           ]
         },
         {
           "heading": "3. Third-Party SDKs & Purchases",
           "paragraphs": [
-            "SonoPrep Pro includes zero third-party advertising networks, behavioral trackers, or cross-app tracking SDKs.",
+            "SonoPrep RVT & SPI includes zero third-party advertising networks, behavioral trackers, or cross-app tracking SDKs.",
             "If you unlock premium features via Apple In-App Purchase (StoreKit 2), payment processing and receipt validation are handled directly by Apple under Apple's Privacy Policy. Hathcock Labs never receives your payment card or billing details."
           ]
         },
         {
           "heading": "4. Children's Privacy & Policy Updates",
           "paragraphs": [
-            "SonoPrep Pro is an adult professional exam preparation tool and is not directed to children under 13. Material changes to this policy will be posted on this page with an updated effective date.",
+            "SonoPrep RVT & SPI is an adult professional exam preparation tool and is not directed to children under 13. Material changes to this policy will be posted on this page with an updated effective date.",
             "Privacy inquiries may be sent directly to james@hathcocklabs.io."
           ]
         }
@@ -115,30 +170,30 @@
         {
           "heading": "1. Educational Use & Non-Diagnostic Disclaimer",
           "paragraphs": [
-            "SonoPrep Pro is an independent educational study application designed to help ultrasound students and sonographers prepare for vascular technology and physics board examinations.",
-            "SonoPrep Pro is NOT a medical device and MUST NOT be used for clinical diagnosis, patient triage, or treatment decisions. Diagnostic criteria calculators are provided solely for educational reference."
+            "SonoPrep RVT & SPI is an independent educational study application designed to help ultrasound students and sonographers prepare for vascular technology and physics board examinations.",
+            "SonoPrep RVT & SPI is NOT a medical device and MUST NOT be used for clinical diagnosis, patient triage, or treatment decisions. Diagnostic criteria calculators are provided solely for educational reference."
           ]
         },
         {
           "heading": "2. Trademark & Non-Affiliation Notice",
           "paragraphs": [
-            "ARDMS®, RVT®, VT®, SPI®, and Inteleos® are registered trademarks of the American Registry for Diagnostic Medical Sonography / Inteleos. Hathcock Labs and SonoPrep Pro are not affiliated with, sponsored by, or endorsed by ARDMS or Inteleos."
+            "ARDMS®, RVT®, VT®, SPI®, and Inteleos® are registered trademarks of the American Registry for Diagnostic Medical Sonography / Inteleos. Hathcock Labs and SonoPrep RVT & SPI are not affiliated with, sponsored by, or endorsed by ARDMS or Inteleos."
           ]
         },
         {
           "heading": "3. Apple App Store License & In-App Purchases",
           "paragraphs": [
-            "Your use of SonoPrep Pro on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA). Any optional In-App Purchases or subscriptions are billed through your Apple ID account, managed in iOS Settings, and subject to Apple's refund policies."
+            "Your use of SonoPrep RVT & SPI on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA). Any optional In-App Purchases or subscriptions are billed through your Apple ID account, managed in iOS Settings, and subject to Apple's refund policies."
           ]
         },
         {
           "heading": "4. Limitation of Liability",
           "paragraphs": [
-            "SonoPrep Pro is provided 'as is' without guarantee of specific exam scores or certification outcomes. To the maximum extent permitted by law, Hathcock Labs shall not be liable for indirect or consequential damages arising from use of the application."
+            "SonoPrep RVT & SPI is provided 'as is' without guarantee of specific exam scores or certification outcomes. To the maximum extent permitted by law, Hathcock Labs shall not be liable for indirect or consequential damages arising from use of the application."
           ]
         }
       ],
-      "supportIntro": "Need help with SonoPrep Pro on iOS, Doppler audio playback, StoreKit purchase restoration, or reporting a clinical question typo? Reach out directly — support is handled by the engineering team.",
+      "supportIntro": "Need help with SonoPrep RVT & SPI on iOS, Doppler audio playback, StoreKit purchase restoration, or reporting a clinical question typo? Reach out directly — support is handled by the engineering team.",
       "supportEmail": "james@hathcocklabs.io",
       "responseSla": "Within 1 business day",
       "faqs": [
@@ -148,11 +203,11 @@
         },
         {
           "question": "How do I restore my purchase on a new iPhone or iPad?",
-          "answer": "Sign in with the same Apple ID used for the original purchase, open SonoPrep Pro Settings, and tap 'Restore Purchases'. Apple StoreKit 2 verifies your entitlement automatically."
+          "answer": "Sign in with the same Apple ID used for the original purchase, open SonoPrep RVT & SPI Settings, and tap 'Restore Purchases'. Apple StoreKit 2 verifies your entitlement automatically."
         },
         {
           "question": "Is my study progress backed up to a Hathcock Labs server?",
-          "answer": "No. SonoPrep Pro is 100% local-first by design so your study records never leave your device unless included in your own encrypted iCloud Device Backup."
+          "answer": "No. SonoPrep RVT & SPI is 100% local-first by design so your study records never leave your device unless included in your own encrypted iCloud Device Backup."
         },
         {
           "question": "How do I report a clinical question or velocity-criteria correction?",
@@ -165,40 +220,40 @@
     "id": "familysplit",
     "slug": "familysplit",
     "order": 2,
-    "name": "FamilySplit",
+    "name": "FamilySplit: Bills & Chores",
     "tagline": "Fair household chores, shared bills, kid allowance, and wall-kiosk coordination — built as an installable PWA + Discord companion.",
     "category": "Household OS",
-    "platform": "iOS Native · Installable PWA · Wall Kiosk",
+    "platform": "iOS App · Local-First Vault · Optional Discord Sync",
     "status": "Available on App Store",
     "featured": false,
     "heroImage": "/images/apps/familysplit.webp",
-    "heroAlt": "FamilySplit — Bills, Chores & Fair Households on iOS with unlimited splits, EF1 fair chores, Kid Tablet Kiosk, and Co-Parent Ledger",
+    "heroAlt": "FamilySplit: Bills & Chores — Bills, Chores & Fair Households on iOS with unlimited splits, EF1 fair chores, Kid Tablet Kiosk, and Co-Parent Ledger",
     "appIcon": "/images/apps/familysplit-icon.webp",
     "gallery": [
       {
         "src": "/images/apps/familysplit-today.webp",
-        "alt": "FamilySplit Today Hub showing daily chores, bills snapshot, groceries, and household pulse",
+        "alt": "FamilySplit: Bills & Chores Today Hub showing daily chores, bills snapshot, groceries, and household pulse",
         "caption": "Daily Today Hub — Chores, Bills & Household Pulse"
       },
       {
         "src": "/images/apps/familysplit-expenses.webp",
-        "alt": "FamilySplit Shared Finances ledger with split expenses, CSV/PDF export, and net balance tracking",
+        "alt": "FamilySplit: Bills & Chores Shared Finances ledger with split expenses, CSV/PDF export, and net balance tracking",
         "caption": "Shared Finances — Unlimited Splits & CSV/PDF Ledger"
       },
       {
         "src": "/images/apps/familysplit-chores.webp",
-        "alt": "FamilySplit EF1 Fair Chore Rotation with recurring schedules and Away Mode",
+        "alt": "FamilySplit: Bills & Chores EF1 Fair Chore Rotation with recurring schedules and Away Mode",
         "caption": "EF1 Fair Chore Rotation, Recurring Engine & Away Mode"
       },
       {
         "src": "/images/apps/familysplit-ledger.webp",
-        "alt": "FamilySplit Co-Parent & Household Shared Ledger for transparent settlement history",
+        "alt": "FamilySplit: Bills & Chores Co-Parent & Household Shared Ledger for transparent settlement history",
         "caption": "Co-Parent & Shared Household Ledger"
       }
     ],
     "previewType": "familysplit",
-    "summary": "FamilySplit (formerly FairShare) brings provable EF1 chore fairness, recurring schedules, Away Mode, unlimited shared bill splits, on-device VisionKit receipt OCR, and a COPPA-conscious Kid Kiosk into a native iOS app and installable PWA with optional Discord sync.",
-    "problem": "Household tools split into disconnected silos: bill-splitting apps cap daily entries and ignore chores, chore charts ignore recurring schedules and travel, and family wall screens lock you into $500 proprietary hardware. FamilySplit unifies the entire household ledger cleanly.",
+    "summary": "FamilySplit: Bills & Chores (formerly FairShare) brings provable EF1 chore fairness, recurring schedules, Away Mode, unlimited shared bill splits, on-device VisionKit receipt OCR, and a COPPA-conscious Kid Kiosk into a native iOS app and installable PWA with optional Discord sync.",
+    "problem": "Household tools split into disconnected silos: bill-splitting apps cap daily entries and ignore chores, chore charts ignore recurring schedules and travel, and family wall screens lock you into $500 proprietary hardware (as of Dec 2026). FamilySplit: Bills & Chores unifies the entire household ledger cleanly.",
     "highlights": [
       {
         "title": "EF1 Fair Chore Rotation & Recurring Engine",
@@ -218,27 +273,82 @@
       }
     ],
     "specs": [
-      { "label": "iOS Bundle ID", "value": "com.hathcocklabs.familysplit" },
-      { "label": "Native iOS Stack", "value": "Capacitor 8 · Sign in with Apple · VisionKit OCR · StoreKit 2 · WidgetKit" },
-      { "label": "Cloud & Web", "value": "Installable PWA (/today, /kiosk, /share) · Firebase CFv2 · Firestore" },
-      { "label": "Privacy & Safety", "value": "COPPA-Conscious Kid Profiles · In-App Self-Service Account Deletion" }
+      {
+        "label": "Native iOS Stack",
+        "value": "Capacitor 8 · Sign in with Apple · VisionKit OCR · StoreKit 2 · WidgetKit"
+      },
+      {
+        "label": "Cloud & Web",
+        "value": "Local-First Vault · Optional Discord Sync · Installable PWA (/today, /kiosk, /share)"
+      },
+      {
+        "label": "Privacy & Safety",
+        "value": "COPPA-Conscious Kid Profiles · In-App Self-Service Account Deletion"
+      },
+      {
+        "label": "App Store Price",
+        "value": "Free"
+      }
     ],
-    "tags": ["iOS Native", "PWA", "EF1 Algorithm", "Kid Kiosk", "VisionKit OCR"],
-    "ctaLabel": "Inquire About FamilySplit",
-    "ctaTopic": "FamilySplit",
+    "tags": [
+      "iOS App",
+      "PWA",
+      "EF1 Algorithm",
+      "Kid Kiosk",
+      "VisionKit OCR"
+    ],
+    "ctaLabel": "Inquire About FamilySplit: Bills & Chores",
+    "ctaTopic": "FamilySplit: Bills & Chores",
     "liveUrl": "https://apps.apple.com/us/app/familysplit-bills-chores/id6842083626",
     "liveLabel": "View on App Store",
     "webUrl": "https://fairshare-2026.web.app",
     "webLabel": "Launch Web App",
     "comparison": {
       "heading": "One native iOS app & PWA instead of three disconnected tools.",
-      "subheading": "Replace Splitwise's daily caps, Sweepy's chore-only silo, and a $500 proprietary wall screen with a single household OS.",
-      "columns": ["FamilySplit", "Splitwise", "Sweepy", "Skylight Calendar"],
+      "subheading": "Replace Splitwise's daily caps, Sweepy's chore-only silo, and a $500 proprietary wall screen (as of Dec 2026) with a single household OS.",
+      "columns": [
+        "FamilySplit: Bills & Chores",
+        "Splitwise",
+        "Sweepy",
+        "Skylight Calendar"
+      ],
       "rows": [
-        { "feature": "EF1 Provably Fair Chores + Away Mode", "values": ["Built-in", "None", "Manual / gamified", "Basic checklist"] },
-        { "feature": "Shared Bills & Co-Parent Ledger", "values": ["Unlimited + CSV/PDF", "Daily free caps", "None", "None"] },
-        { "feature": "Wall / Tablet Kiosk Mode", "values": ["Any iPad/tablet (/kiosk)", "None", "None", "$300–$600 hardware + $79/yr"] },
-        { "feature": "Kid Allowance & COPPA Hygiene", "values": ["Parent-controlled", "None", "None", "Paid Plus tier"] }
+        {
+          "feature": "EF1 Provably Fair Chores + Away Mode",
+          "values": [
+            "Built-in",
+            "None",
+            "Manual / gamified",
+            "Basic checklist"
+          ]
+        },
+        {
+          "feature": "Shared Bills & Co-Parent Ledger",
+          "values": [
+            "Unlimited + CSV/PDF",
+            "Daily free caps",
+            "None",
+            "None"
+          ]
+        },
+        {
+          "feature": "Wall / Tablet Kiosk Mode",
+          "values": [
+            "Any iPad/tablet (/kiosk)",
+            "None",
+            "None",
+            "$300–$600 hardware + $79/yr (as of Dec 2026)"
+          ]
+        },
+        {
+          "feature": "Kid Allowance & COPPA Hygiene",
+          "values": [
+            "Parent-controlled",
+            "None",
+            "None",
+            "Paid Plus tier"
+          ]
+        }
       ]
     },
     "legal": {
@@ -249,8 +359,8 @@
         {
           "heading": "1. Data We Store",
           "paragraphs": [
-            "FamilySplit (Bundle ID: com.hathcocklabs.familysplit) stores only the minimum data required to operate your household workspace: authenticated adult account identifiers (Sign in with Apple, Google, email via Firebase Auth, or optional Discord IDs), household chore definitions, recurring schedules, Away Mode status, parent-managed kid allowance entries, and shared expense ledger items.",
-            "FamilySplit never sells personal data, never runs third-party advertising networks, and never reads general Discord channel chat history."
+            "FamilySplit: Bills & Chores (Bundle ID: com.hathcocklabs.familysplit) stores only the minimum data required to operate your household workspace: authenticated adult account identifiers (Sign in with Apple, Google, email via Firebase Auth, or optional Discord IDs), household chore definitions, recurring schedules, Away Mode status, parent-managed kid allowance entries, and shared expense ledger items.",
+            "FamilySplit: Bills & Chores never sells personal data, never runs third-party advertising networks, and never reads general Discord channel chat history."
           ]
         },
         {
@@ -269,7 +379,7 @@
         {
           "heading": "4. Self-Service Account Deletion",
           "paragraphs": [
-            "Adult users can permanently delete their account and associated household records directly inside FamilySplit Settings at any time (in full compliance with Apple App Store Guideline 5.1.1(v)), or email james@hathcocklabs.io for assisted deletion within 7 business days."
+            "Adult users can permanently delete their account and associated household records directly inside FamilySplit: Bills & Chores Settings at any time (in full compliance with Apple App Store Guideline 5.1.1(v)), or email james@hathcocklabs.io for assisted deletion within 7 business days."
           ]
         }
       ],
@@ -277,7 +387,7 @@
         {
           "heading": "1. Apple App Store License & Acceptable Use",
           "paragraphs": [
-            "Your use of FamilySplit on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA). FamilySplit is designed for household chore management, kid allowance tracking, and informal shared bill coordination."
+            "Your use of FamilySplit: Bills & Chores on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA). FamilySplit: Bills & Chores is designed for household chore management, kid allowance tracking, and informal shared bill coordination."
           ]
         },
         {
@@ -289,30 +399,30 @@
         {
           "heading": "3. Informal Ledger Disclaimer & Availability",
           "paragraphs": [
-            "FamilySplit tracks informal household expense splits, co-parent ledgers, and kid allowances for convenience only. Hathcock Labs is not a bank, payment processor, or money transmitter, and does not hold or transfer funds.",
-            "FamilySplit is provided 'as is'. Hathcock Labs is not liable for third-party platform outages or disputes between household members."
+            "FamilySplit: Bills & Chores tracks informal household expense splits, co-parent ledgers, and kid allowances for convenience only. Hathcock Labs is not a bank, payment processor, or money transmitter, and does not hold or transfer funds.",
+            "FamilySplit: Bills & Chores is provided 'as is'. Hathcock Labs is not liable for third-party platform outages or disputes between household members."
           ]
         }
       ],
-      "supportIntro": "Need help with FamilySplit on iOS, Household Pass Pro purchase restoration, Wall Kiosk mode, recurring chores, or account deletion? Reach out directly.",
+      "supportIntro": "Need help with FamilySplit: Bills & Chores on iOS, Household Pass Pro purchase restoration, Wall Kiosk mode, recurring chores, or account deletion? Reach out directly.",
       "supportEmail": "james@hathcocklabs.io",
       "responseSla": "Within 1 business day",
       "faqs": [
         {
           "question": "How do I restore Household Pass Pro on a new iPhone or iPad?",
-          "answer": "Sign in with the same Apple ID used for your subscription, open FamilySplit Settings, and tap 'Restore Purchases'. Apple StoreKit 2 syncs your Household Pass entitlement automatically."
+          "answer": "Sign in with the same Apple ID used for your subscription, open FamilySplit: Bills & Chores Settings, and tap 'Restore Purchases'. Apple StoreKit 2 syncs your Household Pass entitlement automatically."
         },
         {
           "question": "How do I set up a Kid / Wall Kiosk on an iPad?",
-          "answer": "Open FamilySplit on your iPad (native iOS app or Safari Add to Home Screen) and switch to the /kiosk view from Settings for a locked, parent-controlled family chore board."
+          "answer": "Open FamilySplit: Bills & Chores on your iPad (native iOS app or Safari Add to Home Screen) and switch to the /kiosk view from Settings for a locked, parent-controlled family chore board."
         },
         {
           "question": "What happens to chores when someone is traveling?",
           "answer": "Toggle Away Mode in Settings — the recurring EF1 engine automatically pauses and rebalances assignments while that member is away."
         },
         {
-          "question": "How do I delete my FamilySplit account and data?",
-          "answer": "Use the self-service Delete Account button inside FamilySplit Settings to permanently remove your account and data immediately, or email james@hathcocklabs.io for assistance."
+          "question": "How do I delete my FamilySplit: Bills & Chores account and data?",
+          "answer": "Use the self-service Delete Account button inside FamilySplit: Bills & Chores Settings to permanently remove your account and data immediately, or email james@hathcocklabs.io for assistance."
         }
       ]
     }
@@ -351,12 +461,30 @@
       }
     ],
     "specs": [
-      { "label": "Deliverables", "value": "28-Page Field Manual · 4 Reference Charts · ROI Calculator" },
-      { "label": "Runtime Targets", "value": "Ollama · OrbStack · Docker · Tailscale" },
-      { "label": "Quantization Coverage", "value": "Q4_K_M · Q8_0 · KV-Cache Budgets" },
-      { "label": "Data Residency", "value": "100% On-Premise / Air-Gap Ready" }
+      {
+        "label": "Deliverables",
+        "value": "28-Page Field Manual · 4 Reference Charts · ROI Calculator"
+      },
+      {
+        "label": "Runtime Targets",
+        "value": "Ollama · OrbStack · Docker · Tailscale"
+      },
+      {
+        "label": "Quantization Coverage",
+        "value": "Q4_K_M · Q8_0 · KV-Cache Budgets"
+      },
+      {
+        "label": "Data Residency",
+        "value": "100% On-Premise / Air-Gap Ready"
+      }
     ],
-    "tags": ["Local LLM", "VRAM Math", "Zero-Trust", "On-Premise", "Tailscale"],
+    "tags": [
+      "Local LLM",
+      "VRAM Math",
+      "Zero-Trust",
+      "On-Premise",
+      "Tailscale"
+    ],
     "ctaLabel": "Custom Team Licensing",
     "ctaTopic": "Local AI Homelab Kits",
     "liveUrl": "https://hathcocklabs.gumroad.com",

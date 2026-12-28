@@ -109,7 +109,11 @@ const consultingSchema = {
             Regional MSPs keep printers running and resell cloud subscriptions. Hathcock Labs deploys private, on-premise AI and hardened HIPAA/PCI infrastructure directly in your building — so staff stop pasting patient, legal, or financial records into public chatbots.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href="/contact/?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
+            <a
+              href="/contact/?topic=On-Premise%20Local%20AI%20Deployment"
+              class="btn-primary"
+              data-track-event="scope_engagement"
+            >
               Scope an Engagement
               <Icon name="arrow-right" size={16} />
             </a>
@@ -117,6 +121,35 @@ const consultingSchema = {
               View Engagement Shapes
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-4 sm:pb-6" aria-labelledby="lab-proof-heading">
+      <div class="section-container">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:p-6">
+          <div class="section-kicker">Proven in Our Own Lab</div>
+          <h2 id="lab-proof-heading" class="mb-4 font-head text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+            Hardware we run ourselves before we recommend it.
+          </h2>
+          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
+              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">Apple Silicon inference</div>
+              <p class="mt-1 text-base text-[var(--fg-muted)]">Unified-memory local models on a 400 GB/s memory fabric.</p>
+            </li>
+            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
+              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">GPU media &amp; render</div>
+              <p class="mt-1 text-base text-[var(--fg-muted)]">Dedicated GPU acceleration for media and render workloads.</p>
+            </li>
+            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
+              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">HA DNS-over-TLS</div>
+              <p class="mt-1 text-base text-[var(--fg-muted)]">Pi-hole with Unbound DNS-over-TLS for private name resolution.</p>
+            </li>
+            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
+              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">Zero-egress routing</div>
+              <p class="mt-1 text-base text-[var(--fg-muted)]">Private model traffic stays on the local mesh with no public egress.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -165,7 +198,11 @@ const consultingSchema = {
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href="/contact/?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
+          <a
+            href="/contact/?topic=On-Premise%20Local%20AI%20Deployment"
+            class="btn-primary"
+            data-track-event="scope_engagement"
+          >
             Scope an Engagement
             <Icon name="arrow-right" size={16} />
           </a>
@@ -248,7 +285,11 @@ const consultingSchema = {
           <p class="measure mb-6 text-base leading-relaxed text-[var(--fg-muted)]">
             No sales reps, no tier-one call centers. Schedule a free initial review to scope your private AI or infrastructure build.
           </p>
-          <a href="/contact/?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
+          <a
+            href="/contact/?topic=On-Premise%20Local%20AI%20Deployment"
+            class="btn-primary"
+            data-track-event="scope_engagement"
+          >
             Scope an Engagement
             <Icon name="arrow-right" size={16} />
           </a>

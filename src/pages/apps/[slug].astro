@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import Icon from '../../components/Icon.astro';
 import ProductPreview from '../../components/ProductPreview.astro';
 import StackDiagram from '../../components/StackDiagram.astro';
+import { RACK_TELEMETRY, VRAM_WALL_CHART, withSiteUtm } from '../../lib/utm';
 
 export async function getStaticPaths() {
   const apps = await getCollection('apps');
@@ -17,12 +18,21 @@ export async function getStaticPaths() {
 
 const { app } = Astro.props;
 
+const isAppStoreProduct = app.slug === 'sonoprep' || app.slug === 'familysplit';
+const gumroadCampaign = app.slug === 'local-ai-kits' ? 'local-ai-kits' : 'site';
+const liveHref = app.liveUrl
+  ? app.slug === 'local-ai-kits'
+    ? withSiteUtm(app.liveUrl, gumroadCampaign)
+    : app.liveUrl
+  : undefined;
+const vramChartHref = withSiteUtm(VRAM_WALL_CHART, 'vram-wall-chart');
+
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: app.name,
   applicationCategory: app.category,
-  operatingSystem: app.platform,
+  operatingSystem: isAppStoreProduct ? 'iOS' : app.platform,
   description: app.summary,
   url: `https://hathcocklabs.io/apps/${app.slug}/`,
   image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
@@ -30,6 +40,15 @@ const softwareSchema = {
     ? {
         downloadUrl: app.liveUrl,
         installUrl: app.liveUrl,
+      }
+    : {}),
+  ...(isAppStoreProduct
+    ? {
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
       }
     : {}),
   publisher: {
@@ -91,12 +110,13 @@ const softwareSchema = {
             {app.tagline}
           </p>
 
-          <div class="flex flex-wrap gap-3">
-            {app.liveUrl ? (
+          <div class="flex flex-wrap items-center gap-3">
+            {liveHref ? (
               <a
-                href={app.liveUrl}
+                href={liveHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-event={isAppStoreProduct ? 'app_store_click' : 'gumroad_click'}
                 class="btn-primary"
               >
                 {app.liveLabel ?? 'Launch Live App'}
@@ -133,6 +153,9 @@ const softwareSchema = {
             <a href={`/apps/${app.slug}/support/`} class="btn-ghost">
               Support &amp; FAQ
             </a>
+            {isAppStoreProduct && (
+              <span class="font-mono text-label text-[var(--fg-muted)]">Free on App Store</span>
+            )}
           </div>
         </div>
 
@@ -230,9 +253,10 @@ const softwareSchema = {
                 </p>
                 <div class="mt-auto">
                   <a
-                    href={tier.url}
+                    href={withSiteUtm(tier.url, 'local-ai-kits')}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track-event="gumroad_click"
                     class:list={[tier.featured ? 'btn-primary w-full' : 'btn-ghost w-full']}
                   >
                     {tier.ctaLabel}
@@ -242,6 +266,36 @@ const softwareSchema = {
               </article>
             ))}
           </div>
+
+          {app.slug === 'local-ai-kits' && (
+            <div class="mt-8 flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-base leading-relaxed text-[var(--fg-muted)]">
+                Lab notes and the free VRAM wall chart, published alongside these kits.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href={RACK_TELEMETRY}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-event="rack_telemetry_click"
+                  class="btn-ghost"
+                >
+                  Rack Telemetry
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+                <a
+                  href={vramChartHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-event="gumroad_click"
+                  class="btn-ghost"
+                >
+                  $0 VRAM Wall Chart
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     )}
