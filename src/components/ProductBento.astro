@@ -104,7 +104,7 @@ const exploreLabels: Record<string, string> = {
           >
             <span aria-hidden="true">
               {data.slug === 'local-ai-kits' ? (
-                <StackDiagram size="card" labelledBy={`card-stack-${data.slug}`} />
+                <StackDiagram size="card" decorative labelledBy={`card-stack-${data.slug}`} />
               ) : (
                 <img
                   src={data.heroImage}
@@ -158,17 +158,6 @@ const exploreLabels: Record<string, string> = {
                   class="btn-ghost"
                 >
                   {data.liveLabel ?? 'Open Live App'}
-                  <Icon name="arrow-up-right" size={16} />
-                </a>
-              )}
-              {data.webUrl && (
-                <a
-                  href={data.webUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-ghost"
-                >
-                  {data.webLabel ?? 'Launch Web App'}
                   <Icon name="arrow-up-right" size={16} />
                 </a>
               )}
