@@ -1,44 +1,147 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: oklch(0.145 0.004 285);
-  --color-bg-card: oklch(0.185 0.005 285);
-  --color-bg-card2: oklch(0.215 0.006 285);
-  --color-bg-recess: oklch(0.115 0.004 285);
-  --color-border-subtle: oklch(0.27 0.006 285);
-  --color-fg: oklch(0.955 0.008 85);
-  --color-fg-muted: oklch(0.68 0.01 85);
-  --color-copper: oklch(0.69 0.115 55);
-  --color-copper-bright: oklch(0.76 0.115 55);
-  --color-copper-dim: oklch(0.46 0.075 55);
-  --color-copper-glow: oklch(0.69 0.115 55 / 0.14);
-  --color-emerald-live: oklch(0.72 0.13 160);
+/* -------------------------------------------------------------------------- */
+/* Primitive tokens                                                            */
+/* -------------------------------------------------------------------------- */
+:root {
+  --obsidian-975: oklch(0.115 0.004 285);
+  --obsidian-950: oklch(0.145 0.004 285);
+  --obsidian-900: oklch(0.185 0.005 285);
+  --obsidian-850: oklch(0.215 0.006 285);
+  --obsidian-700: oklch(0.27 0.006 285);
+  --obsidian-500: oklch(0.42 0.008 285);
 
-  --font-head: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --stone-50: oklch(0.972 0.012 85);
+  --stone-100: oklch(0.948 0.014 82);
+  --stone-200: oklch(0.91 0.016 80);
+  --stone-300: oklch(0.84 0.018 78);
+  --stone-600: oklch(0.42 0.022 70);
+  --stone-700: oklch(0.34 0.02 68);
+  --stone-800: oklch(0.26 0.018 62);
+  --stone-900: oklch(0.2 0.016 58);
+  --stone-ink: oklch(0.955 0.008 85);
+
+  --copper-300: oklch(0.76 0.115 55);
+  --copper-400: oklch(0.69 0.115 55);
+  --copper-500: oklch(0.6 0.12 55);
+  --copper-600: oklch(0.5 0.12 55);
+  --copper-700: oklch(0.42 0.1 55);
+  --copper-ink: oklch(0.16 0.02 55);
+
+  --emerald-400: oklch(0.72 0.13 160);
+  --emerald-700: oklch(0.42 0.11 160);
+
+  --danger-400: oklch(0.78 0.12 25);
+  --danger-600: oklch(0.48 0.16 25);
+  --danger-surface-dark: oklch(0.28 0.08 25);
+
+  --font-family-head: "Space Grotesk", system-ui, sans-serif;
+  --font-family-body: "Inter", system-ui, sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+
+  --duration-micro: 180ms;
+  --duration-ui: 280ms;
+  --duration-reveal: 360ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root {
-  --bg: oklch(0.145 0.004 285);
-  --bg-card: oklch(0.185 0.005 285);
-  --bg-card2: oklch(0.215 0.006 285);
-  --bg-recess: oklch(0.115 0.004 285);
-  --border: oklch(0.27 0.006 285);
-  --border-copper: oklch(0.46 0.075 55);
-  --fg: oklch(0.955 0.008 85);
-  --fg-muted: oklch(0.68 0.01 85);
-  --copper: oklch(0.69 0.115 55);
-  --copper-bright: oklch(0.76 0.115 55);
-  --copper-dim: oklch(0.46 0.075 55);
-  --copper-glow: oklch(0.69 0.115 55 / 0.14);
-  --emerald: oklch(0.72 0.13 160);
-  --radius: 0.75rem;
+/* -------------------------------------------------------------------------- */
+/* Semantic tokens — signature obsidian dark (default)                         */
+/* -------------------------------------------------------------------------- */
+:root,
+html[data-theme="dark"] {
+  --surface: var(--obsidian-950);
+  --surface-raised: var(--obsidian-900);
+  --surface-overlay: var(--obsidian-850);
+  --surface-recess: var(--obsidian-975);
+  --border: var(--obsidian-700);
+  --fg: var(--stone-ink);
+  --fg-muted: oklch(0.74 0.012 85);
+  --copper: var(--copper-400);
+  --copper-bright: var(--copper-300);
+  --copper-dim: var(--copper-700);
+  --border-copper: var(--copper-700);
+  --emerald: var(--emerald-400);
+  --focus-ring: var(--copper-300);
+  --btn-primary-fg: var(--copper-ink);
+  --danger: var(--danger-400);
+  --danger-border: var(--danger-600);
+  --danger-surface: color-mix(in oklab, var(--danger-surface-dark) 70%, var(--surface));
+  --shadow-card: 0 18px 42px -18px oklch(0 0 0 / 0.65);
+  --nav-scrim: color-mix(in oklab, var(--surface) 86%, transparent);
+  --wash: color-mix(in oklab, var(--copper) 10%, transparent);
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Semantic tokens — warm-stone light                                          */
+/* -------------------------------------------------------------------------- */
+html[data-theme="light"] {
+  --surface: var(--stone-50);
+  --surface-raised: var(--stone-100);
+  --surface-overlay: oklch(0.995 0.006 85);
+  --surface-recess: var(--stone-200);
+  --border: var(--stone-300);
+  --fg: var(--stone-900);
+  --fg-muted: var(--stone-700);
+  --copper: var(--copper-600);
+  --copper-bright: var(--copper-700);
+  --copper-dim: var(--copper-500);
+  --border-copper: var(--copper-500);
+  --emerald: var(--emerald-700);
+  --focus-ring: var(--copper-600);
+  --btn-primary-fg: var(--stone-50);
+  --danger: var(--danger-600);
+  --danger-border: var(--danger-600);
+  --danger-surface: color-mix(in oklab, var(--danger-600) 12%, var(--surface));
+  --shadow-card: 0 18px 42px -22px oklch(0.3 0.02 70 / 0.28);
+  --nav-scrim: color-mix(in oklab, var(--surface) 88%, transparent);
+  --wash: color-mix(in oklab, var(--copper) 12%, transparent);
+  color-scheme: light;
+}
+
+/* Mix copper toward surface in oklab so tints stay copper (oklch hue lerp shifts pink). */
+:root,
+html[data-theme="dark"],
+html[data-theme="light"] {
+  --copper-glow: color-mix(in oklab, var(--copper) 16%, var(--surface));
+  --copper-tint: color-mix(in oklab, var(--copper) 22%, var(--surface));
+  --copper-line: color-mix(in oklab, var(--copper) 70%, transparent);
+
+  /* Legacy aliases used across components */
+  --bg: var(--surface);
+  --bg-card: var(--surface-raised);
+  --bg-card2: var(--surface-overlay);
+  --bg-recess: var(--surface-recess);
+}
+
+@theme inline {
+  --color-bg: var(--surface);
+  --color-bg-card: var(--surface-raised);
+  --color-bg-card2: var(--surface-overlay);
+  --color-bg-recess: var(--surface-recess);
+  --color-border-subtle: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-copper: var(--copper);
+  --color-copper-bright: var(--copper-bright);
+  --color-copper-dim: var(--copper-dim);
+  --color-copper-glow: var(--copper-glow);
+  --color-emerald-live: var(--emerald);
+
+  --font-head: var(--font-family-head);
+  --font-body: var(--font-family-body);
+  --font-sans: var(--font-family-body);
+  --font-mono: var(--font-family-mono);
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  background: var(--surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,26 +151,64 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--surface);
   color: var(--fg);
-  font-family: var(--font-body);
-  line-height: 1.6;
+  font-family: var(--font-family-body);
+  font-size: 1rem;
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle warm architectural ambient wash at top — zero sci-fi grids */
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(
-    ellipse 70% 45% at 72% -5%,
-    oklch(0.69 0.115 55 / 0.08),
-    transparent 65%
-  );
+  background: radial-gradient(ellipse 70% 45% at 72% -5%, var(--wash), transparent 65%);
   pointer-events: none;
   z-index: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-head {
+  font-family: var(--font-family-head);
+  text-wrap: balance;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--copper);
+  color: var(--btn-primary-fg);
+  font-family: var(--font-family-head);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0.75rem;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .section-shell {
@@ -90,7 +231,7 @@ body::before {
 }
 
 .section-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-family-mono);
   font-size: 0.75rem;
   color: var(--copper);
   letter-spacing: 0.12em;
@@ -98,22 +239,34 @@ body::before {
   margin-bottom: 0.75rem;
 }
 
-.btn-primary {
-  background: var(--copper);
-  color: oklch(0.13 0.006 55);
+.measure {
+  max-width: 68ch;
+}
+
+.btn-primary,
+.btn-ghost {
+  min-height: 2.75rem;
   padding: 0.75rem 1.5rem;
   border-radius: 0.55rem;
-  font-family: var(--font-head);
+  font-family: var(--font-family-head);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-  border: none;
   cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--copper);
+  color: var(--btn-primary-fg);
+  border: none;
+  transition:
+    background-color var(--duration-micro) ease,
+    transform var(--duration-micro) ease,
+    box-shadow var(--duration-micro) ease;
 }
 
 .btn-primary:hover {
@@ -131,18 +284,11 @@ body::before {
 .btn-ghost {
   background: transparent;
   color: var(--fg);
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.55rem;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   border: 1px solid var(--border);
-  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  transition:
+    border-color var(--duration-micro) ease,
+    color var(--duration-micro) ease,
+    transform var(--duration-micro) ease;
 }
 
 .btn-ghost:hover {
@@ -153,96 +299,202 @@ body::before {
 
 .surface-card {
   position: relative;
-  background: var(--bg-card);
+  background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms ease,
-    box-shadow 240ms ease;
+  transition:
+    border-color var(--duration-ui) var(--ease-out),
+    transform var(--duration-ui) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    box-shadow var(--duration-ui) ease;
 }
 
 .surface-card::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0 18% auto 18%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, oklch(0.76 0.115 55 / 0.7), transparent);
+  background: linear-gradient(90deg, transparent, var(--copper-line), transparent);
   opacity: 0;
-  transition: opacity 260ms ease;
+  transition: opacity var(--duration-ui) ease;
   pointer-events: none;
 }
 
 .surface-card:hover {
   border-color: var(--border-copper);
-  background: var(--bg-card2);
+  background: var(--surface-overlay);
   transform: translateY(-2px);
-  box-shadow: 0 18px 42px -18px oklch(0 0 0 / 0.65);
+  box-shadow: var(--shadow-card);
 }
 
 .surface-card:hover::before {
   opacity: 1;
 }
 
-/* 120Hz compositor-only scroll reveal */
+.field-input {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  color: var(--fg);
+  outline: none;
+  transition:
+    border-color var(--duration-micro) ease,
+    box-shadow var(--duration-micro) ease;
+}
+
+.field-input:focus {
+  border-color: var(--border-copper);
+  box-shadow: 0 0 0 3px var(--copper-glow);
+}
+
+.hit-target {
+  display: inline-flex;
+  min-height: 1.5rem;
+  min-width: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .hit-target,
+  .nav-link,
+  .footer-link,
+  .text-link {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+.nav-link,
+.footer-link,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  text-decoration: none;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-copper);
+  color: var(--copper);
+}
+
+html[data-theme="dark"] .theme-icon-light,
+html:not([data-theme]) .theme-icon-light,
+html[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+
+/* Content is visible by default (no-JS, reduced motion, older browsers). */
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-@keyframes copper-ring-pulse {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes scan-sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(420%);
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-up var(--duration-reveal) var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
   }
 }
 
-.animate-copper-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: copper-ring-pulse 4.5s ease-in-out infinite;
-}
-
-.animate-scan-sweep {
-  animation: scan-sweep 6.5s linear infinite;
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
+    animation: none;
     opacity: 1;
     transform: none;
-    transition: none;
   }
+
+  .btn-primary:hover,
+  .btn-ghost:hover,
   .surface-card:hover {
     transform: none;
-  }
-  .animate-copper-ring,
-  .animate-scan-sweep {
-    animation: none;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.diagram-frame {
+  color: var(--fg);
+}
+
+.diagram-frame .d-recess {
+  fill: var(--surface-recess);
+}
+
+.diagram-frame .d-raised {
+  fill: var(--surface-raised);
+}
+
+.diagram-frame .d-overlay {
+  fill: var(--surface-overlay);
+}
+
+.diagram-frame .d-border {
+  stroke: var(--border);
+}
+
+.diagram-frame .d-copper {
+  stroke: var(--copper);
+  fill: none;
+}
+
+.diagram-frame .d-copper-fill {
+  fill: var(--copper);
+}
+
+.diagram-frame .d-copper-soft {
+  fill: var(--copper-glow);
+}
+
+.diagram-frame .d-muted {
+  fill: var(--fg-muted);
+}
+
+.diagram-frame .d-text {
+  fill: var(--fg);
+}
+
+.diagram-frame .d-live {
+  fill: var(--emerald);
+}
+
+.diagram-frame .d-line {
+  stroke: var(--border);
+}
+
+.diagram-frame text {
+  font-family: var(--font-family-mono);
 }

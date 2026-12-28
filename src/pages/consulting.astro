@@ -43,7 +43,7 @@ const consultingSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'Hathcock Labs — Private AI & Infrastructure Consulting',
-  url: 'https://hathcocklabs.io/consulting',
+  url: 'https://hathcocklabs.io/consulting/',
   email: 'james@hathcocklabs.io',
   areaServed: [
     { '@type': 'City', name: 'Dover, DE' },
@@ -63,24 +63,24 @@ const consultingSchema = {
 <BaseLayout
   title="Private AI & Infrastructure Consulting — Hathcock Labs | Dover, DE"
   description="Stop shadow-AI data leaks. On-premise local LLM deployment, HIPAA & PCI DSS architecture, Azure/M365 hardening, and DR engineering in Dover, Delaware."
-  canonicalPath="/consulting"
+  canonicalPath="/consulting/"
   jsonLd={consultingSchema}
 >
   <Navbar />
-  <main class="relative z-10">
+  <main id="main-content" class="relative z-10">
     <section class="py-16 sm:py-24">
       <div class="section-container">
         <div class="max-w-3xl">
-          <div class="section-kicker">Selective Consulting · Dover &amp; Kent County, DE</div>
-          <h1 class="mb-5 font-[var(--font-head)] text-[clamp(2.25rem,5vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em]">
+          <div class="section-kicker">Selective Consulting <span aria-hidden="true">·</span> Dover &amp; Kent County, DE</div>
+          <h1 class="mb-5 font-head text-[clamp(2.25rem,5vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em]">
             Stop shadow-AI leaks.<br />
             Run private AI <span class="text-[var(--copper)]">on your hardware.</span>
           </h1>
-          <p class="mb-8 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+          <p class="measure mb-8 text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
             Regional MSPs keep printers running and resell cloud subscriptions. Hathcock Labs deploys private, on-premise AI and hardened HIPAA/PCI infrastructure directly in your building — so staff stop pasting patient, legal, or financial records into public chatbots.
           </p>
           <div class="flex flex-wrap gap-3.5">
-            <a href="/contact?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
+            <a href="/contact/?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
               Scope an Engagement
               <Icon name="arrow-right" size={16} />
             </a>
@@ -96,10 +96,10 @@ const consultingSchema = {
       <div class="section-container">
         <div class="mb-12 max-w-2xl">
           <div class="section-kicker">Typical Engagement Shapes</div>
-          <h2 class="mb-3 font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+          <h2 class="mb-3 font-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
             Clear scope. Zero commodity MSP bloat.
           </h2>
-          <p class="text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+          <p class="text-base leading-relaxed text-[var(--fg-muted)]">
             Every engagement is custom-scoped after a free initial technical review — structured around concrete deliverables, never padded per-seat retainers.
           </p>
         </div>
@@ -107,19 +107,19 @@ const consultingSchema = {
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {engagementShapes.map((eng) => (
             <article class="surface-card flex flex-col p-7" data-reveal>
-              <div class="mb-3 flex items-center justify-between font-mono text-[0.68rem]">
+              <div class="mb-3 flex items-center justify-between font-mono text-xs">
                 <span class="tracking-widest text-[var(--copper)]">{eng.code}</span>
-                <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-0.5 text-[var(--fg-muted)]">
+                <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-1 text-[var(--fg-muted)]">
                   {eng.timeline}
                 </span>
               </div>
-              <h3 class="mb-2.5 font-[var(--font-head)] text-xl font-bold text-[var(--fg)]">
+              <h3 class="mb-2.5 font-head text-xl font-bold text-[var(--fg)]">
                 {eng.title}
               </h3>
-              <p class="mb-6 text-sm leading-relaxed text-[var(--fg-muted)]">
+              <p class="mb-6 text-base leading-relaxed text-[var(--fg-muted)]">
                 {eng.description}
               </p>
-              <ul class="mt-auto space-y-2 border-t border-[var(--border)] pt-5 text-xs text-[var(--fg-muted)]">
+              <ul class="mt-auto space-y-2 border-t border-[var(--border)] pt-5 text-base text-[var(--fg-muted)]">
                 {eng.deliverables.map((item) => (
                   <li class="flex items-center gap-2">
                     <Icon name="check" size={14} class="shrink-0 text-[var(--copper)]" />
@@ -137,7 +137,7 @@ const consultingSchema = {
       <div class="section-container">
         <div class="mb-12 max-w-xl">
           <div class="section-kicker">Practice Areas</div>
-          <h2 class="font-[var(--font-head)] text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+          <h2 class="font-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
             What we architect and deploy.
           </h2>
         </div>
@@ -148,15 +148,15 @@ const consultingSchema = {
               <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
                 <Icon name={data.icon} size={20} />
               </div>
-              <h3 class="mb-2 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+              <h3 class="mb-2 font-head text-lg font-semibold text-[var(--fg)]">
                 {data.title}
               </h3>
-              <p class="mb-5 text-sm leading-relaxed text-[var(--fg-muted)]">
+              <p class="mb-5 text-base leading-relaxed text-[var(--fg-muted)]">
                 {data.description}
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
                 {data.tags.map((tag) => (
-                  <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-0.5 font-mono text-[0.7rem] text-[var(--fg-muted)]">
+                  <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-1 font-mono text-xs text-[var(--fg-muted)]">
                     {tag}
                   </span>
                 ))}
@@ -175,13 +175,13 @@ const consultingSchema = {
       <div class="section-container text-center">
         <div class="mx-auto max-w-xl" data-reveal>
           <div class="section-kicker">Start With a Technical Review</div>
-          <h2 class="mb-4 font-[var(--font-head)] text-3xl font-bold tracking-[-0.025em]">
+          <h2 class="mb-4 font-head text-3xl font-bold tracking-[-0.025em]">
             Talk directly to the engineer doing the work.
           </h2>
-          <p class="mb-8 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+          <p class="mb-8 text-base leading-relaxed text-[var(--fg-muted)]">
             No sales reps, no tier-one call centers. Schedule a free initial review to scope your private AI or infrastructure build.
           </p>
-          <a href="/contact?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
+          <a href="/contact/?topic=On-Premise%20Local%20AI%20Deployment" class="btn-primary">
             Request a Technical Review
             <Icon name="arrow-right" size={16} />
           </a>

@@ -31,7 +31,7 @@ const principles: Array<{ num: string; icon: IconName; title: string; body: stri
 
 <BaseLayout>
   <Navbar />
-  <main>
+  <main id="main-content">
     <Hero />
     <ProductBento />
 
@@ -39,7 +39,7 @@ const principles: Array<{ num: string; icon: IconName; title: string; body: stri
       <div class="section-container">
         <div class="mb-12 max-w-xl">
           <div class="section-kicker">02 / Engineering Ethos</div>
-          <h2 class="font-[var(--font-head)] text-[clamp(1.85rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+          <h2 class="font-head text-[clamp(1.85rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
             Built for operators, not ad networks.
           </h2>
         </div>
@@ -53,10 +53,10 @@ const principles: Array<{ num: string; icon: IconName; title: string; body: stri
                 </div>
                 <span class="font-mono text-xs text-[var(--fg-muted)]">{p.num}</span>
               </div>
-              <h3 class="mb-2 font-[var(--font-head)] text-lg font-semibold text-[var(--fg)]">
+              <h3 class="mb-2 font-head text-lg font-semibold text-[var(--fg)]">
                 {p.title}
               </h3>
-              <p class="text-sm leading-relaxed text-[var(--fg-muted)]">{p.body}</p>
+              <p class="text-base leading-relaxed text-[var(--fg-muted)]">{p.body}</p>
             </article>
           ))}
         </div>
@@ -65,22 +65,22 @@ const principles: Array<{ num: string; icon: IconName; title: string; body: stri
 
     <section class="section-shell">
       <div class="section-container">
-        <div class="grid grid-cols-1 items-center gap-8 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-8 sm:p-12 lg:grid-cols-12">
+        <div class="grid grid-cols-1 items-center gap-8 rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-8 sm:p-12 lg:grid-cols-12">
           <div class="lg:col-span-8">
             <div class="section-kicker">03 / Selective Consulting</div>
-            <h2 class="mb-3 font-[var(--font-head)] text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+            <h2 class="mb-3 font-head text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
               Need private AI or hardened infrastructure in Delaware?
             </h2>
-            <p class="max-w-2xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+            <p class="measure text-base leading-relaxed text-[var(--fg-muted)]">
               Alongside our software studio, Hathcock Labs takes on selective on-premise AI, HIPAA/PCI architecture, Azure/M365, and disaster recovery engagements for organizations in Dover and Kent County.
             </p>
           </div>
           <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <a href="/consulting" class="btn-primary">
+            <a href="/consulting/" class="btn-primary">
               Consulting Practice
               <Icon name="arrow-right" size={16} />
             </a>
-            <a href="/contact" class="btn-ghost">
+            <a href="/contact/" class="btn-ghost">
               Start a Conversation
             </a>
           </div>

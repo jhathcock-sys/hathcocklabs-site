@@ -7,50 +7,50 @@ const year = new Date().getFullYear();
 <footer class="relative z-10 border-t border-[var(--border)] py-12">
   <div class="section-container flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
     <div class="flex flex-col gap-2">
-      <a href="/" class="inline-flex items-center no-underline">
+      <a href="/" class="hit-target inline-flex items-center no-underline">
         <BrandMark size={28} />
       </a>
       <p class="font-mono text-xs text-[var(--fg-muted)]">
-        &copy; {year} Hathcock Labs · Dover, Delaware
+        &copy; {year} Hathcock Labs <span aria-hidden="true">·</span> Dover, Delaware
       </p>
     </div>
 
     <div class="flex flex-col items-start gap-3 sm:items-end">
-      <ul class="flex flex-wrap list-none gap-5">
+      <ul class="flex flex-wrap list-none gap-x-2 gap-y-1">
         <li>
-          <a href="/apps/sonoprep" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/apps/sonoprep/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             SonoPrep Pro
           </a>
         </li>
         <li>
-          <a href="/apps/familysplit" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/apps/familysplit/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             FamilySplit
           </a>
         </li>
         <li>
-          <a href="/apps/local-ai-kits" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/apps/local-ai-kits/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             Local AI Kits
           </a>
         </li>
         <li>
-          <a href="/consulting" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/consulting/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             Consulting
           </a>
         </li>
         <li>
-          <a href="/contact" class="text-xs text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/contact/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             Contact
           </a>
         </li>
       </ul>
-      <ul class="flex flex-wrap list-none gap-5 font-mono text-[0.7rem]">
+      <ul class="flex flex-wrap list-none gap-x-2 gap-y-1 font-mono text-xs">
         <li>
-          <a href="/privacy" class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/privacy/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             Privacy Policy
           </a>
         </li>
         <li>
-          <a href="/terms" class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
+          <a href="/terms/" class="footer-link px-2 text-base text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]">
             Terms of Use
           </a>
         </li>
