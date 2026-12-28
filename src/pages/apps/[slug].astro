@@ -26,6 +26,12 @@ const softwareSchema = {
   description: app.summary,
   url: `https://hathcocklabs.io/apps/${app.slug}/`,
   image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
+  ...(app.liveUrl
+    ? {
+        downloadUrl: app.liveUrl,
+        installUrl: app.liveUrl,
+      }
+    : {}),
   publisher: {
     '@type': 'Organization',
     name: 'Hathcock Labs',
@@ -43,18 +49,18 @@ const softwareSchema = {
 >
   <Navbar />
   <main id="main-content" class="relative z-10">
-    <section class="py-14 sm:py-20">
+    <section class="py-10 sm:py-16">
       <div class="section-container">
         <a
           href="/#products"
-          class="hit-target mb-7 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]"
+          class="hit-target mb-5 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]"
         >
           <Icon name="arrow-left" size={14} />
           Back to Products
         </a>
 
         <div
-          class="mb-10 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-recess)]"
+          class="mb-8 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-recess)]"
           transition:name={`app-hero-${app.slug}`}
         >
           {app.slug === 'local-ai-kits' ? (
@@ -72,7 +78,7 @@ const softwareSchema = {
           )}
         </div>
 
-        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div class="lg:col-span-7">
             <div class="mb-4 flex flex-wrap items-center gap-2.5 font-mono text-xs">
               <span class="uppercase tracking-widest text-[var(--copper)]">{app.category}</span>
@@ -111,23 +117,15 @@ const softwareSchema = {
 
             <div class="flex flex-wrap gap-3">
               {app.liveUrl ? (
-                <>
-                  <a
-                    href={app.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-primary"
-                  >
-                    {app.liveLabel ?? 'Launch Live App'}
-                    <Icon name="arrow-up-right" size={16} />
-                  </a>
-                  <a
-                    href={`/contact/?topic=${encodeURIComponent(app.ctaTopic)}`}
-                    class="btn-ghost"
-                  >
-                    {app.ctaLabel}
-                  </a>
-                </>
+                <a
+                  href={app.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  {app.liveLabel ?? 'Launch Live App'}
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
               ) : (
                 <a
                   href={`/contact/?topic=${encodeURIComponent(app.ctaTopic)}`}
@@ -137,20 +135,36 @@ const softwareSchema = {
                   <Icon name="arrow-right" size={16} />
                 </a>
               )}
+              {app.webUrl && (
+                <a
+                  href={app.webUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ghost"
+                >
+                  {app.webLabel ?? 'Launch Web App'}
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+              {app.liveUrl && (
+                <a
+                  href={`/contact/?topic=${encodeURIComponent(app.ctaTopic)}`}
+                  class="btn-ghost"
+                >
+                  {app.ctaLabel}
+                </a>
+              )}
               <a href={`/apps/${app.slug}/support/`} class="btn-ghost">
                 Support &amp; FAQ
               </a>
             </div>
 
-            <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-[var(--border)] pt-5 font-mono text-xs">
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border)] pt-4 font-mono text-xs">
               <a href={`/apps/${app.slug}/privacy/`} class="hit-target text-[var(--fg-muted)] no-underline hover:text-[var(--copper)]">
                 Privacy Policy →
               </a>
               <a href={`/apps/${app.slug}/terms/`} class="hit-target text-[var(--fg-muted)] no-underline hover:text-[var(--copper)]">
                 Terms of Use →
-              </a>
-              <a href={`/apps/${app.slug}/support/`} class="hit-target text-[var(--fg-muted)] no-underline hover:text-[var(--copper)]">
-                App Support →
               </a>
             </div>
           </div>
@@ -300,8 +314,14 @@ const softwareSchema = {
             </p>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
+          <div
+            class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg-card)]"
+            tabindex="0"
+            role="region"
+            aria-label={`${app.name} competitive comparison`}
+          >
             <table class="w-full min-w-[640px] border-collapse text-left text-base">
+              <caption class="sr-only">{app.comparison.heading}</caption>
               <thead>
                 <tr class="border-b border-[var(--border)] bg-[var(--bg-recess)] font-mono text-xs uppercase tracking-wider">
                   <th class="px-5 py-4 text-[var(--fg-muted)]">Capability</th>

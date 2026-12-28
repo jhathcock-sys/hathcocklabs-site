@@ -26,22 +26,22 @@ const steps = [
 <section id="process" class="section-shell">
   <div class="section-container">
     <div class="section-kicker">How Engagements Work</div>
-    <h2 class="mb-12 font-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
+    <h2 class="mb-6 font-head text-[clamp(1.55rem,3.6vw,2.4rem)] font-bold leading-tight tracking-[-0.025em] sm:mb-8">
       Direct engineering. Zero agency overhead.
     </h2>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="grid list-none grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step) => (
-        <div class="surface-card p-6">
-          <div class="mb-4 font-mono text-xs font-semibold tracking-widest text-[var(--copper)]">
+        <li class="surface-card p-5">
+          <div class="mb-2 font-mono text-xs font-semibold tracking-widest text-[var(--copper)]">
             {step.num}
           </div>
-          <h3 class="mb-2 font-head text-base font-semibold text-[var(--fg)]">
+          <h3 class="mb-1.5 font-head text-base font-semibold text-[var(--fg)]">
             {step.title}
           </h3>
           <p class="text-base leading-relaxed text-[var(--fg-muted)]">{step.body}</p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>

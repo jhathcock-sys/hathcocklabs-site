@@ -13,26 +13,33 @@ const badges = [
 
 <section id="about" class="section-shell">
   <div class="section-container">
-    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
         <div class="section-kicker">Founder &amp; Principal Engineer</div>
-        <h2 class="mb-5 font-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-tight tracking-[-0.025em]">
-          Enterprise discipline.<br />Independent craft.
+        <h2 class="mb-4 font-head text-[clamp(1.55rem,3.6vw,2.4rem)] font-bold leading-tight tracking-[-0.025em]">
+          Enterprise discipline. Independent craft.
         </h2>
 
-        <div class="measure space-y-4 text-base leading-relaxed text-[var(--fg-muted)]">
+        <div class="measure space-y-3 text-base leading-relaxed text-[var(--fg-muted)]">
           <p>
             I'm James Hathcock — a Senior Systems Engineer and former Director of Information Technology with 20+ years building and securing infrastructure across healthcare, nonprofit, municipal, and commercial environments.
-          </p>
-          <p>
-            Across 14 years leading technology for an 8-location healthcare-adjacent organization (500+ endpoints, Azure migrations, HIPAA/PCI compliance, and a 24-hour full-recovery DR architecture), the benchmark stayed consistent: <strong class="text-[var(--fg)]">18% IT cost reduction</strong>, <strong class="text-[var(--fg)]">99.9%+ uptime</strong>, and <strong class="text-[var(--fg)]">40% fewer audit findings</strong>.
           </p>
           <p>
             Hathcock Labs brings that same operational rigor to independent software products and selective on-premise AI &amp; infrastructure consulting in Delaware.
           </p>
         </div>
 
-        <div class="mt-6 flex flex-wrap gap-2">
+        <details class="disclosure mt-4">
+          <summary>Track record and operating benchmark</summary>
+          <div class="disclosure-body">
+            Across 14 years leading technology for an 8-location healthcare-adjacent organization (500+ endpoints, Azure migrations, HIPAA/PCI compliance, and a 24-hour full-recovery DR architecture), the benchmark stayed consistent:
+            <strong class="text-[var(--fg)]">18% IT cost reduction</strong>,
+            <strong class="text-[var(--fg)]">99.9%+ uptime</strong>, and
+            <strong class="text-[var(--fg)]">40% fewer audit findings</strong>.
+          </div>
+        </details>
+
+        <div class="mt-5 flex flex-wrap gap-2">
           {badges.map((badge) => (
             <span class="rounded border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)]">
               {badge}
@@ -42,7 +49,7 @@ const badges = [
       </div>
 
       <div class="lg:col-span-5">
-        <pre class="overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-recess)] p-6 font-mono text-base leading-loose text-[var(--fg-muted)]"><code><span class="text-[var(--fg-muted)]">// james.hathcock.profile</span>
+        <pre class="overflow-x-auto whitespace-pre-wrap break-words rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-recess)] p-5 font-mono text-base leading-relaxed text-[var(--fg-muted)] sm:leading-loose" tabindex="0" role="region" aria-label="Founder profile summary"><code><span class="text-[var(--fg-muted)]">// james.hathcock.profile</span>
 &#123;
   <span class="text-[var(--copper)]">"role"</span>: <span class="text-[var(--fg)]">"Founder, Hathcock Labs"</span>,
   <span class="text-[var(--copper)]">"experience_years"</span>: <span class="text-[var(--emerald)]">20</span>,

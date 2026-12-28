@@ -114,6 +114,17 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
                   <Icon name="arrow-up-right" size={12} />
                 </a>
               )}
+              {data.webUrl && (
+                <a
+                  href={data.webUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--fg-muted)] no-underline transition-colors hover:border-[var(--border-copper)] hover:text-[var(--copper)]"
+                >
+                  {data.webLabel ?? 'Launch Web App'}
+                  <Icon name="arrow-up-right" size={12} />
+                </a>
+              )}
             </div>
 
             <div class="flex items-center gap-4 font-mono text-xs text-[var(--fg-muted)]">
