@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import StackDiagram from './StackDiagram.astro';
+import LocalMeshHero3D from './LocalMeshHero3D.astro';
 
 const proof = [
   { value: '20+ yrs', label: 'Enterprise systems & security' },
@@ -10,21 +10,21 @@ const proof = [
 ];
 ---
 
-<section id="hero" class="relative z-10 py-16 sm:py-24">
+<section id="hero" class="relative z-10 py-10 sm:py-12 lg:py-10">
   <div class="section-container">
-    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-6">
-        <div class="mb-6 inline-flex min-h-8 items-center gap-2 rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-3.5 py-1 font-mono text-label tracking-wider text-[var(--copper)]">
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-5">
+        <div class="mb-5 inline-flex min-h-8 items-center gap-2 rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-3.5 py-1 font-mono text-label tracking-wider text-[var(--copper)]">
           <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
           INDEPENDENT SOFTWARE STUDIO &amp; AI LAB
         </div>
 
-        <h1 class="hero-display mb-6 font-head font-bold leading-[1.08] tracking-[-0.035em] text-[var(--fg)]">
-          <span class="block lg:whitespace-nowrap">Local-first iOS apps.</span>
-          <span class="block lg:whitespace-nowrap">Private <span class="whitespace-nowrap text-[var(--copper)]">on-premise&nbsp;AI.</span></span>
+        <h1 class="hero-display mb-4 font-head font-bold leading-[1.08] tracking-[-0.035em] text-[var(--fg)] sm:mb-5">
+          <span class="block">Local-first iOS apps.</span>
+          <span class="block">Private <span class="text-[var(--copper)]">on-premise&nbsp;AI.</span></span>
         </h1>
 
-        <p class="measure mb-9 text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+        <p class="measure mb-6 text-base leading-relaxed text-[var(--fg-muted)] sm:mb-7 sm:text-lg">
           Hathcock Labs ships SonoPrep Pro and FamilySplit for on-device work, publishes Local AI Homelab Kits for private inference, and takes selective consulting for organizations that need models and records to stay in the building.
         </p>
 
@@ -39,55 +39,12 @@ const proof = [
         </div>
       </div>
 
-      <div class="lg:col-span-6">
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4 sm:p-5">
-          <div class="mb-4 flex items-center justify-between gap-3 font-mono text-label tracking-widest text-[var(--fg-muted)]">
-            <span>STUDIO PRODUCTS</span>
-            <span class="text-[var(--copper)]">ON-DEVICE &amp; ON-PREM</span>
-          </div>
-
-          <div class="grid grid-cols-1 gap-3">
-            <a href="/apps/sonoprep/" class="group grid grid-cols-[72px_1fr] items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] p-2.5 no-underline transition-colors hover:border-[var(--border-copper)] sm:grid-cols-[96px_1fr]">
-              <img
-                src="/images/apps/sonoprep-dashboard.webp"
-                srcset="/images/apps/sonoprep-dashboard-192.webp 192w, /images/apps/sonoprep-dashboard-384.webp 384w, /images/apps/sonoprep-dashboard.webp 1600w"
-                sizes="(min-width: 640px) 96px, 72px"
-                alt=""
-                width="192"
-                height="108"
-                class="h-14 w-full rounded-md object-cover object-left-top sm:h-16"
-              />
-              <span>
-                <span class="block font-head text-base font-semibold text-[var(--fg)]">SonoPrep Pro</span>
-                <span class="block text-base text-[var(--fg-muted)]">ARDMS RVT &amp; SPI prep <span aria-hidden="true">·</span> local vault</span>
-              </span>
-            </a>
-
-            <a href="/apps/familysplit/" class="group grid grid-cols-[72px_1fr] items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] p-2.5 no-underline transition-colors hover:border-[var(--border-copper)] sm:grid-cols-[96px_1fr]">
-              <img
-                src="/images/apps/familysplit-today.webp"
-                srcset="/images/apps/familysplit-today-192.webp 192w, /images/apps/familysplit-today-384.webp 384w, /images/apps/familysplit-today.webp 1440w"
-                sizes="(min-width: 640px) 96px, 72px"
-                alt=""
-                width="192"
-                height="108"
-                class="h-14 w-full rounded-md object-cover object-left-top sm:h-16"
-              />
-              <span>
-                <span class="block font-head text-base font-semibold text-[var(--fg)]">FamilySplit</span>
-                <span class="block text-base text-[var(--fg-muted)]">EF1 chores, bills, and kid kiosk</span>
-              </span>
-            </a>
-
-            <a href="/apps/local-ai-kits/" class="block rounded-lg no-underline">
-              <StackDiagram size="card" labelledBy="hero-stack-title" />
-            </a>
-          </div>
-        </div>
+      <div class="lg:col-span-7">
+        <LocalMeshHero3D />
       </div>
     </div>
 
-    <div class="mt-14 grid grid-cols-2 gap-6 border-t border-[var(--border)] pt-8 sm:grid-cols-4">
+    <div class="mt-8 grid grid-cols-2 gap-6 border-t border-[var(--border)] pt-6 sm:grid-cols-4 lg:mt-8">
       {proof.map((item) => (
         <div>
           <div class="font-head text-2xl font-bold tracking-tight text-[var(--fg)] tabular-nums">
