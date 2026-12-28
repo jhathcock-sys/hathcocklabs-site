@@ -2,9 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { PAGE_SEO } from '../lib/seo';
 ---
 
-<BaseLayout title="404 — Page Not Found | Hathcock Labs" canonicalPath="/404/" noindex={true}>
+<BaseLayout
+  title={PAGE_SEO.notFound.title}
+  description={PAGE_SEO.notFound.description}
+  canonicalPath="/404/"
+  ogImageAlt={PAGE_SEO.notFound.ogImageAlt}
+  noindex={true}
+>
   <Navbar />
   <main id="main-content" class="relative z-10 flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
     <div class="section-kicker">404 / Not Found</div>

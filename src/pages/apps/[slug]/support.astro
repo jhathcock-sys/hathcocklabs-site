@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
+import { APP_SEO, breadcrumbSchema, isAppSeoSlug } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const apps = await getCollection('apps');
@@ -14,6 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { app } = Astro.props;
+const seo = isAppSeoSlug(app.slug) ? APP_SEO[app.slug] : undefined;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -30,11 +32,20 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title={`Support — ${app.name} | Hathcock Labs`}
-  description={`Direct engineering support and FAQ for ${app.name} by Hathcock Labs.`}
+  title={seo?.supportTitle ?? `Support — ${app.name} | Hathcock Labs`}
+  description={seo?.supportDescription ?? `Direct engineering support and FAQ for ${app.name} by Hathcock Labs.`}
   canonicalPath={`/apps/${app.slug}/support/`}
   ogImage={`/images/og/${app.slug}.jpg`}
-  jsonLd={faqSchema}
+  ogImageAlt={seo?.ogImageAlt ?? `${app.name} support preview`}
+  jsonLd={[
+    faqSchema,
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/#products' },
+      { name: app.name, path: `/apps/${app.slug}/` },
+      { name: 'Support', path: `/apps/${app.slug}/support/` },
+    ]),
+  ]}
 >
   <Navbar />
   <main id="main-content" class="relative z-10 py-14 sm:py-20">

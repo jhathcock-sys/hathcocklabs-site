@@ -58,8 +58,11 @@ const apps = defineCollection({
       .array(
         z.object({
           src: z.string(),
+          src360: z.string().optional(),
           alt: z.string(),
           caption: z.string(),
+          width: z.number().int().positive().optional(),
+          height: z.number().int().positive().optional(),
         })
       )
       .optional(),

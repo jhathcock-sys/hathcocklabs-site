@@ -4,7 +4,7 @@
     "slug": "sonoprep",
     "order": 1,
     "name": "SonoPrep RVT & SPI",
-    "tagline": "Clinical-grade ARDMS RVT & SPI vascular exam prep engineered for 100% local-first privacy.",
+    "tagline": "Hathcock Labs ARDMS RVT & SPI exam prep for iOS, engineered for 100% local-first privacy.",
     "category": "Clinical Education",
     "platform": "iOS App · Local Vault",
     "status": "Available on App Store",
@@ -14,24 +14,44 @@
     "appIcon": "/images/apps/sonoprep-icon.webp",
     "gallery": [
       {
-        "src": "/images/apps/sonoprep-dashboard.webp",
-        "alt": "SonoPrep RVT & SPI ARDMS Readiness Dashboard showing 588/700 scaled score ring and 30-day sprint planner",
-        "caption": "ARDMS Scaled Readiness (588/700) & 30-Day Board Sprint"
+        "src": "/images/apps/sonoprep/sonoprep-iphone67-01_dashboard-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-iphone67-01_dashboard-360w.webp",
+        "alt": "SonoPrep RVT & SPI by Hathcock Labs dashboard showing ARDMS readiness score 588/700 and a 30-day board sprint planner",
+        "caption": "Dashboard and ARDMS readiness overview",
+        "width": 640,
+        "height": 1387
       },
       {
-        "src": "/images/apps/sonoprep-doppler.webp",
-        "alt": "SonoPrep RVT & SPI Interactive Doppler Waveform Simulator with triphasic arterial waveform and audio synthesizer",
-        "caption": "Real-Time Doppler Waveform & Web Audio Synthesizer"
+        "src": "/images/apps/sonoprep/sonoprep-iphone67-02_mock_exam_dicom-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-iphone67-02_mock_exam_dicom-360w.webp",
+        "alt": "SonoPrep RVT & SPI printable ARDMS RVT and SPI cheat sheets with SRU carotid stenosis velocity criteria and TCD depths",
+        "caption": "Printable ARDMS RVT and SPI cheat sheets",
+        "width": 640,
+        "height": 1387
       },
       {
-        "src": "/images/apps/sonoprep-hotspot.webp",
-        "alt": "SonoPrep RVT & SPI Vascular Anatomy Hotspot Trainer highlighting the Middle Cerebral Artery on the Circle of Willis",
-        "caption": "Interactive Vascular Anatomy Hotspot Trainer (Circle of Willis)"
+        "src": "/images/apps/sonoprep/sonoprep-iphone67-03_interactive_hotspot-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-iphone67-03_interactive_hotspot-360w.webp",
+        "alt": "SonoPrep RVT & SPI vascular anatomy hotspot trainer highlighting the Middle Cerebral Artery on the Circle of Willis",
+        "caption": "Interactive vascular anatomy hotspot trainer",
+        "width": 640,
+        "height": 1387
       },
       {
-        "src": "/images/apps/sonoprep-cheatsheet.webp",
-        "alt": "SonoPrep RVT & SPI printable SRU Carotid Stenosis Velocity Criteria and TCD depth reference sheet",
-        "caption": "Printable SRU Carotid Stenosis & TCD Reference Sheets"
+        "src": "/images/apps/sonoprep/sonoprep-iphone67-04_study_suite-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-iphone67-04_study_suite-360w.webp",
+        "alt": "SonoPrep RVT & SPI interactive Doppler waveform simulator showing normal triphasic arterial flow and audio controls",
+        "caption": "Interactive Doppler waveform simulator",
+        "width": 640,
+        "height": 1387
+      },
+      {
+        "src": "/images/apps/sonoprep/sonoprep-iphone67-05_pro_paywall-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-iphone67-05_pro_paywall-360w.webp",
+        "alt": "SonoPrep RVT & SPI optional in-app purchase screen listing Monthly All-Access at $19.99, SPI Lifetime Pass at $39.99, and Dual Registry Bundle at $59.99",
+        "caption": "Optional All-Access and Lifetime Pass screen",
+        "width": 640,
+        "height": 1387
       }
     ],
     "previewType": "sonoprep",
@@ -70,7 +90,7 @@
       },
       {
         "label": "App Store Price",
-        "value": "Free"
+        "value": "Free (Optional IAP: $19.99/mo or $39.99–$59.99 lifetime)"
       }
     ],
     "tags": [
@@ -124,7 +144,7 @@
         {
           "feature": "Pricing Model",
           "values": [
-            "Zero SaaS trap",
+            "Free to start · Optional lifetime ($39.99–$59.99) or $19.99/mo",
             "~$50/mo or $200/yr (as of Dec 2026)",
             "~$100–$150/mo (as of Dec 2026)",
             "$100–$450+ per course (as of Dec 2026)"
@@ -193,7 +213,7 @@
           ]
         }
       ],
-      "supportIntro": "Need help with SonoPrep RVT & SPI on iOS, Doppler audio playback, StoreKit purchase restoration, or reporting a clinical question typo? Reach out directly — support is handled by the engineering team.",
+      "supportIntro": "Need help with Hathcock Labs SonoPrep RVT & SPI on iOS, ARDMS Doppler audio playback, StoreKit purchase restoration, or reporting a clinical question typo? Reach out directly — support is handled by the engineering team.",
       "supportEmail": "james@hathcocklabs.io",
       "responseSla": "Within 1 business day",
       "faqs": [
@@ -231,24 +251,52 @@
     "appIcon": "/images/apps/familysplit-icon.webp",
     "gallery": [
       {
-        "src": "/images/apps/familysplit-today.webp",
-        "alt": "FamilySplit: Bills & Chores Today Hub showing daily chores, bills snapshot, groceries, and household pulse",
-        "caption": "Daily Today Hub — Chores, Bills & Household Pulse"
+        "src": "/images/apps/familysplit/familysplit-iphone69-01-today-iphone-6.9-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-iphone69-01-today-iphone-6.9-360w.webp",
+        "alt": "FamilySplit: Bills & Chores Today view with tonight's meal, groceries, open issues, and today's chores",
+        "caption": "Today household command view",
+        "width": 640,
+        "height": 1391
       },
       {
-        "src": "/images/apps/familysplit-expenses.webp",
-        "alt": "FamilySplit: Bills & Chores Shared Finances ledger with split expenses, CSV/PDF export, and net balance tracking",
-        "caption": "Shared Finances — Unlimited Splits & CSV/PDF Ledger"
+        "src": "/images/apps/familysplit/familysplit-iphone69-02-expenses-iphone-6.9-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-iphone69-02-expenses-iphone-6.9-360w.webp",
+        "alt": "FamilySplit: Bills & Chores Shared Finances screen with 30-day spend, net balances, CSV export, and PDF print",
+        "caption": "Shared bills and expense splitting",
+        "width": 640,
+        "height": 1391
       },
       {
-        "src": "/images/apps/familysplit-chores.webp",
-        "alt": "FamilySplit: Bills & Chores EF1 Fair Chore Rotation with recurring schedules and Away Mode",
-        "caption": "EF1 Fair Chore Rotation, Recurring Engine & Away Mode"
+        "src": "/images/apps/familysplit/familysplit-iphone69-03-chores-iphone-6.9-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-iphone69-03-chores-iphone-6.9-360w.webp",
+        "alt": "FamilySplit: Bills & Chores board with Away Mode, EF1 rotation status, completion rate, and pending household tasks",
+        "caption": "EF1 fair chore rotation",
+        "width": 640,
+        "height": 1391
       },
       {
-        "src": "/images/apps/familysplit-ledger.webp",
-        "alt": "FamilySplit: Bills & Chores Co-Parent & Household Shared Ledger for transparent settlement history",
-        "caption": "Co-Parent & Shared Household Ledger"
+        "src": "/images/apps/familysplit/familysplit-iphone69-04-settings-iphone-6.9-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-iphone69-04-settings-iphone-6.9-360w.webp",
+        "alt": "FamilySplit: Bills & Chores settings showing Household Pass monthly $2.99 and annual $24.99 options plus restore purchases",
+        "caption": "Household settings and sync controls",
+        "width": 640,
+        "height": 1391
+      },
+      {
+        "src": "/images/apps/familysplit/familysplit-iphone69-05-coparentledger-iphone-6.9-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-iphone69-05-coparentledger-iphone-6.9-360w.webp",
+        "alt": "FamilySplit: Bills & Chores co-parent ledger for Maple Street Home with expense history, CSV download, and child filters",
+        "caption": "Co-parent shared ledger",
+        "width": 640,
+        "height": 1391
+      },
+      {
+        "src": "/images/apps/familysplit/familysplit-iphone69-06-kidkiosk-iphone-6.9-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-iphone69-06-kidkiosk-iphone-6.9-360w.webp",
+        "alt": "FamilySplit: Bills & Chores COPPA-conscious Kid Kiosk showing Maple Street Home Chores with all chores completed",
+        "caption": "COPPA-conscious Kid Kiosk mode",
+        "width": 640,
+        "height": 1391
       }
     ],
     "previewType": "familysplit",
@@ -287,7 +335,7 @@
       },
       {
         "label": "App Store Price",
-        "value": "Free"
+        "value": "Free (Optional IAP: Household Pass $2.99/mo or $24.99/yr)"
       }
     ],
     "tags": [

@@ -1,6 +1,11 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { withTrailingSlash } from '../lib/paths';
+import {
+  ORGANIZATION_DESCRIPTION,
+  ORGANIZATION_SAME_AS,
+  PAGE_SEO,
+} from '../lib/seo';
 import '../styles/tokens.css';
 
 interface Props {
@@ -8,15 +13,17 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
-  title = 'Hathcock Labs — Independent Software Studio & AI Engineering Lab',
-  description = 'Independent software studio and AI/security engineering lab in Dover, Delaware. Creators of SonoPrep RVT & SPI, FamilySplit: Bills & Chores, and Local AI Homelab Kits — plus selective on-premise AI and infrastructure consulting.',
+  title = PAGE_SEO.home.title,
+  description = PAGE_SEO.home.description,
   canonicalPath = '/',
   ogImage = '/images/og/studio.jpg',
+  ogImageAlt = PAGE_SEO.home.ogImageAlt,
   noindex = false,
   jsonLd,
 } = Astro.props;
@@ -32,7 +39,8 @@ const orgSchema: Record<string, unknown> = {
   url: 'https://hathcocklabs.io/',
   logo: 'https://hathcocklabs.io/logo.svg',
   email: 'james@hathcocklabs.io',
-  description,
+  description: ORGANIZATION_DESCRIPTION,
+  sameAs: [...ORGANIZATION_SAME_AS],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dover',
@@ -70,14 +78,17 @@ const allSchemas = [orgSchema, ...extraSchemas];
     <meta property="og:image" content={ogImageURL.toString()} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL.toString()} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
 
     <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
