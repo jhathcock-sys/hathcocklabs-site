@@ -83,6 +83,8 @@ const apps = defineCollection({
     ctaTopic: z.string(),
     liveUrl: z.string().url().optional(),
     liveLabel: z.string().optional(),
+    webUrl: z.string().url().optional(),
+    webLabel: z.string().optional(),
     storeTiers: z
       .array(
         z.object({

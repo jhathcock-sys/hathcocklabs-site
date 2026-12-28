@@ -15,10 +15,10 @@ const industries = [
 
 <section id="compliance" class="section-shell">
   <div class="section-container">
-    <div class="grid grid-cols-1 items-center gap-8 rounded-[var(--radius)] border border-[var(--border-copper)] bg-[var(--copper-glow)] p-7 sm:p-10 md:grid-cols-[1fr_auto]">
+    <div class="grid grid-cols-1 items-center gap-6 rounded-[var(--radius)] border border-[var(--border-copper)] bg-[var(--copper-glow)] p-5 sm:p-8 md:grid-cols-[1fr_auto]">
       <div>
         <div class="section-kicker mb-2">Regulated Environments</div>
-        <h3 class="mb-2.5 font-head text-2xl font-bold text-[var(--fg)]">
+        <h3 class="mb-2 font-head text-xl font-bold text-[var(--fg)] sm:text-2xl">
           Handle sensitive data? Keep it in your building.
         </h3>
         <p class="measure text-base leading-relaxed text-[var(--fg-muted)]">
@@ -37,7 +37,7 @@ const industries = [
       </div>
     </div>
 
-    <div class="mt-6 flex flex-wrap justify-center gap-2">
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
       {industries.map((industry) => (
         <span class="rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3.5 py-1 font-mono text-xs text-[var(--fg-muted)]">
           {industry}
