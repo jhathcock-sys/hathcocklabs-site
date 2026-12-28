@@ -291,7 +291,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         egress: '0 B outbound',
         encryption: 'Strict RFC1918 ACL',
         statusLabel: 'Inside 0 B Egress',
-        pos: [0, 0.04, 1.15],
+        pos: [0.05, 0.04, 1.62],
         size: [0.84, 0.34, 0.7],
       },
       {
@@ -336,7 +336,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         egress: '0 B outbound',
         encryption: 'mTLS · Local WireGuard',
         statusLabel: 'Inside 0 B Egress',
-        pos: [1.15, 0.08, 2.55],
+        pos: [1.55, 0.08, 2.15],
         size: [0.82, 0.24, 0.62],
       },
       {
@@ -456,7 +456,7 @@ const TOPOLOGIES: Record<TopologyId, TopologySpec> = {
         egress: '0 B outbound',
         encryption: 'Physical WAN port absent',
         statusLabel: 'Inside 0 B Egress',
-        pos: [0.18, 0.04, 1.95],
+        pos: [0.12, 0.04, 1.55],
         size: [1.05, 0.36, 0.72],
       },
       {
@@ -840,32 +840,126 @@ interface LabelCandidate {
   font: string;
 }
 
-function labelsOverlap(a: LabelCandidate, b: LabelCandidate): boolean {
+interface LabelBox {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+const LABEL_PAD_X = 6;
+const LABEL_PAD_Y = 4;
+
+function labelBox(label: LabelCandidate): LabelBox {
+  return {
+    left: label.x - label.width / 2 - LABEL_PAD_X,
+    right: label.x + label.width / 2 + LABEL_PAD_X,
+    top: label.y - label.height - LABEL_PAD_Y,
+    bottom: label.y + LABEL_PAD_Y,
+  };
+}
+
+function boxesOverlap(a: LabelBox, b: LabelBox, gap = 5): boolean {
   return !(
-    a.x + a.width / 2 + 3 < b.x - b.width / 2 ||
-    a.x - a.width / 2 - 3 > b.x + b.width / 2 ||
-    a.y + 2 < b.y - b.height ||
-    a.y - a.height - 2 > b.y
+    a.right + gap < b.left ||
+    a.left - gap > b.right ||
+    a.bottom + gap < b.top ||
+    a.top - gap > b.bottom
   );
 }
 
-function resolveLabelCollisions(labels: LabelCandidate[], minY: number, maxY: number): LabelCandidate[] {
+function labelsOverlap(a: LabelCandidate, b: LabelCandidate): boolean {
+  return boxesOverlap(labelBox(a), labelBox(b));
+}
+
+function clampLabel(label: LabelCandidate, minX: number, maxX: number, minY: number, maxY: number): void {
+  const half = label.width / 2 + LABEL_PAD_X;
+  label.x = clamp(label.x, minX + half, maxX - half);
+  label.y = clamp(label.y, minY + label.height + LABEL_PAD_Y, maxY - LABEL_PAD_Y);
+}
+
+function resolveLabelCollisions(
+  labels: LabelCandidate[],
+  obstacles: LabelCandidate[],
+  minX: number,
+  maxX: number,
+  minY: number,
+  maxY: number,
+): LabelCandidate[] {
   const ordered = [...labels].sort((a, b) => b.priority - a.priority || a.y - b.y);
-  const placed: LabelCandidate[] = [];
+  const placed: LabelCandidate[] = obstacles.map((item) => ({ ...item }));
+  const offsets: Array<[number, number]> = [
+    [0, 0],
+    [0, -16],
+    [0, 16],
+    [-22, 0],
+    [22, 0],
+    [0, -32],
+    [0, 32],
+    [-36, 0],
+    [36, 0],
+    [-22, -16],
+    [22, -16],
+    [-22, 16],
+    [22, 16],
+    [0, -48],
+    [0, 48],
+    [-48, 0],
+    [48, 0],
+    [-36, -24],
+    [36, -24],
+    [-36, 24],
+    [36, 24],
+    [0, -64],
+    [0, 64],
+    [-60, -12],
+    [60, -12],
+  ];
+
   for (const label of ordered) {
     const candidate = { ...label };
-    const offsets = [0, -11, 11, -22, 22, -33, 33, -44, 44];
     let fitted = false;
-    for (const offset of offsets) {
-      candidate.y = Math.min(maxY, Math.max(minY, label.y + offset));
+    for (const [dx, dy] of offsets) {
+      candidate.x = label.x + dx;
+      candidate.y = label.y + dy;
+      clampLabel(candidate, minX, maxX, minY, maxY);
       if (!placed.some((other) => labelsOverlap(candidate, other))) {
         fitted = true;
         break;
       }
     }
-    if (fitted || candidate.priority >= 3) placed.push({ ...candidate });
+    if (!fitted) {
+      clampLabel(candidate, minX, maxX, minY, maxY);
+    }
+    placed.push({ ...candidate });
   }
-  return placed;
+
+  return placed.slice(obstacles.length);
+}
+
+function drawLabelPill(
+  ctx: CanvasRenderingContext2D,
+  label: LabelCandidate,
+): void {
+  const box = labelBox(label);
+  const height = box.bottom - box.top;
+  const radius = Math.min(7, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(box.left + radius, box.top);
+  ctx.arcTo(box.right, box.top, box.right, box.bottom, radius);
+  ctx.arcTo(box.right, box.bottom, box.left, box.bottom, radius);
+  ctx.arcTo(box.left, box.bottom, box.left, box.top, radius);
+  ctx.arcTo(box.left, box.top, box.right, box.top, radius);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(7, 9, 13, 0.88)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.font = label.font;
+  ctx.fillStyle = label.fill;
+  ctx.textAlign = 'center';
+  ctx.fillText(label.text, label.x, label.y);
 }
 
 let activeCleanup: (() => void) | null = null;
@@ -1098,6 +1192,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
     canvas.height = Math.round(height * dpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
+    canvas.dataset.meshDpr = String(dpr);
     cachedBgGrad = null;
     cachedScrim = null;
     requestFrame();
@@ -1264,7 +1359,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
 
     const compactHud = width < 460;
     const hudTop = compactHud ? 50 : 54;
-    const hudBottom = 28;
+    const hudBottom = compactHud ? 46 : 48;
     const sceneHeight = Math.max(180, height - hudTop - hudBottom);
     const cx = width * 0.5;
     const cy = hudTop + sceneHeight * 0.56;
@@ -1375,23 +1470,9 @@ function mountLocalMeshHero3D(): (() => void) | null {
       ctx.stroke();
     }
 
-    const badgePt = projectPoint(
-      { x: Math.cos(0.75) * (radius + 0.28), y: 0.14, z: Math.sin(0.75) * (radius + 0.28) },
-      state.yaw,
-      state.pitch,
-      state.dist,
-      cx,
-      cy,
-      fov,
-    );
-    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillStyle = 'rgba(52, 211, 153, 0.88)';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-      spec.doubleRing ? 'HARDENED AIR-GAP · 0 B EGRESS' : 'AIR-GAPPED PERIMETER · 0 B EGRESS',
-      badgePt.x,
-      badgePt.y,
-    );
+    const perimeterCaption = spec.doubleRing
+      ? 'HARDENED AIR-GAP · 0 B EGRESS'
+      : 'AIR-GAPPED PERIMETER · 0 B EGRESS';
 
     const focusId = state.hoveredNodeId || state.selectedNodeId;
     for (let li = 0; li < spec.links.length; li++) {
@@ -1837,27 +1918,20 @@ function mountLocalMeshHero3D(): (() => void) | null {
           : boxInfo.topCenter.x;
       const labelFont = narrowLabels
         ? isSelected || isHovered
-          ? '600 9px ui-monospace, SFMono-Regular, Menlo, monospace'
-          : '500 8.5px ui-monospace, SFMono-Regular, Menlo, monospace'
+          ? '700 12px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '600 11px ui-monospace, SFMono-Regular, Menlo, monospace'
         : isSelected || isHovered
-          ? '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace'
-          : '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ? '700 13.5px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       const labelFill =
         node.spec.kind === 'cloud'
           ? isSelected || isHovered
-            ? '#FCA5A5'
-            : 'rgba(148, 163, 184, 0.72)'
+            ? '#FECACA'
+            : '#E2E8F0'
           : isSelected || isHovered
             ? '#FFF7ED'
-            : 'rgba(226, 232, 240, 0.78)';
-      const showLabel =
-        !compactHud ||
-        isSelected ||
-        isHovered ||
-        node.spec.kind === 'core' ||
-        node.spec.kind === 'vault' ||
-        node.spec.kind === 'router';
-      if (showLabel && labelY > hudTop - 4 && node.active) {
+            : '#F8FAFC';
+      if (node.active) {
         const text = narrowLabels
           ? (NARROW_LABELS[node.spec.shortLabel] ?? node.spec.shortLabel)
           : node.spec.shortLabel;
@@ -1867,7 +1941,7 @@ function mountLocalMeshHero3D(): (() => void) | null {
           x: labelX,
           y: labelY,
           width: ctx.measureText(text).width,
-          height: narrowLabels ? 10 : 12,
+          height: narrowLabels ? 13 : 15,
           priority:
             isSelected || isHovered
               ? 4
@@ -1895,13 +1969,62 @@ function mountLocalMeshHero3D(): (() => void) | null {
 
     state.hits = newHits;
 
-    const resolvedLabels = resolveLabelCollisions(labelCandidates, hudTop + 8, height - hudBottom - 8);
-    ctx.textAlign = 'center';
+    ctx.font = compactHud
+      ? '700 11px ui-monospace, SFMono-Regular, Menlo, monospace'
+      : '700 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const perimeterLabel: LabelCandidate = {
+      text: perimeterCaption,
+      x: width * 0.5,
+      y: height - 30,
+      width: ctx.measureText(perimeterCaption).width,
+      height: compactHud ? 13 : 14,
+      priority: 5,
+      fill: '#6EE7B7',
+      font: compactHud
+        ? '700 11px ui-monospace, SFMono-Regular, Menlo, monospace'
+        : '700 12px ui-monospace, SFMono-Regular, Menlo, monospace',
+    };
+    const hudObstacles: LabelCandidate[] = [
+      perimeterLabel,
+      {
+        text: 'HUD TOP',
+        x: width * 0.5,
+        y: hudTop - 6,
+        width: width,
+        height: hudTop,
+        priority: 6,
+        fill: '#000',
+        font: '600 10px monospace',
+      },
+      {
+        text: 'HUD BOTTOM',
+        x: width * 0.5,
+        y: height - 8,
+        width: width,
+        height: 18,
+        priority: 6,
+        fill: '#000',
+        font: '600 10px monospace',
+      },
+    ];
+
+    const resolvedLabels = resolveLabelCollisions(
+      labelCandidates,
+      hudObstacles,
+      8,
+      width - 8,
+      hudTop + 6,
+      height - hudBottom + 8,
+    );
     for (const label of resolvedLabels) {
-      ctx.font = label.font;
-      ctx.fillStyle = label.fill;
-      ctx.fillText(label.text, label.x, label.y);
+      drawLabelPill(ctx, label);
     }
+    canvas.dataset.meshLabelBoxes = JSON.stringify(
+      [...resolvedLabels, perimeterLabel].map((label) => ({
+        text: label.text,
+        ...labelBox(label),
+      })),
+    );
 
     const scrimKey = `${width}x${hudTop}`;
     if (!cachedScrim || cachedScrimKey !== scrimKey) {
@@ -1959,6 +2082,8 @@ function mountLocalMeshHero3D(): (() => void) | null {
     ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillStyle = state.inference.active ? '#FDBA74' : '#F5A663';
     ctx.fillText(`${state.lastTok} tok/s`, width - 14, height - 14);
+
+    drawLabelPill(ctx, perimeterLabel);
 
     ctx.restore();
   };

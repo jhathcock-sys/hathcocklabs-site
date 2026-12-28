@@ -271,8 +271,12 @@ h6,
 
 @media (min-width: 1024px) {
   .hero-display {
-    font-size: clamp(2.55rem, 3.55vw, 3.35rem);
+    font-size: clamp(2.2rem, 2.85vw, 2.85rem);
     text-wrap: wrap;
+  }
+
+  .hero-display .block {
+    white-space: nowrap;
   }
 }
 

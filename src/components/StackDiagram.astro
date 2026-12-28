@@ -2,26 +2,35 @@
 interface Props {
   size?: 'card' | 'hero' | 'detail';
   labelledBy?: string;
+  decorative?: boolean;
 }
 
-const { size = 'card', labelledBy } = Astro.props;
+const { size = 'card', labelledBy, decorative = false } = Astro.props;
 const titleId = labelledBy ?? `stack-diagram-title-${size}`;
 const descId = `${titleId}-desc`;
 const compact = size === 'card';
 ---
 
-<figure class:list={['diagram-frame overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-recess)]', compact ? 'p-3' : 'p-4 sm:p-5']}>
+<figure
+  class:list={['diagram-frame overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-recess)]', compact ? 'p-3' : 'p-4 sm:p-5']}
+  aria-hidden={decorative ? 'true' : undefined}
+>
   {compact ? (
     <svg
       viewBox="0 0 360 280"
       class="h-auto w-full"
-      role="img"
-      aria-labelledby={`${titleId} ${descId}`}
+      role={decorative ? undefined : 'img'}
+      aria-hidden={decorative ? 'true' : undefined}
+      aria-labelledby={decorative ? undefined : `${titleId} ${descId}`}
     >
-      <title id={titleId}>Local AI homelab stack diagram</title>
-      <desc id={descId}>
-        Four-tier local-first AI stack: private client and agent layer, zero-trust Tailscale networking, Ollama or vLLM inference runtime, and hardware VRAM tier. No public ports.
-      </desc>
+      {!decorative && (
+        <>
+          <title id={titleId}>Local AI homelab stack diagram</title>
+          <desc id={descId}>
+            Four-tier local-first AI stack: private client and agent layer, zero-trust Tailscale networking, Ollama or vLLM inference runtime, and hardware VRAM tier. No public ports.
+          </desc>
+        </>
+      )}
       <text x="8" y="18" class="d-copper-fill" font-size="12" letter-spacing="1.2">HL // LOCAL AI STACK</text>
       <text x="352" y="18" class="d-muted" font-size="12" text-anchor="end">0 PUBLIC PORTS</text>
 

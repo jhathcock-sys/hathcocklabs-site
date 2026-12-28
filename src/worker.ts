@@ -79,6 +79,10 @@ export default {
       return productsSectionRedirect(url);
     }
 
+    if (url.pathname === '/rack-telemetry' || url.pathname === '/rack-telemetry/') {
+      return Response.redirect('https://www.youtube.com/@racktelemetry', 308);
+    }
+
     if (
       url.pathname !== '/' &&
       !url.pathname.endsWith('/') &&

@@ -1,6 +1,8 @@
 /sitemap.xml /sitemap-index.xml 301
 /apps /#products 308
 /apps/ /#products 308
+/rack-telemetry https://www.youtube.com/@racktelemetry 308
+/rack-telemetry/ https://www.youtube.com/@racktelemetry 308
 /apps/fairshare /apps/familysplit/ 301
 /apps/fairshare/ /apps/familysplit/ 301
 /apps/fairshare/privacy /apps/familysplit/privacy/ 301
