@@ -353,12 +353,15 @@ const topologies = [
 
   .mesh-telemetry {
     margin: 0;
+    min-width: 0;
+    max-width: 100%;
     min-height: 1.25rem;
     color: var(--fg);
     font-size: 0.75rem;
     line-height: 1.35;
     letter-spacing: 0.01em;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   @media (min-width: 640px) {
@@ -398,7 +401,6 @@ const topologies = [
     }
 
     .mesh-telemetry {
-      white-space: normal;
       color: var(--fg-muted);
       font-size: 0.8125rem;
     }
