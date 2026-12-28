@@ -13,6 +13,12 @@ const lanes = [
   { href: '/apps/local-ai-kits/', label: 'Local AI Kits', detail: 'VRAM math & blueprints' },
   { href: '/consulting/', label: 'Consulting', detail: 'Private on-prem AI' },
 ];
+
+const exploreLabels: Record<string, string> = {
+  sonoprep: 'SonoPrep',
+  familysplit: 'FamilySplit',
+  'local-ai-kits': 'Local AI Kits',
+};
 ---
 
 <section id="products" class="section-shell">
@@ -45,7 +51,11 @@ const lanes = [
     </nav>
 
     <div id="ios-apps" class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
-      {apps.map(({ data }) => (
+      {apps.map(({ data }) => {
+        const detailHref = `/apps/${data.slug}/`;
+        const exploreLabel = exploreLabels[data.slug] ?? data.name;
+
+        return (
         <article
           data-reveal
           class="surface-card group flex h-full flex-col overflow-hidden p-6"
@@ -61,7 +71,7 @@ const lanes = [
             </span>
           </div>
 
-          <div class="mb-3 flex items-center gap-3">
+          <a href={detailHref} class="card-title-link mb-3">
             {data.appIcon && (
               <img
                 src={data.appIcon}
@@ -77,35 +87,39 @@ const lanes = [
             >
               {data.name}
             </h3>
-          </div>
+          </a>
 
           <p class="mb-5 text-base leading-relaxed text-[var(--fg-muted)]">
             {data.tagline}
           </p>
 
-          <div
+          <a
+            href={detailHref}
             class:list={[
-              'mb-5 overflow-hidden rounded-lg bg-[var(--surface-recess)]',
+              'card-preview-link mb-5',
               data.slug === 'local-ai-kits' ? '' : 'border border-[var(--border)]',
             ]}
+            aria-label={`View ${data.name} details`}
             transition:name={`app-hero-${data.slug}`}
           >
-            {data.slug === 'local-ai-kits' ? (
-              <StackDiagram size="card" labelledBy={`card-stack-${data.slug}`} />
-            ) : (
-              <img
-                src={data.heroImage}
-                srcset={`${data.heroImage.replace('.webp', '-720.webp')} 720w, ${data.heroImage.replace('.webp', '-1080.webp')} 1080w, ${data.heroImage} 1920w`}
-                sizes="(min-width: 1024px) 340px, calc(100vw - 4.5rem)"
-                alt={data.heroAlt}
-                width="1920"
-                height="823"
-                loading={data.featured ? 'eager' : 'lazy'}
-                decoding="async"
-                class="aspect-[16/9] w-full object-cover object-left"
-              />
-            )}
-          </div>
+            <span aria-hidden="true">
+              {data.slug === 'local-ai-kits' ? (
+                <StackDiagram size="card" labelledBy={`card-stack-${data.slug}`} />
+              ) : (
+                <img
+                  src={data.heroImage}
+                  srcset={`${data.heroImage.replace('.webp', '-720.webp')} 720w, ${data.heroImage.replace('.webp', '-1080.webp')} 1080w, ${data.heroImage} 1920w`}
+                  sizes="(min-width: 1024px) 340px, calc(100vw - 4.5rem)"
+                  alt=""
+                  width="1920"
+                  height="823"
+                  loading={data.featured ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="aspect-[16/9] w-full object-cover object-left"
+                />
+              )}
+            </span>
+          </a>
 
           <div class="mb-5">
             <ProductPreview type={data.previewType} />
@@ -131,12 +145,9 @@ const lanes = [
               </div>
             )}
             <div class="flex flex-wrap items-center gap-3">
-              <a
-                href={`/apps/${data.slug}/`}
-                class="hit-target inline-flex items-center gap-1.5 font-head text-base font-semibold text-[var(--copper)] no-underline transition-colors group-hover:text-[var(--copper-bright)]"
-              >
-                Explore {data.name}
-                <Icon name="arrow-up-right" size={16} />
+              <a href={detailHref} class="btn-primary">
+                Explore {exploreLabel}
+                <Icon name="arrow-right" size={16} />
               </a>
               {data.liveUrl && (
                 <a
@@ -144,10 +155,10 @@ const lanes = [
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-event={data.slug === 'local-ai-kits' ? 'gumroad_click' : 'app_store_click'}
-                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-label font-medium text-[var(--copper)] no-underline transition-colors hover:bg-[var(--copper)] hover:text-[var(--btn-primary-fg)]"
+                  class="btn-ghost"
                 >
                   {data.liveLabel ?? 'Open Live App'}
-                  <Icon name="arrow-up-right" size={12} />
+                  <Icon name="arrow-up-right" size={16} />
                 </a>
               )}
               {data.webUrl && (
@@ -155,10 +166,10 @@ const lanes = [
                   href={data.webUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-label font-medium text-[var(--fg-muted)] no-underline transition-colors hover:border-[var(--border-copper)] hover:text-[var(--copper)]"
+                  class="btn-ghost"
                 >
                   {data.webLabel ?? 'Launch Web App'}
-                  <Icon name="arrow-up-right" size={12} />
+                  <Icon name="arrow-up-right" size={16} />
                 </a>
               )}
             </div>
@@ -169,7 +180,8 @@ const lanes = [
             </div>
           </div>
         </article>
-      ))}
+        );
+      })}
     </div>
   </div>
 </section>
