@@ -18,10 +18,10 @@ const industries = [
     <div class="grid grid-cols-1 items-center gap-8 rounded-[var(--radius)] border border-[var(--border-copper)] bg-[var(--copper-glow)] p-7 sm:p-10 md:grid-cols-[1fr_auto]">
       <div>
         <div class="section-kicker mb-2">Regulated Environments</div>
-        <h3 class="mb-2.5 font-[var(--font-head)] text-2xl font-bold text-[var(--fg)]">
+        <h3 class="mb-2.5 font-head text-2xl font-bold text-[var(--fg)]">
           Handle sensitive data? Keep it in your building.
         </h3>
-        <p class="max-w-[580px] text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+        <p class="measure text-base leading-relaxed text-[var(--fg-muted)]">
           Fully versed in <strong class="text-[var(--fg)]">PCI DSS</strong> and{' '}
           <strong class="text-[var(--fg)]">HIPAA</strong> operational requirements. We architect local AI and infrastructure stacks that satisfy auditors by design — without shipping patient or financial records to third-party cloud APIs.
         </p>
@@ -31,7 +31,7 @@ const industries = [
         {frameworks.map((fw) => (
           <div class="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5">
             <Icon name="shield-check" size={18} class="shrink-0 text-[var(--copper)]" />
-            <span class="font-[var(--font-head)] text-sm font-semibold">{fw}</span>
+            <span class="font-head text-base font-semibold">{fw}</span>
           </div>
         ))}
       </div>

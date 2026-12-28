@@ -33,7 +33,7 @@ const topicOptions = [
           name="name"
           placeholder="Alex Rivera"
           required
-          class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-sm text-[var(--fg)] outline-none transition-colors focus:border-[var(--border-copper)] focus:shadow-[0_0_0_3px_var(--copper-glow)]"
+          class="field-input"
         />
       </div>
       <div class="flex flex-col gap-1.5">
@@ -46,7 +46,7 @@ const topicOptions = [
           name="email"
           placeholder="alex@company.com"
           required
-          class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-sm text-[var(--fg)] outline-none transition-colors focus:border-[var(--border-copper)] focus:shadow-[0_0_0_3px_var(--copper-glow)]"
+          class="field-input"
         />
       </div>
     </div>
@@ -61,7 +61,7 @@ const topicOptions = [
           id="business"
           name="business"
           placeholder="Organization or practice"
-          class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-sm text-[var(--fg)] outline-none transition-colors focus:border-[var(--border-copper)] focus:shadow-[0_0_0_3px_var(--copper-glow)]"
+          class="field-input"
         />
       </div>
 
@@ -72,7 +72,7 @@ const topicOptions = [
         <select
           id="interest"
           name="service"
-          class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-sm text-[var(--fg)] outline-none transition-colors focus:border-[var(--border-copper)] focus:shadow-[0_0_0_3px_var(--copper-glow)]"
+          class="field-input"
         >
           <option value="">Select a product or practice</option>
           {topicOptions.map((opt) => (
@@ -92,7 +92,7 @@ const topicOptions = [
         rows="5"
         required
         placeholder="Tell us what you're building, testing, or trying to solve."
-        class="min-h-[130px] w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-sm text-[var(--fg)] outline-none transition-colors focus:border-[var(--border-copper)] focus:shadow-[0_0_0_3px_var(--copper-glow)]"
+        class="field-input min-h-[130px] resize-y"
       ></textarea>
     </div>
 
@@ -111,17 +111,17 @@ const topicOptions = [
     class="mt-6 hidden rounded-[var(--radius)] border border-[var(--border-copper)] bg-[var(--copper-glow)] p-6 text-center"
   >
     <div class="mb-2 text-2xl text-[var(--copper)]" aria-hidden="true">✓</div>
-    <h3 class="mb-1 font-[var(--font-head)] text-lg font-semibold">Message received</h3>
-    <p class="text-sm text-[var(--fg-muted)]">James will respond within one business day.</p>
+    <h3 class="mb-1 font-head text-lg font-semibold">Message received</h3>
+    <p class="text-base text-[var(--fg-muted)]">James will respond within one business day.</p>
   </div>
 
   <div
     id="form-error"
     role="alert"
     aria-live="assertive"
-    class="mt-6 hidden rounded-[var(--radius)] border border-[oklch(0.55_0.15_25)] bg-[oklch(0.28_0.08_25/0.35)] p-4 text-center"
+    class="mt-6 hidden rounded-[var(--radius)] border border-[var(--danger-border)] bg-[var(--danger-surface)] p-4 text-center"
   >
-    <p class="text-sm text-[oklch(0.80_0.10_25)]">
+    <p class="text-base text-[var(--danger)]">
       Submission failed. Please email{' '}
       <a href="mailto:james@hathcocklabs.io" class="text-[var(--copper)] underline">
         james@hathcocklabs.io

@@ -25,6 +25,8 @@ const iconNameSchema = z.enum([
   'scale',
   'terminal',
   'layers',
+  'sun',
+  'moon',
 ]);
 
 const legalSectionSchema = z.object({

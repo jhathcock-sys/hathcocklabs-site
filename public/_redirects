@@ -1,2 +1,8 @@
-/apps/fairshare /apps/familysplit 301
-/apps/fairshare/* /apps/familysplit/:splat 301
+/apps/fairshare /apps/familysplit/ 301
+/apps/fairshare/ /apps/familysplit/ 301
+/apps/fairshare/privacy /apps/familysplit/privacy/ 301
+/apps/fairshare/privacy/ /apps/familysplit/privacy/ 301
+/apps/fairshare/support /apps/familysplit/support/ 301
+/apps/fairshare/support/ /apps/familysplit/support/ 301
+/apps/fairshare/terms /apps/familysplit/terms/ 301
+/apps/fairshare/terms/ /apps/familysplit/terms/ 301

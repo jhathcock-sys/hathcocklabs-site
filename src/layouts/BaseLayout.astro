@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { withTrailingSlash } from '../lib/paths';
 import '../styles/tokens.css';
 
 interface Props {
@@ -21,14 +22,14 @@ const {
 } = Astro.props;
 
 const siteBase = Astro.site ?? new URL('https://hathcocklabs.io');
-const canonicalURL = new URL(canonicalPath, siteBase);
+const canonicalURL = new URL(withTrailingSlash(canonicalPath), siteBase);
 const ogImageURL = new URL(ogImage, siteBase);
 
 const orgSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Hathcock Labs',
-  url: 'https://hathcocklabs.io',
+  url: 'https://hathcocklabs.io/',
   logo: 'https://hathcocklabs.io/logo.svg',
   email: 'james@hathcocklabs.io',
   description,
@@ -50,10 +51,11 @@ const allSchemas = [orgSchema, ...extraSchemas];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline src="/theme-init.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.toString()} />
@@ -89,35 +91,7 @@ const allSchemas = [orgSchema, ...extraSchemas];
     ))}
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
-    <script>
-      const initReveals = () => {
-        const nodes = document.querySelectorAll('[data-reveal]');
-        if (!nodes.length) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-          nodes.forEach((n) => n.classList.add('is-visible'));
-          return;
-        }
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-        );
-        nodes.forEach((n, idx) => {
-          const el = n as HTMLElement;
-          el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
-          io.observe(el);
-        });
-      };
-
-      initReveals();
-      document.addEventListener('astro:after-swap', initReveals);
-    </script>
   </body>
 </html>
