@@ -21,19 +21,19 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
       {apps.map(({ data }) => (
         <article
           data-reveal
           class="surface-card group flex h-full flex-col overflow-hidden p-6"
         >
           <div class="mb-4 flex flex-wrap items-center gap-2.5">
-            <span class="font-mono text-xs uppercase tracking-widest text-[var(--copper)]">
+            <span class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">
               {data.category}
             </span>
             <span class="text-[var(--fg-muted)]" aria-hidden="true">·</span>
-            <span class="font-mono text-xs text-[var(--fg-muted)]">{data.platform}</span>
-            <span class="ml-auto rounded-full border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)]">
+            <span class="font-mono text-label text-[var(--fg-muted)]">{data.platform}</span>
+            <span class="ml-auto rounded-full border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-label text-[var(--fg-muted)]">
               {data.status}
             </span>
           </div>
@@ -72,12 +72,14 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
             ) : (
               <img
                 src={data.heroImage}
+                srcset={`${data.heroImage.replace('.webp', '-720.webp')} 720w, ${data.heroImage.replace('.webp', '-1080.webp')} 1080w, ${data.heroImage} 1920w`}
+                sizes="(min-width: 1024px) 340px, calc(100vw - 4.5rem)"
                 alt={data.heroAlt}
                 width="1920"
                 height="823"
                 loading={data.featured ? 'eager' : 'lazy'}
                 decoding="async"
-                class="aspect-[16/9] w-full object-cover"
+                class="aspect-[16/9] w-full object-cover object-left"
               />
             )}
           </div>
@@ -88,13 +90,13 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
 
           <div class="mb-6 flex flex-wrap gap-1.5">
             {data.tags.map((tag) => (
-              <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2 py-1 font-mono text-xs text-[var(--fg-muted)]">
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2 py-1 font-mono text-label text-[var(--fg-muted)]">
                 {tag}
               </span>
             ))}
           </div>
 
-          <div class="mt-auto flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+          <div class="mt-auto flex min-h-[5.75rem] flex-col justify-end gap-4 border-t border-[var(--border)] pt-4">
             <div class="flex flex-wrap items-center gap-3">
               <a
                 href={`/apps/${data.slug}/`}
@@ -108,7 +110,7 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
                   href={data.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--copper)] no-underline transition-colors hover:bg-[var(--copper)] hover:text-[var(--btn-primary-fg)]"
+                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-label font-medium text-[var(--copper)] no-underline transition-colors hover:bg-[var(--copper)] hover:text-[var(--btn-primary-fg)]"
                 >
                   {data.liveLabel ?? 'Open Live App'}
                   <Icon name="arrow-up-right" size={12} />
@@ -119,7 +121,7 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
                   href={data.webUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--fg-muted)] no-underline transition-colors hover:border-[var(--border-copper)] hover:text-[var(--copper)]"
+                  class="hit-target inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-label font-medium text-[var(--fg-muted)] no-underline transition-colors hover:border-[var(--border-copper)] hover:text-[var(--copper)]"
                 >
                   {data.webLabel ?? 'Launch Web App'}
                   <Icon name="arrow-up-right" size={12} />
@@ -127,7 +129,7 @@ const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.
               )}
             </div>
 
-            <div class="flex items-center gap-4 font-mono text-xs text-[var(--fg-muted)]">
+            <div class="flex items-center gap-4 font-mono text-label text-[var(--fg-muted)]">
               <a href={`/apps/${data.slug}/privacy/`} class="hit-target no-underline hover:text-[var(--copper)]">Privacy</a>
               <a href={`/apps/${data.slug}/support/`} class="hit-target no-underline hover:text-[var(--copper)]">Support</a>
             </div>
