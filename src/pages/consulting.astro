@@ -136,7 +136,7 @@ const consultingSchema = {
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {engagementShapes.map((eng) => (
             <article class="surface-card flex flex-col p-5 sm:p-6" data-reveal>
-              <div class="mb-2 flex items-center justify-between gap-3 font-mono text-xs">
+              <div class="mb-2 flex items-center justify-between gap-3 font-mono text-label">
                 <span class="tracking-widest text-[var(--copper)]">{eng.code}</span>
                 <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-1 text-[var(--fg-muted)]">
                   {eng.timeline}
@@ -193,7 +193,7 @@ const consultingSchema = {
                   </span>
                   <span class="min-w-0">
                     <span class="block font-head text-base font-semibold text-[var(--fg)] sm:text-lg">{data.title}</span>
-                    <span class="mt-0.5 hidden font-mono text-xs font-normal text-[var(--fg-muted)] sm:block">
+                    <span class="mt-0.5 hidden font-mono text-label font-normal text-[var(--fg-muted)] sm:block">
                       {data.tags.join(' · ')}
                     </span>
                   </span>
@@ -203,7 +203,7 @@ const consultingSchema = {
                 <p class="mb-3">{data.description}</p>
                 <div class="flex flex-wrap gap-1.5">
                   {data.tags.map((tag) => (
-                    <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-1 font-mono text-xs text-[var(--fg-muted)]">
+                    <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-1 font-mono text-label text-[var(--fg-muted)]">
                       {tag}
                     </span>
                   ))}
