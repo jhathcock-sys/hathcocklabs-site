@@ -241,109 +241,101 @@
     "slug": "familysplit",
     "order": 2,
     "name": "FamilySplit: Bills & Chores",
-    "tagline": "Fair household chores, shared bills, kid allowance, and wall-kiosk coordination — built as an installable PWA + Discord companion.",
+    "tagline": "Split household bills to the cent, rotate chores fairly, and keep co-parents and kids on the same ledger — on iOS and the web.",
     "category": "Household OS",
-    "platform": "iOS App · Firebase Cloud Sync · Optional Discord Sync",
+    "platform": "iOS App · Web App · Firebase Cloud Sync",
     "status": "Available on App Store",
     "featured": false,
-    "heroImage": "/images/apps/familysplit.webp",
-    "heroAlt": "FamilySplit: Bills & Chores — Bills, Chores & Fair Households on iOS with unlimited splits, EF1 fair chores, Kid Tablet Kiosk, and Co-Parent Ledger",
+    "heroImage": "/images/apps/familysplit-v1-1.webp",
+    "heroAlt": "FamilySplit: Bills & Chores hero with the headline Bills, Chores and Fair Households, an Expenses phone showing who owes whom, and a Today phone with tonight's meal, groceries, and a parent chore approval",
     "appIcon": "/images/apps/familysplit-icon.webp",
     "gallery": [
       {
-        "src": "/images/apps/familysplit/familysplit-iphone69-01-today-iphone-6.9-640w.webp",
-        "src360": "/images/apps/familysplit/familysplit-iphone69-01-today-iphone-6.9-360w.webp",
-        "alt": "FamilySplit: Bills & Chores Today view with tonight's meal, groceries, open issues, and today's chores",
-        "caption": "Today household command view",
+        "src": "/images/apps/familysplit/familysplit-v1-1-01-expenses-split-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-v1-1-01-expenses-split-360w.webp",
+        "alt": "FamilySplit Expenses screen for Oak Street House showing $2,846.40 in 30-day spend, $94.50 owed, $312.75 owed to you, and a Settle Up button for Marcus Rivera",
+        "caption": "Exact-cent household expense splits",
         "width": 640,
         "height": 1391
       },
       {
-        "src": "/images/apps/familysplit/familysplit-iphone69-02-expenses-iphone-6.9-640w.webp",
-        "src360": "/images/apps/familysplit/familysplit-iphone69-02-expenses-iphone-6.9-360w.webp",
-        "alt": "FamilySplit: Bills & Chores Shared Finances screen with 30-day spend, net balances, CSV export, and PDF print",
-        "caption": "Shared bills and expense splitting",
+        "src": "/images/apps/familysplit/familysplit-v1-1-02-coparent-audit-ledger-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-v1-1-02-coparent-audit-ledger-360w.webp",
+        "alt": "FamilySplit co-parent ledger for the Chen-Rivera household with UTC expense times, View Receipt, acknowledge and dispute actions, and a Court-Ready Audit Packet sheet offering verified CSV and PDF export",
+        "caption": "Co-parent ledger with a UTC audit trail",
         "width": 640,
         "height": 1391
       },
       {
-        "src": "/images/apps/familysplit/familysplit-iphone69-03-chores-iphone-6.9-640w.webp",
-        "src360": "/images/apps/familysplit/familysplit-iphone69-03-chores-iphone-6.9-360w.webp",
-        "alt": "FamilySplit: Bills & Chores board with Away Mode, EF1 rotation status, completion rate, and pending household tasks",
-        "caption": "EF1 fair chore rotation",
+        "src": "/images/apps/familysplit/familysplit-v1-1-03-receipt-ocr-tax-tip-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-v1-1-03-receipt-ocr-tax-tip-360w.webp",
+        "alt": "FamilySplit Log Household Expense sheet reviewing a Trader Joe's receipt: subtotal $84.20, tax $5.05, tip $12.00, grand total $101.25, with tax and tip prorated to $20.25 each for Sarah Chen and Marcus Rivera",
+        "caption": "Receipt review with tax and tip split",
         "width": 640,
         "height": 1391
       },
       {
-        "src": "/images/apps/familysplit/familysplit-iphone69-04-settings-iphone-6.9-640w.webp",
-        "src360": "/images/apps/familysplit/familysplit-iphone69-04-settings-iphone-6.9-360w.webp",
-        "alt": "FamilySplit: Bills & Chores settings showing Household Pass monthly $2.99 and annual $24.99 options plus restore purchases",
-        "caption": "Household settings and sync controls",
+        "src": "/images/apps/familysplit/familysplit-v1-1-04-today-fair-chores-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-v1-1-04-today-fair-chores-360w.webp",
+        "alt": "FamilySplit Today view for Sarah Chen at Oak Street House showing Taco Night, 6 grocery items, 1 open issue, and a guardian queue to verify Maya's dishwasher chore",
+        "caption": "Today view for meals, groceries, and chores",
         "width": 640,
         "height": 1391
       },
       {
-        "src": "/images/apps/familysplit/familysplit-iphone69-05-coparentledger-iphone-6.9-640w.webp",
-        "src360": "/images/apps/familysplit/familysplit-iphone69-05-coparentledger-iphone-6.9-360w.webp",
-        "alt": "FamilySplit: Bills & Chores co-parent ledger for Maple Street Home with expense history, CSV download, and child filters",
-        "caption": "Co-parent shared ledger",
-        "width": 640,
-        "height": 1391
-      },
-      {
-        "src": "/images/apps/familysplit/familysplit-iphone69-06-kidkiosk-iphone-6.9-640w.webp",
-        "src360": "/images/apps/familysplit/familysplit-iphone69-06-kidkiosk-iphone-6.9-360w.webp",
-        "alt": "FamilySplit: Bills & Chores COPPA-conscious Kid Kiosk showing Maple Street Home Chores with all chores completed",
-        "caption": "COPPA-conscious Kid Kiosk mode",
+        "src": "/images/apps/familysplit/familysplit-v1-1-05-kid-kiosk-allowance-640w.webp",
+        "src360": "/images/apps/familysplit/familysplit-v1-1-05-kid-kiosk-allowance-360w.webp",
+        "alt": "FamilySplit Oak Street Chores kiosk with Maya at $14.50 and Leo at $10.00, I Did It buttons, a Waiting for Parent Check state, and a parent verification queue on the phone behind it",
+        "caption": "Kid kiosk with parent-approved allowance",
         "width": 640,
         "height": 1391
       }
     ],
     "previewType": "familysplit",
-    "summary": "FamilySplit: Bills & Chores (formerly FairShare) brings provable EF1 chore fairness, recurring schedules, Away Mode, unlimited shared bill splits, on-device VisionKit receipt OCR, and a COPPA-conscious Kid Kiosk into a native iOS app and installable PWA with optional Discord sync.",
+    "summary": "FamilySplit: Bills & Chores (formerly FairShare) keeps shared bills, chores, meals, groceries, and kid allowance in one household. v1.1 on the web splits equal, percentage, or itemized expenses to the cent, prorates receipt tax and tip, and lets a co-parent open a share link with no signup. The App Store listing is still version 1.0 while iOS 1.1 is in Apple review. One account can hold multiple separate households.",
     "problem": "Household tools split into disconnected silos: bill-splitting apps cap daily entries and ignore chores, chore charts ignore recurring schedules and travel, and family wall screens lock you into $500 proprietary hardware (as of Dec 2026). FamilySplit: Bills & Chores unifies the entire household ledger cleanly.",
     "highlights": [
       {
-        "title": "EF1 Fair Chore Rotation & Recurring Engine",
-        "detail": "Uses the Envy-Free up to 1 good (EF1) algorithm with recurring chore schedules and Away Mode so traveling family members don't break rotations."
+        "title": "Exact-Cent Splits, Tax, Tip, and Settle-Up",
+        "detail": "Split equal, by percentage, or by item, exact to the cent, with no daily expense cap. Receipt tax and tip are prorated across people. Settle-up links open Venmo, Cash App, or PayPal. FamilySplit never moves money."
       },
       {
-        "title": "Shared Bills, Co-Parent Ledger & Receipt OCR",
-        "detail": "Split unlimited expenses with CSV/PDF export, Co-Parent Ledger transparency, and on-device Apple VisionKit receipt scanning."
+        "title": "Receipt Review in the Mobile App",
+        "detail": "Household Pass unlocks receipt scanning. The mobile app reads the text on the device, and you review the numbers before saving. Attached receipt photos and PDFs stay in the household's private Firebase storage and open through short-lived links."
       },
       {
-        "title": "Kid Kiosk & Allowance Tracking",
-        "detail": "Dedicated tablet/wall /kiosk mode for kids with allowance tracking and COPPA-conscious privacy hygiene (zero ad tracking, parent-controlled profiles)."
+        "title": "Co-Parent Share Links and Audit Packets",
+        "detail": "A share link needs no signup. The other parent can view expenses and receipts and, if the administrator allows it, acknowledge or dispute an expense with a reason. A UTC event trail is kept. Household Pass exports a Court-Ready Audit Packet as PDF and CSV with a SHA-256 integrity manifest. In family mode, the creditor confirms settlements."
       },
       {
-        "title": "Native iOS (Capacitor 8) + PWA + WidgetKit",
-        "detail": "Native Sign in with Apple, StoreKit 2 Household Pass Pro, Home Screen WidgetKit widgets, Firebase Cloud Functions v2, and self-service in-app account deletion."
+        "title": "Today View, Fair Chores, and Kid Kiosk",
+        "detail": "Today shows chores, tonight's meal, groceries, and open issues. Chores use EF1 or round-robin rotation, recurring schedules, Away Mode, and a parent approval queue. Kids tap done on the COPPA-conscious kiosk, a parent verifies, then allowance is credited. The kiosk does not show adult expenses."
       }
     ],
     "specs": [
       {
-        "label": "Native iOS Stack",
-        "value": "Capacitor 8 · Sign in with Apple · VisionKit OCR · StoreKit 2 · WidgetKit"
+        "label": "Splits & Settle-Up",
+        "value": "Equal, percentage, or itemized · exact to the cent · Venmo, Cash App, or PayPal links"
       },
       {
-        "label": "Cloud & Web",
-        "value": "Firebase Cloud Sync · Optional Discord Sync · Installable PWA (/today, /kiosk, /share)"
+        "label": "Web & iOS",
+        "value": "v1.1 on the web · App Store listing remains 1.0 · multiple households on one account"
       },
       {
-        "label": "Privacy & Safety",
-        "value": "COPPA-Conscious Kid Profiles · In-App Self-Service Account Deletion"
+        "label": "Household Pass",
+        "value": "$2.99/mo or $24.99/yr for the whole household · receipt scanning, recurring bills, CSV, audit packets, allowance payouts, unlimited links"
       },
       {
-        "label": "App Store Price",
-        "value": "Free (Optional IAP: Household Pass $2.99/mo or $24.99/yr)"
+        "label": "Free Plan",
+        "value": "Unlimited expenses · one active share link and one active kiosk link"
       }
     ],
     "tags": [
       "iOS App",
-      "PWA",
-      "EF1 Algorithm",
+      "Web App",
+      "Exact-Cent Splits",
       "Kid Kiosk",
-      "VisionKit OCR"
+      "Co-Parent Ledger"
     ],
     "ctaLabel": "Inquire About FamilySplit: Bills & Chores",
     "ctaTopic": "FamilySplit: Bills & Chores",
@@ -352,7 +344,7 @@
     "webUrl": "https://familysplit.hathcocklabs.io",
     "webLabel": "Launch Web App",
     "comparison": {
-      "heading": "One native iOS app & PWA instead of three disconnected tools.",
+      "heading": "One household app on iOS and the web instead of three disconnected tools.",
       "subheading": "Replace Splitwise's daily caps, Sweepy's chore-only silo, and a $500 proprietary wall screen (as of Dec 2026) with a single household OS.",
       "columns": [
         "FamilySplit: Bills & Chores",
@@ -373,7 +365,7 @@
         {
           "feature": "Shared Bills & Co-Parent Ledger",
           "values": [
-            "Unlimited + CSV/PDF",
+            "Exact to the cent, no daily cap",
             "Daily free caps",
             "None",
             "None"
@@ -404,19 +396,19 @@
         "title": "OurFamilyWizard Alternative",
         "badge": "Co-Parenting",
         "href": "https://familysplit.hathcocklabs.io/ourfamilywizard-alternative/",
-        "description": "Zero-signup co-parent ledger links, UTC acknowledge/dispute logs, and SHA-256 court-ready audit packets under one Household Pass."
+        "description": "Zero-signup co-parent ledger links, UTC acknowledge/dispute logs, and Household Pass audit packets with PDF, CSV, and a SHA-256 integrity manifest."
       },
       {
         "title": "Splitwise Alternative (No Daily Cap)",
         "badge": "Shared Bills",
         "href": "https://familysplit.hathcocklabs.io/splitwise-alternative/",
-        "description": "Unlimited daily splits, integer-cent math, on-device receipt OCR with pro-rata tax & tip proration, and fair chore rotation."
+        "description": "Unlimited daily splits, exact-cent math, fair chore rotation, and Household Pass receipt review with tax and tip prorated across people."
       },
       {
         "title": "Kid Chore Kiosk for Wall Tablets",
         "badge": "Families",
         "href": "https://familysplit.hathcocklabs.io/kid-chore-kiosk/",
-        "description": "Turn any iPad or tablet into a COPPA-safe kitchen chore board with parent-approved allowance tracking."
+        "description": "Turn any iPad or tablet into a COPPA-conscious kitchen chore board with parent-approved allowance tracking."
       }
     ],
     "legal": {

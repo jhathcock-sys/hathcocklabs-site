@@ -79,8 +79,8 @@ export const APP_SEO = {
   familysplit: {
     title: 'FamilySplit: Bills & Chores — Fair Chore & Bill Split App',
     description:
-      'FamilySplit: Bills & Chores splits household bills and chores fairly on iOS and the web, with EF1 rotations, a kid kiosk, and a co-parent ledger.',
-    ogImageAlt: 'FamilySplit: Bills & Chores fair chore and bill split app preview',
+      'FamilySplit: Bills & Chores splits household bills to the cent on iOS and the web, with fair chores, a kid kiosk, and a co-parent ledger.',
+    ogImageAlt: 'FamilySplit: Bills & Chores hero with exact-cent expenses and the Today household view',
     privacyTitle: 'FamilySplit Privacy Policy — Hathcock Labs',
     privacyDescription:
       'Privacy policy for FamilySplit: Bills & Chores by Hathcock Labs, covering household records, COPPA-conscious kid profiles, and in-app account deletion.',
