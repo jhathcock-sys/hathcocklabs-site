@@ -293,6 +293,7 @@
     ],
     "previewType": "familysplit",
     "summary": "FamilySplit: Bills & Chores (formerly FairShare) keeps shared bills, chores, meals, groceries, and kid allowance in one household. The web app splits equal, percentage, or itemized expenses to the cent, prorates receipt tax and tip, and lets a co-parent open a share link with no signup. One account can hold multiple separate households.",
+    "releaseNote": "Version 1.1 is live on the web. The iOS 1.1 update is awaiting App Store approval.",
     "problem": "Household tools split into disconnected silos: bill-splitting apps cap daily entries and ignore chores, chore charts ignore recurring schedules and travel, and family wall screens lock you into $500 proprietary hardware (as of Dec 2026). FamilySplit: Bills & Chores unifies the entire household ledger cleanly.",
     "highlights": [
       {
