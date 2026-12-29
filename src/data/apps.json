@@ -241,7 +241,7 @@
     "slug": "familysplit",
     "order": 2,
     "name": "FamilySplit: Bills & Chores",
-    "tagline": "Split household bills to the cent, rotate chores fairly, and keep co-parents and kids on the same ledger — on iOS and the web.",
+    "tagline": "Split household bills to the cent, rotate chores fairly, and give co-parents a shared ledger, on iOS and the web.",
     "category": "Household OS",
     "platform": "iOS App · Web App · Firebase Cloud Sync",
     "status": "Available on App Store",
@@ -292,24 +292,24 @@
       }
     ],
     "previewType": "familysplit",
-    "summary": "FamilySplit: Bills & Chores (formerly FairShare) keeps shared bills, chores, meals, groceries, and kid allowance in one household. v1.1 on the web splits equal, percentage, or itemized expenses to the cent, prorates receipt tax and tip, and lets a co-parent open a share link with no signup. The App Store listing is still version 1.0 while iOS 1.1 is in Apple review. One account can hold multiple separate households.",
+    "summary": "FamilySplit: Bills & Chores (formerly FairShare) keeps shared bills, chores, meals, groceries, and kid allowance in one household. The web app splits equal, percentage, or itemized expenses to the cent, prorates receipt tax and tip, and lets a co-parent open a share link with no signup. One account can hold multiple separate households.",
     "problem": "Household tools split into disconnected silos: bill-splitting apps cap daily entries and ignore chores, chore charts ignore recurring schedules and travel, and family wall screens lock you into $500 proprietary hardware (as of Dec 2026). FamilySplit: Bills & Chores unifies the entire household ledger cleanly.",
     "highlights": [
       {
         "title": "Exact-Cent Splits, Tax, Tip, and Settle-Up",
-        "detail": "Split equal, by percentage, or by item, exact to the cent, with no daily expense cap. Receipt tax and tip are prorated across people. Settle-up links open Venmo, Cash App, or PayPal. FamilySplit never moves money."
+        "detail": "Split equal, by percentage, or by item, exact to the cent, with no daily expense cap. Receipt tax and tip are prorated across people. Settle-up links open Venmo, Cash App, or PayPal, and FamilySplit never moves money."
       },
       {
         "title": "Receipt Review in the Mobile App",
-        "detail": "Household Pass unlocks receipt scanning. The mobile app reads the text on the device, and you review the numbers before saving. Attached receipt photos and PDFs stay in the household's private Firebase storage and open through short-lived links."
+        "detail": "Household Pass unlocks receipt scanning. The mobile app reads the text on the device, and you review the numbers before saving. Photos and PDFs are uploaded to private household storage when scanned or attached."
       },
       {
         "title": "Co-Parent Share Links and Audit Packets",
-        "detail": "A share link needs no signup. The other parent can view expenses and receipts and, if the administrator allows it, acknowledge or dispute an expense with a reason. A UTC event trail is kept. Household Pass exports a Court-Ready Audit Packet as PDF and CSV with a SHA-256 integrity manifest. In family mode, the creditor confirms settlements."
+        "detail": "A share link needs no signup. The other parent can view expenses and receipts and, if allowed, acknowledge or dispute with a reason. Household Pass exports a Court-Ready Audit Packet as PDF and CSV with a SHA-256 manifest."
       },
       {
         "title": "Today View, Fair Chores, and Kid Kiosk",
-        "detail": "Today shows chores, tonight's meal, groceries, and open issues. Chores use EF1 or round-robin rotation, recurring schedules, Away Mode, and a parent approval queue. Kids tap done on the COPPA-conscious kiosk, a parent verifies, then allowance is credited. The kiosk does not show adult expenses."
+        "detail": "Today shows chores, tonight's meal, groceries, and open issues. Chores use EF1 or round-robin rotation, Away Mode, and a parent approval queue. Kids tap done on the kiosk, a parent verifies, then allowance is credited."
       }
     ],
     "specs": [
@@ -319,7 +319,7 @@
       },
       {
         "label": "Web & iOS",
-        "value": "v1.1 on the web · App Store listing remains 1.0 · multiple households on one account"
+        "value": "v1.1 on the web · multiple households on one account"
       },
       {
         "label": "Household Pass",
