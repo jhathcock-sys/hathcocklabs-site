@@ -400,9 +400,9 @@
       ]
     },
     "legal": {
-      "effectiveDate": "December 28, 2026",
+      "effectiveDate": "December 29, 2026",
       "bundleOrId": "com.hathcocklabs.familysplit",
-      "dataSummary": "Stores your account details and the chores, expenses, groceries, meals, and child profiles your household records. Receipt scanning runs on your device, and FamilySplit includes no advertising SDKs. You can delete your account in the app; shared household records remain, as explained below.",
+      "dataSummary": "Stores your account details and the chores, expenses, groceries, meals, and child profiles your household records. Receipt scanning runs on your device, and FamilySplit includes no advertising SDKs. You can delete your account in the app. Shared household records remain while another adult member is in the household, and are deleted when the last adult member deletes their account.",
       "privacySections": [
         {
           "heading": "1. Data We Store",
@@ -435,8 +435,9 @@
           "heading": "4. Self-Service Account Deletion",
           "paragraphs": [
             "You can delete your account directly inside FamilySplit: Bills & Chores by opening Settings → Danger Zone → Delete Account and typing DELETE to confirm, or email james@hathcocklabs.io for assistance.",
-            "When you delete your account, we delete your sign-in account, your user profile, your notification tokens, and any pending Discord linking codes, and you lose access to your households. In each household, your name is changed to \"Former Member\" and your email address, payment handles, and Discord ID are removed from your member record. If you were the only administrator, another adult member becomes the administrator.",
-            "Household records are not deleted. Chores, expenses and ledger entries, groceries, meals, child profiles, issues, and other household records remain, including when you were the household's last member. These records, and the renamed member record, can still contain your former account ID. Co-parent share links and kid kiosk links that were created for the household also remain active until they expire or a household administrator revokes them, so revoke any links you no longer want used before deleting your account. To request removal of remaining household data, email james@hathcocklabs.io.",
+            "When you delete your account, we delete your sign-in account, your user profile, your notification tokens, and any pending Discord linking codes, and you lose access to your households. What happens to each household depends on whether another adult member remains.",
+            "If another adult member remains, the household and its records stay. Your name is changed to \"Former Member\" and your email address, payment handles, and Discord ID are removed from your member record. If you were the only administrator, another adult member becomes the administrator. Chores, expenses and ledger entries, groceries, meals, child profiles, issues, and other household records remain, and these records, and the renamed member record, can still contain your former account ID. Co-parent share links and kid kiosk links also remain active until they expire or a household administrator revokes them, so revoke any links you no longer want used before deleting your account. To ask about removing remaining household data, email james@hathcocklabs.io.",
+            "If you are the last adult member, we delete the household and all of its records, including chores, expenses, groceries, meals, child profiles, and member records. Its share links, kiosk links, and invite codes stop working, and its link to a Discord server is removed. Members marked as minors or under 18 do not count as remaining adult members, even if they have their own login, so they lose access to that household too. This cannot be undone, so download anything you want to keep first.",
             "Deleting your account does not automatically cancel a Household Pass subscription; manage or cancel it through Apple. Files you downloaded, such as CSV or PDF exports, receipts hosted on other websites, and messages already posted to Discord are not removed by account deletion."
           ]
         },
@@ -511,7 +512,7 @@
         },
         {
           "question": "How do I delete my FamilySplit: Bills & Chores account and data?",
-          "answer": "Use Delete Account under Settings → Danger Zone inside FamilySplit: Bills & Chores and type DELETE to confirm. This deletes your account and personal profile. Shared household records remain under the name \"Former Member,\" and existing share and kiosk links remain active until they expire or an administrator revokes them. See the Privacy Policy for details, or email james@hathcocklabs.io for assistance."
+          "answer": "Use Delete Account under Settings → Danger Zone inside FamilySplit: Bills & Chores and type DELETE to confirm. This deletes your account and personal profile. If another adult member remains in the household, shared records stay under the name \"Former Member,\" and existing share and kiosk links remain active until they expire or an administrator revokes them. If you are the last adult member, the household, its records, and its links are deleted too. See the Privacy Policy for details, or email james@hathcocklabs.io for assistance."
         }
       ]
     }
