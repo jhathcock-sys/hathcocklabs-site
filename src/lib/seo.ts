@@ -64,8 +64,8 @@ export const APP_SEO = {
   sonoprep: {
     title: 'SonoPrep RVT & SPI — ARDMS Exam Prep App for iOS',
     description:
-      'SonoPrep RVT & SPI by Hathcock Labs is an ARDMS RVT and SPI exam prep iOS app with Doppler audio, timed mocks, SM-2 flashcards, and local-first study data.',
-    ogImageAlt: 'SonoPrep RVT & SPI by Hathcock Labs, an ARDMS exam prep app for iOS',
+      'SonoPrep RVT & SPI is ARDMS exam prep for iPhone and iPad, with 421 practice questions, timed mocks, Doppler waveforms, and study data that stays on device.',
+    ogImageAlt: 'SonoPrep hero with Train for RVT & SPI, a readiness dashboard phone, and a carotid criteria phone',
     privacyTitle: 'SonoPrep RVT & SPI Privacy — Hathcock Labs',
     privacyDescription:
       'Privacy policy for SonoPrep RVT & SPI by Hathcock Labs: 100% local-first iOS storage, no accounts, and no personal or health data sent off device.',
