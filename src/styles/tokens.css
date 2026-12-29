@@ -411,6 +411,13 @@ h6,
   color: var(--copper);
   text-decoration: underline;
   text-underline-offset: 0.18em;
+  min-width: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .founder-inline-link.hit-target {
+    margin-block: calc((1.65em - 2.75rem) / 2);
+  }
 }
 
 .founder-inline-link:hover {

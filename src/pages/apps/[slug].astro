@@ -246,6 +246,15 @@ const crumbs = breadcrumbSchema([
           )}
         </div>
 
+        {app.slug === 'familysplit' && (
+          <div class="mb-8 max-w-3xl" data-reveal>
+            <div class="section-kicker" id="familysplit-why-note">Why we built it</div>
+            <p class="measure text-base leading-relaxed text-[var(--fg-muted)]">
+              Built by someone who's lived with up to seven roommates. Other apps split the bills. FamilySplit also makes the chores fair.
+            </p>
+          </div>
+        )}
+
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div class="lg:col-span-7">
             <p class="mb-8 text-base leading-relaxed text-[var(--fg-muted)]">
