@@ -243,7 +243,7 @@
     "name": "FamilySplit: Bills & Chores",
     "tagline": "Fair household chores, shared bills, kid allowance, and wall-kiosk coordination — built as an installable PWA + Discord companion.",
     "category": "Household OS",
-    "platform": "iOS App · Local-First Vault · Optional Discord Sync",
+    "platform": "iOS App · Firebase Cloud Sync · Optional Discord Sync",
     "status": "Available on App Store",
     "featured": false,
     "heroImage": "/images/apps/familysplit.webp",
@@ -327,7 +327,7 @@
       },
       {
         "label": "Cloud & Web",
-        "value": "Local-First Vault · Optional Discord Sync · Installable PWA (/today, /kiosk, /share)"
+        "value": "Firebase Cloud Sync · Optional Discord Sync · Installable PWA (/today, /kiosk, /share)"
       },
       {
         "label": "Privacy & Safety",
@@ -400,34 +400,75 @@
       ]
     },
     "legal": {
-      "effectiveDate": "December 2, 2026",
+      "effectiveDate": "December 28, 2026",
       "bundleOrId": "com.hathcocklabs.familysplit",
-      "dataSummary": "Stores only household account records, chore rotations, and shared expense entries explicitly created by adult household members. Receipt OCR runs on-device via Apple VisionKit. Zero ad trackers, COPPA-conscious kid profiles, and instant in-app account deletion.",
+      "dataSummary": "Stores your account details and the chores, expenses, groceries, meals, and child profiles your household records. Receipt scanning runs on your device, and FamilySplit includes no advertising SDKs. You can delete your account in the app; shared household records remain, as explained below.",
       "privacySections": [
         {
           "heading": "1. Data We Store",
           "paragraphs": [
-            "FamilySplit: Bills & Chores (Bundle ID: com.hathcocklabs.familysplit) stores only the minimum data required to operate your household workspace: authenticated adult account identifiers (Sign in with Apple, Google, email via Firebase Auth, or optional Discord IDs), household chore definitions, recurring schedules, Away Mode status, parent-managed kid allowance entries, and shared expense ledger items.",
-            "FamilySplit: Bills & Chores never sells personal data, never runs third-party advertising networks, and never reads general Discord channel chat history."
+            "FamilySplit: Bills & Chores (Bundle ID: com.hathcocklabs.familysplit) stores your account ID, email address, and display name. You can sign in with Apple, Google, or email and password through Firebase Authentication. If you choose to link Discord in Settings, we also store your Discord user ID and, when a household is linked to a Discord server, that server's ID. Other members of your household can see your display name. If you do not provide a display name, your email address may be used as your display name.",
+            "Your household workspace stores the household name, settings, and invite code; each member's role and Away Mode status; chores, recurring chore schedules, assignments, and completion notes; expenses and their descriptions, categories, splits, disputes, and settlement status; recurring bills; grocery lists; meal plans, meal requests, and attendance; and household issues. Some of these records, such as expense categories, can include details like medical or school expenses if you enter them.",
+            "You can optionally save Cash App, Venmo, or PayPal payment handles so other household members can pay you directly through those services, and you can remove them at any time. You can also add an optional HTTPS link to a receipt that is hosted elsewhere.",
+            "If you enable push notifications in the iOS app, we store a device notification token. The iOS home screen widget saves a small summary on your device: your household name, the number of pending chores, your next chore, and your balance.",
+            "FamilySplit: Bills & Chores never sells personal data, includes no third-party advertising SDKs, and never reads general Discord channel chat history."
           ]
         },
         {
           "heading": "2. On-Device Receipt OCR & Apple StoreKit 2",
           "paragraphs": [
-            "Receipt scanning on iOS uses Apple's native VisionKit framework directly on your device — raw receipt images are not transmitted to third-party OCR APIs.",
-            "Optional Household Pass Pro upgrades on iOS are processed directly by Apple via StoreKit 2 under Apple's Privacy Policy. Hathcock Labs never receives your payment card or billing details."
+            "Receipt scanning on iOS uses Apple's native VisionKit framework to capture the receipt and Apple's Vision framework to read the text directly on your device. The web app does not scan receipts. The scanner does not upload scanned receipt images or the full scanned text to our servers or to any third-party OCR or AI service. When you save the expense, only the expense details, such as the amount and the merchant name used as the description, are stored.",
+            "If you choose to attach a receipt link, we store that link with the expense. The file itself stays on the website hosting it, and household members and people with an active co-parent share link receive the link.",
+            "Optional Household Pass Pro upgrades on iOS are processed directly by Apple via StoreKit 2 under Apple's Privacy Policy. Hathcock Labs does not receive your payment card details. We store your household's subscription status, the product purchased, its expiration date, and the account that activated it.",
+            "Household members with an active Household Pass can download the household expense ledger as a CSV file from the Expenses page. Anyone with an active co-parent share link can also download that household's ledger as a CSV file, including on the free plan."
           ]
         },
         {
           "heading": "3. COPPA & Family Privacy Hygiene",
           "paragraphs": [
-            "Kid Kiosk profiles are created and controlled exclusively by authenticated adult household administrators. Children do not create independent accounts, and no behavioral analytics or cross-app tracking identifiers are collected."
+            "Child profiles are created and controlled by authenticated adult household administrators, and children do not create separate accounts for them. A child profile stores a name chosen by the household, an optional allowance amount per chore, the allowance balance, and links to a guardian or household member if provided. We also store related information, such as allowance rewards and payouts, expenses tagged to that child, and chore assignments.",
+            "Child profiles have no fields for birth dates, email addresses, photos, or location, and the server rejects dates of birth submitted for a child profile. An administrator can delete a child profile, which also deletes its allowance history and removes the child's tag from existing expenses.",
+            "FamilySplit does not include behavioral analytics or cross-app advertising trackers."
           ]
         },
         {
           "heading": "4. Self-Service Account Deletion",
           "paragraphs": [
-            "Adult users can permanently delete their account and associated household records directly inside FamilySplit: Bills & Chores Settings at any time (in full compliance with Apple App Store Guideline 5.1.1(v)), or email james@hathcocklabs.io for assisted deletion within 7 business days."
+            "You can delete your account directly inside FamilySplit: Bills & Chores by opening Settings → Danger Zone → Delete Account and typing DELETE to confirm, or email james@hathcocklabs.io for assistance.",
+            "When you delete your account, we delete your sign-in account, your user profile, your notification tokens, and any pending Discord linking codes, and you lose access to your households. In each household, your name is changed to \"Former Member\" and your email address, payment handles, and Discord ID are removed from your member record. If you were the only administrator, another adult member becomes the administrator.",
+            "Household records are not deleted. Chores, expenses and ledger entries, groceries, meals, child profiles, issues, and other household records remain, including when you were the household's last member. These records, and the renamed member record, can still contain your former account ID. Co-parent share links and kid kiosk links that were created for the household also remain active until they expire or a household administrator revokes them, so revoke any links you no longer want used before deleting your account. To request removal of remaining household data, email james@hathcocklabs.io.",
+            "Deleting your account does not automatically cancel a Household Pass subscription; manage or cancel it through Apple. Files you downloaded, such as CSV or PDF exports, receipts hosted on other websites, and messages already posted to Discord are not removed by account deletion."
+          ]
+        },
+        {
+          "heading": "5. Storage & Security",
+          "paragraphs": [
+            "Account and household data are stored in Google Cloud Firestore through Google Firebase and are processed by Firebase Cloud Functions in the us-central1 region. Expense amounts are stored as whole numbers of cents. Google encrypts Firestore data in transit using TLS and encrypts it automatically before storing it.",
+            "The app does not give household members direct access to the household database. Our server checks that you are a current member of a household before returning or changing its data, and only adult administrators can perform actions such as managing child profiles and share links.",
+            "If you turn on the optional biometric lock, your device's operating system handles Face ID, biometric, or passcode authentication."
+          ]
+        },
+        {
+          "heading": "6. Co-Parent Share Links & Kid Kiosk Links",
+          "paragraphs": [
+            "A household administrator can create a co-parent share link or a kid kiosk link. Anyone who has one of these links can use it without signing in, so share it only with people you trust. We store only a hash of each link's access token. The administrator chooses how long the link lasts; Settings suggests 30 days for share links and 90 days for kiosk links, and a link created without an expiration date lasts until it is revoked. An administrator can revoke either type of link at any time, and it stops working immediately. Revoking a link does not remove information that someone has already viewed or downloaded.",
+            "A co-parent share link shows that household's name, children's names, and all of its expenses, including descriptions, amounts, categories, dates, statuses, receipt links, splits, and the display names of the members involved. The link holder can download these expenses as a CSV file. By default the link is read-only. If the administrator allows it, the link holder can also acknowledge unsettled splits or dispute expenses and add a reason.",
+            "A kid kiosk link shows only that household's name and a chore board for household members marked as minors: their display names, chores, due dates, weekly completion counts, and allowance amounts. The link holder can mark those chores as done, pending approval. The kiosk link does not show the household's expense ledger."
+          ]
+        },
+        {
+          "heading": "7. Services We Use & Discord",
+          "paragraphs": [
+            "We use Google Firebase to host the web app, sign users in, store household data, and send push notifications. Apple and Google process information when you sign in with their services, make a purchase, or receive a notification. Firebase Authentication uses information such as email addresses, IP addresses, and browser or app details to sign you in and protect accounts.",
+            "Discord is optional. When you use a FamilySplit command or button in Discord, FamilySplit receives your Discord user ID, the server ID, and the information you enter in that command. Some commands post replies to the Discord channel, and these can include your display name, chores, groceries, expenses, and payment links. When a Discord bot is configured, FamilySplit can also post daily chore summaries and reminders for a linked household. People in that Discord channel can see those messages.",
+            "If you open a payment link, Cash App, Venmo, or PayPal receives the recipient's payment handle and the amount. If you open a receipt link, the website hosting the receipt receives that request.",
+            "Our server records errors and some household summary information in its logs to help diagnose problems."
+          ]
+        },
+        {
+          "heading": "8. Contact",
+          "paragraphs": [
+            "For privacy questions or data requests, email james@hathcocklabs.io. If you need help deleting your account, email us and we'll complete assisted deletion within 7 business days."
           ]
         }
       ],
@@ -470,7 +511,7 @@
         },
         {
           "question": "How do I delete my FamilySplit: Bills & Chores account and data?",
-          "answer": "Use the self-service Delete Account button inside FamilySplit: Bills & Chores Settings to permanently remove your account and data immediately, or email james@hathcocklabs.io for assistance."
+          "answer": "Use Delete Account under Settings → Danger Zone inside FamilySplit: Bills & Chores and type DELETE to confirm. This deletes your account and personal profile. Shared household records remain under the name \"Former Member,\" and existing share and kiosk links remain active until they expire or an administrator revokes them. See the Privacy Policy for details, or email james@hathcocklabs.io for assistance."
         }
       ]
     }
