@@ -1,0 +1,78 @@
+---
+import { FOUNDER_GITHUB, FOUNDER_YOUTUBE } from '../lib/seo';
+
+interface Props {
+  variant?: 'full' | 'short';
+  headingId?: string;
+  sectionId?: string;
+}
+
+const {
+  variant = 'full',
+  headingId = 'founder-heading',
+  sectionId,
+} = Astro.props;
+
+const showOriginStory = variant === 'full';
+---
+
+<section
+  id={sectionId}
+  class="section-shell"
+  aria-labelledby={headingId}
+>
+  <div class="section-container">
+    <div class="founder-layout" data-reveal>
+      <div class="founder-monogram" aria-hidden="true">JH</div>
+
+      <div class="founder-copy">
+        <div class="section-kicker">About the founder</div>
+        <h2
+          id={headingId}
+          class="mb-4 font-head text-[clamp(1.55rem,3.6vw,2.4rem)] font-bold leading-tight tracking-[-0.025em]"
+        >
+          20 years of keeping real networks running.
+        </h2>
+
+        <div class="measure space-y-3 text-base leading-relaxed text-[var(--fg-muted)]">
+          <p>
+            I'm James Hathcock, founder of Hathcock Labs. I've spent 20 years in network and systems engineering, building and maintaining the infrastructure that businesses run on every day.
+          </p>
+          <p>
+            I started Hathcock Labs to help small businesses, and people with a dream, use AI in an ethical way: private, practical, and built to last.
+          </p>
+          {showOriginStory && (
+            <p>
+              <a href="/apps/sonoprep/" class="founder-inline-link">SonoPrep</a> started at home. After four unsuccessful attempts, my partner used it to pass her RVT.
+            </p>
+          )}
+        </div>
+
+        <ul class="founder-links">
+          <li>
+            <a
+              href={FOUNDER_YOUTUBE}
+              class="text-link founder-outbound"
+              rel="me noopener"
+              target="_blank"
+            >
+              Rack Telemetry on YouTube
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={FOUNDER_GITHUB}
+              class="text-link founder-outbound"
+              rel="me noopener"
+              target="_blank"
+            >
+              GitHub
+              <span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
