@@ -676,25 +676,25 @@
       }
     ],
     "previewType": "ironspot",
-    "summary": "IronSpot is a strength training log for iPhone built around fast gym-floor logging, Olympic plate math, adaptive 3–6 day splits, and a situational AI gym buddy that pivots your workout when a joint feels tight or time runs short. Workout history lives on your device with no account required, and coaching falls back cleanly to an on-device engine when gym reception drops.",
+    "summary": "IronSpot is a strength training log for iPhone built around fast gym-floor logging, Olympic plate math, 3–4 day base splits (plus 5–6 day adaptive splits in Pro), and a situational AI gym buddy that pivots your workout when a joint feels tight or time runs short. Workout history lives on your device with no account required, and coaching falls back cleanly to an on-device engine when gym reception drops.",
     "releaseNote": "IronSpot 1.0 is currently preparing for iOS App Store release.",
     "problem": "Most lifting apps bury simple set logging behind mandatory accounts, social feeds, and rigid calendar grids that punish you the first time a session runs late or a rack is taken. A gym-floor tracker should open fast, work in a basement gym with zero signal, and adapt when real life interrupts a split.",
     "highlights": [
       {
         "title": "Adaptive Splits & Auto-Shift",
-        "detail": "Choose 3–6 day hypertrophy or strength plans that auto-shift when your schedule moves, without breaking your weekly rotation. When you are short on time, 15-minute Rescue Mode compresses the session to the essential compound lifts."
+        "detail": "Start free forever with 3–4 day 45-minute base splits; IronSpot Pro unlocks 5–6 day adaptive splits with custom durations, automatic progressive overload, missed-day auto-shift, and 15-minute Rescue Mode when time runs short."
       },
       {
         "title": "Gym-Floor Logging & Plate Calculator",
-        "detail": "Log working and warmup sets with double-progression cues, automatic Epley e1RM estimates, and PR badges. Tap Plates on any barbell lift for an exact per-side Olympic plate breakdown and apply the loaded total straight back to the set."
+        "detail": "Log working and warmup sets with automatic Epley e1RM estimates, PR tracking, and rest timers. Tap Plates on any barbell lift for an exact per-side Olympic plate breakdown and apply the loaded total straight back to the set."
       },
       {
         "title": "Situational AI Gym Buddy",
-        "detail": "Pick from three coaching personas and check in with real constraints like a tight shoulder, rough sleep, or 20 minutes on the clock. Free includes 3 cloud check-ins per day with one-tap exercise swaps and rescue adjustments, plus an instant on-device fallback whenever you are offline."
+        "detail": "Check in with real constraints like a tight shoulder, rough sleep, or 20 minutes on the clock. Free includes 3 cloud AI check-ins per day (plus unlimited on-device offline coaching) with one-tap exercise swaps and set-trimming; IronSpot Pro unlocks unlimited cloud AI check-ins, all three coaching personas, and 15-minute Rescue Mode."
       },
       {
         "title": "On-Device Vault & Rest Timer",
-        "detail": "Your logs, splits, PR history, and muscle-group volume stay locally on your iPhone with no signup required. Includes a Live Activity rest countdown on the Lock Screen and optional opt-in Apple HealthKit workout sync."
+        "detail": "Your logs, splits, PR history, and muscle-group volume stay locally on your iPhone with no signup required. IronSpot Pro adds iOS Live Activities and widgets plus optional opt-in Apple HealthKit workout sync."
       }
     ],
     "specs": [
@@ -707,16 +707,16 @@
         "value": "On-device vault · No account · Optional anonymized AI check-ins"
       },
       {
-        "label": "Free to Start",
-        "value": "Unlimited logging, plate calculator, 3 cloud AI check-ins/day & offline buddy"
+        "label": "Free Forever",
+        "value": "Unlimited logging, 3–4 day 45m base splits, plate calculator, rest timers, e1RM & PR tracking, 3 cloud AI check-ins/day (swaps & trims) & offline buddy"
       },
       {
-        "label": "Pro Upgrade",
-        "value": "$7.99/mo · $49.99/yr (7-day free trial) · or $99.99 lifetime"
+        "label": "IronSpot Pro",
+        "value": "$7.99/mo · $49.99/yr (7-day free trial) · or $99.99 lifetime — unlimited cloud AI (fair-use), 15m Rescue Mode, 3 personas, 5–6 day splits, auto overload/shift, Health sync & Live Activities"
       },
       {
         "label": "Apple HealthKit",
-        "value": "Optional opt-in write for completed strength sessions"
+        "value": "Optional opt-in write for completed strength sessions (IronSpot Pro)"
       }
     ],
     "tags": [
@@ -748,12 +748,21 @@
           ]
         },
         {
-          "feature": "Situational Swaps & 15m Rescue",
+          "feature": "Cloud AI Buddy",
           "values": [
-            "AI Buddy + offline engine",
-            "Manual edits only",
-            "Manual edits only",
+            "Free: 3/day + offline · Pro: Unlimited (fair-use)",
+            "None",
+            "None",
             "Cloud algorithm only"
+          ]
+        },
+        {
+          "feature": "15-Minute Rescue Mode",
+          "values": [
+            "Free: — (Pro) · Pro: Included",
+            "Manual edits only",
+            "Manual edits only",
+            "Paid tier only"
           ]
         },
         {
@@ -779,7 +788,7 @@
     "legal": {
       "effectiveDate": "December 29, 2026",
       "bundleOrId": "com.hathcocklabs.ironspot",
-      "dataSummary": "Your workout logs, splits, PR history, and preferences stay locally on your device with no account required. Optional cloud AI check-ins authenticate with an anonymous Firebase token and send only anonymized training context (stripped of emails, phone numbers, and URLs) to Google Gemini 2.5 Flash via our Cloud Function, with automatic offline fallback. Optional Apple HealthKit writes completed workouts only if you grant permission. Zero ads or third-party analytics SDKs.",
+      "dataSummary": "Your workout logs, splits, PR history, and preferences stay locally on your device with no account required. Optional cloud AI check-ins (3 free per day, or unlimited with fair-use rate limits in Pro) authenticate with an anonymous Firebase token and send only anonymized training context (stripped of emails, phone numbers, and URLs) to Google Gemini 2.5 Flash via our Cloud Function, with automatic offline fallback. Optional Apple HealthKit (Pro) writes completed workouts only if you grant permission. Zero ads or third-party analytics SDKs.",
       "privacySections": [
         {
           "heading": "1. On-Device Workout Vault",
@@ -792,13 +801,13 @@
           "heading": "2. Optional Cloud AI Coaching (IronSpot Buddy)",
           "paragraphs": [
             "When you send a situational check-in while online, IronSpot authenticates silently using an anonymous Firebase token (with no name or email attached) and sends only anonymized training context—such as exercise names, set counts, coaching persona, and a short workout note automatically stripped of email addresses, phone numbers, and URLs—to our Firebase Cloud Function powered by Google Gemini 2.5 Flash to generate a coaching reply and optional workout adjustment.",
-            "When your device is offline or when daily free cloud check-ins have been used, IronSpot Buddy runs locally on your device without making a network request."
+            "Free accounts include 3 free cloud AI Buddy check-ins per day (with one-tap exercise swaps and set-trimming adjustments) plus unlimited on-device offline coaching (Encouraging Spotter). When your device is offline or when daily free cloud check-ins have been used, IronSpot Buddy runs locally on your device without making a network request. IronSpot Pro unlocks unlimited cloud AI Buddy check-ins (subject to fair-use rate limits), all three coaching personas (Encouraging Spotter, No-BS Coach, Quiet Pro), and 15-minute Rescue Mode."
           ]
         },
         {
           "heading": "3. Optional Apple HealthKit Integration",
           "paragraphs": [
-            "If you explicitly grant permission in iOS Settings or inside IronSpot, the app writes completed strength training sessions to Apple Health.",
+            "If you hold IronSpot Pro and explicitly grant permission in iOS Settings or inside IronSpot, the app writes completed strength training sessions to Apple Health.",
             "IronSpot does not read unrelated health records, does not sell HealthKit data, and never sends HealthKit data to advertising networks or third-party AI services."
           ]
         },
@@ -806,14 +815,14 @@
           "heading": "4. In-App Purchases (Apple StoreKit 2)",
           "paragraphs": [
             "Optional IronSpot Pro subscriptions ($7.99/month, $49.99/year with a 7-day free trial) and the Lifetime unlock ($99.99) are processed exclusively by Apple through StoreKit 2 under Apple's Privacy Policy. Hathcock Labs never receives your payment card or billing details.",
-            "IronSpot verifies signed StoreKit transaction receipts directly on-device and on our backend solely to unlock Pro coaching limits and confirm active entitlements."
+            "IronSpot verifies signed StoreKit transaction receipts directly on-device and on our backend solely to unlock Pro entitlements (unlimited fair-use cloud AI check-ins, 15-minute Rescue Mode, all three coaching personas, 5–6 day adaptive splits, automatic progressive overload, missed-day auto-shift, Apple Health sync, and iOS Live Activities/widgets)."
           ]
         },
         {
           "heading": "5. No Ads or Third-Party Analytics SDKs",
           "paragraphs": [
             "IronSpot includes zero advertising SDKs, zero cross-app tracking frameworks, and zero third-party behavioral analytics or data brokers.",
-            "For privacy questions or data inquiries, contact support@hathcocklabs.io."
+            "For privacy questions or data inquiries, contact james@hathcocklabs.io."
           ]
         }
       ],
@@ -835,26 +844,26 @@
         {
           "heading": "3. Acceptable Use & AI Rate Limits",
           "paragraphs": [
-            "Free accounts include up to 3 cloud AI Gym Buddy check-ins per day alongside unlimited on-device offline coaching. IronSpot Pro expands cloud AI check-ins subject to reasonable fair-use rate limits designed to prevent automated abuse.",
+            "Free accounts include 3 free cloud AI Buddy check-ins per day with one-tap exercise swaps and set-trimming adjustments, alongside unlimited on-device offline coaching (Encouraging Spotter). IronSpot Pro unlocks unlimited cloud AI Buddy check-ins subject to reasonable fair-use rate limits designed to prevent automated abuse, plus 15-minute Rescue Mode and all three coaching personas.",
             "You agree not to reverse-engineer, scrape, or send automated bulk traffic to IronSpot's Cloud Functions. IronSpot is provided 'as is' to the maximum extent permitted by law."
           ]
         }
       ],
       "supportIntro": "Need help with IronSpot on iOS, adaptive splits, Apple HealthKit permissions, StoreKit 2 purchase restoration, or JSON data backup? Reach out directly — support is handled by the Hathcock Labs engineering team.",
-      "supportEmail": "support@hathcocklabs.io",
+      "supportEmail": "james@hathcocklabs.io",
       "responseSla": "Within 1 business day",
       "faqs": [
         {
           "question": "Does IronSpot work offline at a basement gym?",
-          "answer": "Yes. Workout logging, adaptive splits, PR tracking, the barbell plate calculator, rest timers, and the on-device Gym Buddy fallback all run locally on your iPhone with zero cell signal required."
+          "answer": "Yes. Workout logging, base splits, PR tracking, the barbell plate calculator, rest timers, and the on-device Encouraging Spotter Gym Buddy all run locally on your iPhone with zero cell signal required."
         },
         {
           "question": "How does the AI Gym Buddy work?",
-          "answer": "Choose one of three coaching personas and tap a quick scenario (such as Shoulder tight, Only 20 min, or Slept rough) or type a brief note. While online, IronSpot sends anonymized training context (stripped of emails, phone numbers, and URLs) to our Gemini 2.5 Flash Cloud Function and returns practical advice plus one-tap exercise swap or 15-minute Rescue actions. Offline, the built-in local engine handles swaps and cues immediately."
+          "answer": "Free Forever includes 3 cloud AI Buddy check-ins per day with the Encouraging Spotter persona (plus unlimited on-device offline coaching), delivering practical advice along with one-tap exercise swaps and set-trimming adjustments. IronSpot Pro unlocks unlimited cloud AI Buddy check-ins (subject to fair-use rate limits), all three coaching personas (Encouraging Spotter, No-BS Coach, Quiet Pro), and 15-minute Rescue Mode. While online, IronSpot sends anonymized training context (stripped of emails, phone numbers, and URLs) to our Gemini 2.5 Flash Cloud Function; offline, the built-in local engine handles swaps and cues immediately."
         },
         {
           "question": "How do Free and Pro plans compare?",
-          "answer": "Free includes unlimited workout logging, adaptive splits, Epley e1RM and PR tracking, the Olympic plate calculator, rest timers, on-device offline coaching, and 3 cloud AI check-ins per day. IronSpot Pro ($7.99/mo, $49.99/yr with a 7-day free trial, or $99.99 lifetime) unlocks expanded cloud AI check-ins, 15-minute Rescue Mode, and full coaching controls."
+          "answer": "Free Forever includes unlimited manual workout logging, 3–4 day 45-minute base splits, the Olympic barbell plate calculator, rest timers, Epley e1RM and PR tracking, on-device offline Gym Buddy (Encouraging Spotter), and 3 free cloud AI Buddy check-ins per day with one-tap exercise swaps and set-trimming adjustments. IronSpot Pro ($7.99/mo or $49.99/yr with a 7-day free trial, or $99.99 lifetime) unlocks unlimited cloud AI Buddy check-ins (subject to fair-use rate limits), 15-minute Rescue Mode, all 3 coaching personas (Encouraging Spotter, No-BS Coach, Quiet Pro), 5–6 day adaptive splits and custom durations, automatic progressive overload, missed-day auto-shift, optional Apple Health sync, and iOS Live Activities and widgets."
         },
         {
           "question": "How do I export or delete my workout data?",
