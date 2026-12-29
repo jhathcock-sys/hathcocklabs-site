@@ -51,6 +51,19 @@ const apps = defineCollection({
     platform: z.string(),
     status: z.string(),
     featured: z.boolean().default(false),
+    isAppStoreProduct: z.boolean().default(false),
+    useScreenshotCarousel: z.boolean().default(false),
+    applicationCategory: z.string().optional(),
+    operatingSystem: z.string().optional(),
+    schemaOffers: z
+      .array(
+        z.object({
+          name: z.string(),
+          price: z.string(),
+          url: z.string().url().optional(),
+        })
+      )
+      .optional(),
     heroImage: z.string(),
     heroAlt: z.string(),
     appIcon: z.string().optional(),

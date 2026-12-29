@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
-import ProductPreview from './ProductPreview.astro';
 import StackDiagram from './StackDiagram.astro';
 import { withSiteUtm } from '../lib/utm';
 import { IAP_DISCLOSURE, IAP_PILL } from '../lib/seo';
@@ -50,7 +49,13 @@ const exploreLabels: Record<string, string> = {
       ))}
     </nav>
 
-    <div id="ios-apps" class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+    <div
+      id="ios-apps"
+      class:list={[
+        'grid grid-cols-1 items-stretch gap-6',
+        apps.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3',
+      ]}
+    >
       {apps.map(({ data }) => {
         const detailHref = `/apps/${data.slug}/`;
         const exploreLabel = exploreLabels[data.slug] ?? data.name;
@@ -124,10 +129,6 @@ const exploreLabels: Record<string, string> = {
             </span>
           </a>
 
-          <div class="mb-5">
-            <ProductPreview type={data.previewType} />
-          </div>
-
           <div class="mb-6 flex flex-wrap gap-1.5">
             {data.tags.map((tag) => (
               <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2 py-1 font-mono text-label text-[var(--fg-muted)]">
@@ -137,7 +138,7 @@ const exploreLabels: Record<string, string> = {
           </div>
 
           <div class="mt-auto flex min-h-[5.75rem] flex-col justify-end gap-4 border-t border-[var(--border)] pt-4">
-            {(data.slug === 'sonoprep' || data.slug === 'familysplit') && (
+            {data.isAppStoreProduct && (
               <div class="flex flex-col gap-1">
                 <span class="w-fit rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-label text-[var(--copper)]">
                   {IAP_PILL}
@@ -157,7 +158,7 @@ const exploreLabels: Record<string, string> = {
                   href={data.slug === 'local-ai-kits' ? withSiteUtm(data.liveUrl, 'local-ai-kits') : data.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-track-event={data.slug === 'local-ai-kits' ? 'gumroad_click' : 'app_store_click'}
+                  data-track-event={data.isAppStoreProduct ? 'app_store_click' : 'gumroad_click'}
                   class="btn-ghost"
                 >
                   {data.liveLabel ?? 'Open Live App'}

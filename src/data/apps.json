@@ -9,6 +9,32 @@
     "platform": "iOS App · Local Vault",
     "status": "Available on App Store",
     "featured": true,
+    "isAppStoreProduct": true,
+    "useScreenshotCarousel": true,
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "iOS",
+    "schemaOffers": [
+      {
+        "name": "Free download",
+        "price": "0"
+      },
+      {
+        "name": "Monthly All-Access Pass",
+        "price": "19.99"
+      },
+      {
+        "name": "SPI Physics Lifetime Pass",
+        "price": "39.99"
+      },
+      {
+        "name": "RVT Vascular Lifetime Pass",
+        "price": "39.99"
+      },
+      {
+        "name": "Dual RVT & SPI Complete Pass",
+        "price": "59.99"
+      }
+    ],
     "heroImage": "/images/apps/sonoprep-v1-1.webp",
     "heroAlt": "SonoPrep RVT & SPI hero with the headline Train for RVT & SPI, a dashboard phone showing RVT readiness 612 and SPI readiness 598, and a carotid criteria phone comparing SRU 2003 and IAC Nov 2023",
     "appIcon": "/images/apps/sonoprep-icon.webp",
@@ -259,6 +285,24 @@
     "platform": "iOS App · Web App · Firebase Cloud Sync",
     "status": "Available on App Store",
     "featured": false,
+    "isAppStoreProduct": true,
+    "useScreenshotCarousel": true,
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS, Web",
+    "schemaOffers": [
+      {
+        "name": "Free download",
+        "price": "0"
+      },
+      {
+        "name": "Household Pass Monthly",
+        "price": "2.99"
+      },
+      {
+        "name": "Household Pass Annual",
+        "price": "24.99"
+      }
+    ],
     "heroImage": "/images/apps/familysplit-v1-1.webp",
     "heroAlt": "FamilySplit: Bills & Chores hero with the headline Bills, Chores and Fair Households, an Expenses phone showing who owes whom, and a Today phone with tonight's meal, groceries, and a parent chore approval",
     "appIcon": "/images/apps/familysplit-icon.webp",
@@ -556,6 +600,30 @@
     "platform": "On-Premise · Digital Kit",
     "status": "Available Now",
     "featured": false,
+    "isAppStoreProduct": false,
+    "useScreenshotCarousel": false,
+    "schemaOffers": [
+      {
+        "name": "VRAM Wall Chart",
+        "price": "0",
+        "url": "https://hathcocklabs.gumroad.com/l/vram-wall-chart"
+      },
+      {
+        "name": "Local AI Homelab Blueprint",
+        "price": "29",
+        "url": "https://hathcocklabs.gumroad.com/l/local-ai-homelab-blueprint"
+      },
+      {
+        "name": "Local AI Homelab Pro Stack",
+        "price": "49",
+        "url": "https://hathcocklabs.gumroad.com/l/local-ai-homelab-pro-stack"
+      },
+      {
+        "name": "Local AI n8n Workflows",
+        "price": "29",
+        "url": "https://hathcocklabs.gumroad.com/l/local-ai-n8n-workflows"
+      }
+    ],
     "heroImage": "/images/apps/local-ai-kits.webp",
     "heroAlt": "Compact matte-black anodized aluminum local AI compute monolith with brushed copper heatsink fins",
     "previewType": "local-ai",

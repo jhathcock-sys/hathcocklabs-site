@@ -28,7 +28,7 @@ export async function getStaticPaths() {
 
 const { app } = Astro.props;
 
-const isAppStoreProduct = app.slug === 'sonoprep' || app.slug === 'familysplit';
+const isAppStoreProduct = app.isAppStoreProduct;
 const gumroadCampaign = app.slug === 'local-ai-kits' ? 'local-ai-kits' : 'site';
 const liveHref = app.liveUrl
   ? app.slug === 'local-ai-kits'
@@ -38,72 +38,43 @@ const liveHref = app.liveUrl
 const vramChartHref = withSiteUtm(VRAM_WALL_CHART, 'vram-wall-chart');
 const seo = isAppSeoSlug(app.slug) ? APP_SEO[app.slug] : undefined;
 const pageUrl = `https://hathcocklabs.io/apps/${app.slug}/`;
+const offers = (app.schemaOffers ?? []).map((offer) =>
+  paidOffer(offer.name, offer.price, offer.url ?? app.liveUrl),
+);
 
-const productSchema =
-  app.slug === 'local-ai-kits'
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: app.name,
-        description: app.summary,
-        url: pageUrl,
-        image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
-        brand: {
-          '@type': 'Brand',
-          name: 'Hathcock Labs',
-        },
-        offers: [
-          paidOffer('VRAM Wall Chart', '0', 'https://hathcocklabs.gumroad.com/l/vram-wall-chart'),
-          paidOffer(
-            'Local AI Homelab Blueprint',
-            '29',
-            'https://hathcocklabs.gumroad.com/l/local-ai-homelab-blueprint',
-          ),
-          paidOffer(
-            'Local AI Homelab Pro Stack',
-            '49',
-            'https://hathcocklabs.gumroad.com/l/local-ai-homelab-pro-stack',
-          ),
-          paidOffer(
-            'Local AI n8n Workflows',
-            '29',
-            'https://hathcocklabs.gumroad.com/l/local-ai-n8n-workflows',
-          ),
-        ],
-      }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: app.name,
-        applicationCategory:
-          app.slug === 'sonoprep' ? 'EducationalApplication' : 'LifestyleApplication',
-        operatingSystem: app.slug === 'familysplit' ? 'iOS, Web' : 'iOS',
-        description: app.summary,
-        url: pageUrl,
-        image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
-        sameAs: app.liveUrl,
-        ...(app.liveUrl
-          ? {
-              downloadUrl: app.liveUrl,
-              installUrl: app.liveUrl,
-            }
-          : {}),
-        offers:
-          app.slug === 'sonoprep'
-            ? [
-                paidOffer('Free download', '0', app.liveUrl),
-                paidOffer('Monthly All-Access Pass', '19.99', app.liveUrl),
-                paidOffer('SPI Physics Lifetime Pass', '39.99', app.liveUrl),
-                paidOffer('RVT Vascular Lifetime Pass', '39.99', app.liveUrl),
-                paidOffer('Dual RVT & SPI Complete Pass', '59.99', app.liveUrl),
-              ]
-            : [
-                paidOffer('Free download', '0', app.liveUrl),
-                paidOffer('Household Pass Monthly', '2.99', app.liveUrl),
-                paidOffer('Household Pass Annual', '24.99', app.liveUrl),
-              ],
-        publisher: organizationRef(),
-      };
+const productSchema = isAppStoreProduct
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: app.name,
+      applicationCategory: app.applicationCategory ?? 'UtilitiesApplication',
+      operatingSystem: app.operatingSystem ?? 'iOS',
+      description: app.summary,
+      url: pageUrl,
+      image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
+      sameAs: app.liveUrl,
+      ...(app.liveUrl
+        ? {
+            downloadUrl: app.liveUrl,
+            installUrl: app.liveUrl,
+          }
+        : {}),
+      offers,
+      publisher: organizationRef(),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: app.name,
+      description: app.summary,
+      url: pageUrl,
+      image: `https://hathcocklabs.io/images/og/${app.slug}.jpg`,
+      brand: {
+        '@type': 'Brand',
+        name: 'Hathcock Labs',
+      },
+      offers,
+    };
 
 const crumbs = breadcrumbSchema([
   { name: 'Home', path: '/' },
@@ -403,7 +374,7 @@ const crumbs = breadcrumbSchema([
             </h2>
           </div>
 
-          {app.slug === 'sonoprep' || app.slug === 'familysplit' ? (
+          {app.useScreenshotCarousel ? (
             <AppScreenshotCarousel
               id={`${app.slug}-screenshots`}
               label={`${app.name} App Store screenshots`}

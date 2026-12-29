@@ -132,7 +132,14 @@ const isActive = (match: string) =>
     });
   };
 
+  let handleNavKeydown: ((event: KeyboardEvent) => void) | null = null;
+
   const bindMobileNav = () => {
+    if (handleNavKeydown) {
+      document.removeEventListener('keydown', handleNavKeydown);
+      handleNavKeydown = null;
+    }
+
     const toggleBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     const openIcon = document.getElementById('mobile-menu-icon-open');
@@ -162,12 +169,13 @@ const isActive = (match: string) =>
       el.addEventListener('click', () => setOpen(false));
     });
 
-    document.onkeydown = (event: KeyboardEvent) => {
+    handleNavKeydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
         toggleBtn.focus();
       }
     };
+    document.addEventListener('keydown', handleNavKeydown);
   };
 
   bindThemeToggles();
