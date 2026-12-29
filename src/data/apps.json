@@ -788,7 +788,7 @@
     "legal": {
       "effectiveDate": "December 29, 2026",
       "bundleOrId": "com.hathcocklabs.ironspot",
-      "dataSummary": "Your workout logs, splits, PR history, and preferences stay locally on your device with no account required. Optional cloud AI check-ins (3 free per day, or unlimited with fair-use rate limits in Pro) authenticate with an anonymous Firebase token and send only anonymized training context (stripped of emails, phone numbers, and URLs) to Google Gemini 2.5 Flash via our Cloud Function, with automatic offline fallback. Optional Apple HealthKit (Pro) writes completed workouts only if you grant permission. Zero ads or third-party analytics SDKs.",
+      "dataSummary": "Your workout logs, splits, PR history, and preferences stay locally on your device with no account required. Optional cloud AI check-ins (3 free per day, or unlimited with fair-use rate limits in Pro) authenticate with an anonymous Firebase token and send only anonymized training context (stripped of emails, phone numbers, and URLs) to Google Gemini Flash via our Cloud Function, with automatic offline fallback. Optional Apple HealthKit (Pro) writes completed workouts only if you grant permission. Zero ads or third-party analytics SDKs.",
       "privacySections": [
         {
           "heading": "1. On-Device Workout Vault",
@@ -800,7 +800,7 @@
         {
           "heading": "2. Optional Cloud AI Coaching (IronSpot Buddy)",
           "paragraphs": [
-            "When you send a situational check-in while online, IronSpot authenticates silently using an anonymous Firebase token (with no name or email attached) and sends only anonymized training context—such as exercise names, set counts, coaching persona, and a short workout note automatically stripped of email addresses, phone numbers, and URLs—to our Firebase Cloud Function powered by Google Gemini 2.5 Flash to generate a coaching reply and optional workout adjustment.",
+            "When you send a situational check-in while online, IronSpot authenticates silently using an anonymous Firebase token (with no name or email attached) and sends only anonymized training context—such as exercise names, set counts, coaching persona, and a short workout note automatically stripped of email addresses, phone numbers, and URLs—to our Firebase Cloud Function powered by Google Gemini Flash to generate a coaching reply and optional workout adjustment.",
             "Free accounts include 3 free cloud AI Buddy check-ins per day (with one-tap exercise swaps and set-trimming adjustments) plus unlimited on-device offline coaching (Encouraging Spotter). When your device is offline or when daily free cloud check-ins have been used, IronSpot Buddy runs locally on your device without making a network request. IronSpot Pro unlocks unlimited cloud AI Buddy check-ins (subject to fair-use rate limits), all three coaching personas (Encouraging Spotter, No-BS Coach, Quiet Pro), and 15-minute Rescue Mode."
           ]
         },
@@ -859,7 +859,7 @@
         },
         {
           "question": "How does the AI Gym Buddy work?",
-          "answer": "Free Forever includes 3 cloud AI Buddy check-ins per day with the Encouraging Spotter persona (plus unlimited on-device offline coaching), delivering practical advice along with one-tap exercise swaps and set-trimming adjustments. IronSpot Pro unlocks unlimited cloud AI Buddy check-ins (subject to fair-use rate limits), all three coaching personas (Encouraging Spotter, No-BS Coach, Quiet Pro), and 15-minute Rescue Mode. While online, IronSpot sends anonymized training context (stripped of emails, phone numbers, and URLs) to our Gemini 2.5 Flash Cloud Function; offline, the built-in local engine handles swaps and cues immediately."
+          "answer": "Free Forever includes 3 cloud AI Buddy check-ins per day with the Encouraging Spotter persona (plus unlimited on-device offline coaching), delivering practical advice along with one-tap exercise swaps and set-trimming adjustments. IronSpot Pro unlocks unlimited cloud AI Buddy check-ins (subject to fair-use rate limits), all three coaching personas (Encouraging Spotter, No-BS Coach, Quiet Pro), and 15-minute Rescue Mode. While online, IronSpot sends anonymized training context (stripped of emails, phone numbers, and URLs) to our Gemini Flash Cloud Function; offline, the built-in local engine handles swaps and cues immediately."
         },
         {
           "question": "How do Free and Pro plans compare?",
