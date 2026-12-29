@@ -4,75 +4,84 @@
     "slug": "sonoprep",
     "order": 1,
     "name": "SonoPrep RVT & SPI",
-    "tagline": "Hathcock Labs ARDMS RVT & SPI exam prep for iOS, engineered for 100% local-first privacy.",
+    "tagline": "ARDMS RVT and SPI exam prep for iPhone and iPad, with study data that stays on your device.",
     "category": "Clinical Education",
     "platform": "iOS App · Local Vault",
     "status": "Available on App Store",
     "featured": true,
-    "heroImage": "/images/apps/sonoprep.webp",
-    "heroAlt": "SonoPrep RVT & SPI — Master ARDMS RVT & SPI Exams on iOS with 170-question timed mocks, Doppler audio lab, SM-2 flashcards, and SRU/ABI calculators",
+    "heroImage": "/images/apps/sonoprep-v1-1.webp",
+    "heroAlt": "SonoPrep RVT & SPI hero with the headline Train for RVT & SPI, a dashboard phone showing RVT readiness 612 and SPI readiness 598, and a carotid criteria phone comparing SRU 2003 and IAC Nov 2023",
     "appIcon": "/images/apps/sonoprep-icon.webp",
     "gallery": [
       {
-        "src": "/images/apps/sonoprep/sonoprep-iphone67-01_dashboard-640w.webp",
-        "src360": "/images/apps/sonoprep/sonoprep-iphone67-01_dashboard-360w.webp",
-        "alt": "SonoPrep RVT & SPI by Hathcock Labs dashboard showing ARDMS readiness score 588/700 and a 30-day board sprint planner",
-        "caption": "Dashboard and ARDMS readiness overview",
+        "src": "/images/apps/sonoprep/sonoprep-v1-1-01-dashboard-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-v1-1-01-dashboard-360w.webp",
+        "alt": "SonoPrep Home dashboard with an ARDMS scaled readiness gauge at 612/700 marked 555+ Passing, RVT readiness 612 (84%), SPI readiness 598 (81%), and a Second-Guessing Audit showing Right to Wrong 3 times and Wrong to Right 9 times",
+        "caption": "RVT and SPI readiness estimates",
         "width": 640,
-        "height": 1387
+        "height": 1385
       },
       {
-        "src": "/images/apps/sonoprep/sonoprep-iphone67-02_mock_exam_dicom-640w.webp",
-        "src360": "/images/apps/sonoprep/sonoprep-iphone67-02_mock_exam_dicom-360w.webp",
-        "alt": "SonoPrep RVT & SPI printable ARDMS RVT and SPI cheat sheets with SRU carotid stenosis velocity criteria and TCD depths",
-        "caption": "Printable ARDMS RVT and SPI cheat sheets",
+        "src": "/images/apps/sonoprep/sonoprep-v1-1-02-exam-dicom-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-v1-1-02-exam-dicom-360w.webp",
+        "alt": "SonoPrep ARDMS RVT Prometric hotspot drill, question 1 of 6, asking the user to tap Peak Systolic Velocity on an ICA spectral waveform with PSV 285 cm/s, EDV 115 cm/s, and an ICA/CCA ratio of 4.8",
+        "caption": "Scored hotspot question",
         "width": 640,
-        "height": 1387
+        "height": 1385
       },
       {
-        "src": "/images/apps/sonoprep/sonoprep-iphone67-03_interactive_hotspot-640w.webp",
-        "src360": "/images/apps/sonoprep/sonoprep-iphone67-03_interactive_hotspot-360w.webp",
-        "alt": "SonoPrep RVT & SPI vascular anatomy hotspot trainer highlighting the Middle Cerebral Artery on the Circle of Willis",
-        "caption": "Interactive vascular anatomy hotspot trainer",
+        "src": "/images/apps/sonoprep/sonoprep-v1-1-03-exam-rationale-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-v1-1-03-exam-rationale-360w.webp",
+        "alt": "SonoPrep exam review after question 1 of 6, with answer D ≥ 70% diameter reduction to near occlusion selected, a Correct — Rationale Revealed badge, and a high-yield board objective about amaurosis fugax",
+        "caption": "Answer rationale after each question",
         "width": 640,
-        "height": 1387
+        "height": 1385
       },
       {
-        "src": "/images/apps/sonoprep/sonoprep-iphone67-04_study_suite-640w.webp",
-        "src360": "/images/apps/sonoprep/sonoprep-iphone67-04_study_suite-360w.webp",
-        "alt": "SonoPrep RVT & SPI interactive Doppler waveform simulator showing normal triphasic arterial flow and audio controls",
-        "caption": "Interactive Doppler waveform simulator",
+        "src": "/images/apps/sonoprep/sonoprep-v1-1-04-doppler-lab-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-v1-1-04-doppler-lab-360w.webp",
+        "alt": "SonoPrep Labs spectral Doppler screen for Internal Carotid Artery / Renal Artery showing Normal Low-Resistance Organ Perfusion, a 60° gate angle, Play Doppler Sound, PSV 75 cm/s, and EDV 30 cm/s",
+        "caption": "Spectral Doppler waveform lab",
         "width": 640,
-        "height": 1387
+        "height": 1385
       },
       {
-        "src": "/images/apps/sonoprep/sonoprep-iphone67-05_pro_paywall-640w.webp",
-        "src360": "/images/apps/sonoprep/sonoprep-iphone67-05_pro_paywall-360w.webp",
-        "alt": "SonoPrep RVT & SPI optional in-app purchase screen listing Monthly All-Access at $19.99, SPI Lifetime Pass at $39.99, and Dual Registry Bundle at $59.99",
-        "caption": "Optional All-Access and Lifetime Pass screen",
+        "src": "/images/apps/sonoprep/sonoprep-v1-1-05-criteria-lab-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-v1-1-05-criteria-lab-360w.webp",
+        "alt": "SonoPrep Interactive Carotid Stenosis Stager comparing SRU 2003 and IAC Nov 2023, with ICA PSV 255 cm/s, distal CCA PSV 58 cm/s, ICA EDV 112 cm/s, Plaque Present, and an ICA/CCA ratio of 4.4",
+        "caption": "SRU 2003 and IAC 2023 carotid criteria",
         "width": 640,
-        "height": 1387
+        "height": 1385
+      },
+      {
+        "src": "/images/apps/sonoprep/sonoprep-v1-1-06-offline-tutor-640w.webp",
+        "src360": "/images/apps/sonoprep/sonoprep-v1-1-06-offline-tutor-360w.webp",
+        "alt": "SonoPrep Offline Clinical Tutor indexed across 421 questions, showing a cerebrovascular cheat sheet, Question cb-001 on carotid stenosis criteria, and a high-yield memory hook for the rule of 70s",
+        "caption": "On-device study tutor",
+        "width": 640,
+        "height": 1385
       }
     ],
     "previewType": "sonoprep",
-    "summary": "A multi-sensory vascular sonography exam engine built for ARDMS RVT and SPI candidates — combining real-time Web Audio Doppler synthesis, SRU diagnostic criteria calculators, SuperMemo SM-2 flashcards, and a full 170-question timed mock exam with zero cloud lock-in.",
-    "problem": "Most medical board prep apps are glorified static PDF quiz banks wrapped in aggressive subscriptions and cloud trackers. Vascular sonography is visual, acoustic, and hemodynamic — studying for it should behave like an ultrasound console, not a web form.",
+    "summary": "SonoPrep is a study app for ARDMS RVT and SPI candidates. Version 1.1 brings together 421 practice questions, timed mock exams, spectral Doppler waveforms with synthesized audio, 85 SM-2 flashcards, and carotid, ABI and physics calculators. There's no account to create.",
+    "releaseNote": "The iOS 1.1 update is awaiting App Store approval. This page shows version 1.1, and the App Store version is still 1.0.",
+    "problem": "Vascular sonography is visual, acoustic and hemodynamic. Studying for it should feel closer to an ultrasound console than a web form.",
     "highlights": [
       {
-        "title": "Real-Time Doppler Waveform & Audio Synthesizer",
-        "detail": "Interactive canvas waveforms (triphasic, tardus-parvus, stenotic turbulence, subclavian pre-steal) paired with a Web Audio API acoustic synthesizer for true Doppler ear training."
+        "title": "Readiness, Sprint & Second-Guessing Audit",
+        "detail": "Separate RVT and SPI readiness gauges use the 300–700 scale with the 555 passing mark. Scores are estimates from your practice, not official results. A 30-day Board Sprint plans your study, and the Second-Guessing Audit shows whether changing answers helped."
       },
       {
-        "title": "170-Question Timed ARDMS Mock Engine",
-        "detail": "Domain-weighted exams (Cerebrovascular 30%, Venous 30%, Arterial 25%, Abdomen 10%, Physics 5%) with Inteleos scaled-score prediction (300–700 scale, 555 pass threshold) and Second-Guessing telemetry."
+        "title": "421 Questions & Timed Mocks",
+        "detail": "Practice with 301 RVT and 120 SPI questions, including 18 scored hotspot questions, plus 15 illustrated scan modules. Pro unlocks the 170-question, 3-hour RVT mock and the 110-question, 2-hour SPI mock."
       },
       {
-        "title": "Diagnostic Criteria & Hemodynamic Calculators",
-        "detail": "Live SRU Carotid Stenosis stager, ABI calculator with calcification alerts, Venous Reflux duration matrix, Visceral velocity cutoffs (RAR ≥ 3.5), and 2×2 QA contingency tables."
+        "title": "Doppler Lab & Criteria",
+        "detail": "Hear and see seven waveform presets, from triphasic flow to a stenotic jet. Compare SRU 2003 and IAC November 2023 carotid criteria, work through ABI and 2×2 QA tables, and practice Doppler shift, PRF and axial resolution."
       },
       {
-        "title": "SuperMemo SM-2 & Weakness Rehab",
-        "detail": "Spaced-repetition flashcards with confidence calibration, distractor strike-through, and automated re-queuing of missed concepts — stored 100% locally on device."
+        "title": "Lectures, Walkthroughs & On-Device Tutor",
+        "detail": "Study with 8 audio lectures with transcripts and 9 interactive walkthroughs with chapters. The tutor answers from the app's own questions, flashcards and criteria, without an external AI service."
       }
     ],
     "specs": [
@@ -82,7 +91,7 @@
       },
       {
         "label": "Data Architecture",
-        "value": "100% Local-First Vault (Zero Cloud PII)"
+        "value": "Stored on device · No account · No ad or analytics SDKs"
       },
       {
         "label": "Exam Coverage",
@@ -91,14 +100,18 @@
       {
         "label": "App Store Price",
         "value": "Free (Optional IAP: $19.99/mo or $39.99–$59.99 lifetime)"
+      },
+      {
+        "label": "Free to Start",
+        "value": "35 starter RVT questions, 15 flashcards, and sample lessons"
       }
     ],
     "tags": [
       "iOS App",
-      "Local-First",
-      "Web Audio DSP",
       "ARDMS RVT",
-      "SM-2"
+      "ARDMS SPI",
+      "Doppler Lab",
+      "On-Device Tutor"
     ],
     "ctaLabel": "Inquire About SonoPrep RVT & SPI",
     "ctaTopic": "SonoPrep RVT & SPI",
@@ -124,7 +137,7 @@
           ]
         },
         {
-          "feature": "Interactive SRU / ABI / 2×2 Calculators",
+          "feature": "SRU / IAC / ABI / 2×2",
           "values": [
             "Built-in",
             "None",
