@@ -499,6 +499,42 @@ const crumbs = breadcrumbSchema([
               </tbody>
             </table>
           </div>
+
+          {app.compareGuides && app.compareGuides.length > 0 && (
+            <div class="mt-8">
+              <div class="mb-4 font-mono text-label uppercase tracking-widest text-[var(--copper)]">
+                Detailed Comparison Guides
+              </div>
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                {app.compareGuides.map((guide) => (
+                  <article class="surface-card flex flex-col p-6">
+                    {guide.badge && (
+                      <div class="mb-3 font-mono text-label uppercase tracking-widest text-[var(--copper)]">
+                        {guide.badge}
+                      </div>
+                    )}
+                    <h3 class="mb-2 font-head text-lg font-bold tracking-[-0.015em] text-[var(--fg)]">
+                      {guide.title}
+                    </h3>
+                    <p class="mb-5 text-base leading-relaxed text-[var(--fg-muted)]">
+                      {guide.description}
+                    </p>
+                    <div class="mt-auto border-t border-[var(--border)] pt-4">
+                      <a
+                        href={guide.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hit-target inline-flex items-center gap-1.5 font-mono text-label uppercase tracking-wider text-[var(--copper)] no-underline transition-colors hover:text-[var(--copper-bright)]"
+                      >
+                        Read guide<span class="sr-only">: {guide.title}</span>
+                        <Icon name="arrow-up-right" size={16} />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
     )}

@@ -349,7 +349,7 @@
     "ctaTopic": "FamilySplit: Bills & Chores",
     "liveUrl": "https://apps.apple.com/us/app/familysplit-bills-chores/id6842083626",
     "liveLabel": "View on App Store",
-    "webUrl": "https://fairshare-2026.web.app",
+    "webUrl": "https://familysplit.hathcocklabs.io",
     "webLabel": "Launch Web App",
     "comparison": {
       "heading": "One native iOS app & PWA instead of three disconnected tools.",
@@ -399,6 +399,26 @@
         }
       ]
     },
+    "compareGuides": [
+      {
+        "title": "OurFamilyWizard Alternative",
+        "badge": "Co-Parenting",
+        "href": "https://familysplit.hathcocklabs.io/ourfamilywizard-alternative/",
+        "description": "Zero-signup co-parent ledger links, UTC acknowledge/dispute logs, and SHA-256 court-ready audit packets under one Household Pass."
+      },
+      {
+        "title": "Splitwise Alternative (No Daily Cap)",
+        "badge": "Shared Bills",
+        "href": "https://familysplit.hathcocklabs.io/splitwise-alternative/",
+        "description": "Unlimited daily splits, integer-cent math, on-device receipt OCR with pro-rata tax & tip proration, and fair chore rotation."
+      },
+      {
+        "title": "Kid Chore Kiosk for Wall Tablets",
+        "badge": "Families",
+        "href": "https://familysplit.hathcocklabs.io/kid-chore-kiosk/",
+        "description": "Turn any iPad or tablet into a COPPA-safe kitchen chore board with parent-approved allowance tracking."
+      }
+    ],
     "legal": {
       "effectiveDate": "December 29, 2026",
       "bundleOrId": "com.hathcocklabs.familysplit",

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hathcocklabs.io/sitemap-index.xml
+Sitemap: https://familysplit.hathcocklabs.io/sitemap.xml

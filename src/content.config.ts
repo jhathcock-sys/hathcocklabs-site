@@ -114,6 +114,16 @@ const apps = defineCollection({
         ),
       })
       .optional(),
+    compareGuides: z
+      .array(
+        z.object({
+          title: z.string(),
+          description: z.string(),
+          href: z.string().url(),
+          badge: z.string().optional(),
+        })
+      )
+      .optional(),
     legal: z.object({
       effectiveDate: z.string(),
       bundleOrId: z.string(),
