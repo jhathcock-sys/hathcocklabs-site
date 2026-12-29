@@ -37,7 +37,7 @@ export const PAGE_SEO = {
   contact: {
     title: 'Contact Hathcock Labs — Dover, Delaware',
     description:
-      'Contact Hathcock Labs about SonoPrep RVT & SPI, FamilySplit: Bills & Chores, Local AI Homelab Kits, or selective consulting in Dover, Delaware today.',
+      'Contact Hathcock Labs about SonoPrep, FamilySplit, IronSpot, Local AI Homelab Kits, or selective consulting in Dover, Delaware.',
     ogImageAlt: 'Hathcock Labs contact preview for product and consulting inquiries',
   },
   privacy: {
@@ -90,6 +90,22 @@ export const APP_SEO = {
     supportTitle: 'FamilySplit Bills & Chores Support — Hathcock Labs',
     supportDescription:
       'Direct engineering support and FAQ for FamilySplit: Bills & Chores by Hathcock Labs, covering Household Pass restore, kiosk setup, and account deletion.',
+  },
+  ironspot: {
+    title: 'IronSpot — Strength Log, Plate Math & AI Gym Buddy for iOS',
+    description:
+      'IronSpot is an iOS strength tracker with adaptive splits, Olympic plate math, rest timers, and an AI gym buddy with instant offline fallback.',
+    ogImageAlt:
+      'IronSpot hero with Train with an AI Spotter, a workout phone logging Barbell Bench Press, and a Barbell Plate Calculator phone showing 225 lb',
+    privacyTitle: 'IronSpot Privacy Policy — Hathcock Labs',
+    privacyDescription:
+      'Privacy policy for IronSpot by Hathcock Labs: on-device workout vault, optional anonymized AI check-ins, optional Apple HealthKit sync, and zero ad SDKs.',
+    termsTitle: 'IronSpot Terms of Use — Hathcock Labs',
+    termsDescription:
+      'Terms of use for IronSpot by Hathcock Labs, covering StoreKit 2 subscriptions, Apple Standard EULA, fitness disclaimers, and AI check-in limits.',
+    supportTitle: 'IronSpot Support — Hathcock Labs',
+    supportDescription:
+      'Direct engineering support and FAQ for IronSpot by Hathcock Labs, covering offline gym logging, AI Gym Buddy, Free vs Pro plans, and data export.',
   },
   'local-ai-kits': {
     title: 'Local AI Homelab Kits — VRAM Sizing & Private LLM Blueprints',

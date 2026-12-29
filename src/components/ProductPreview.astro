@@ -1,6 +1,6 @@
 ---
 interface Props {
-  type: 'sonoprep' | 'familysplit' | 'local-ai';
+  type: 'sonoprep' | 'familysplit' | 'ironspot' | 'local-ai';
   size?: 'card' | 'detail';
 }
 
@@ -95,6 +95,48 @@ const fillId = `dopplerFill-${type}-${size}`;
         <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
           <span class="min-w-0 text-[var(--fg)]">Shared bills</span>
           <span class="shrink-0 whitespace-nowrap text-[var(--copper)]">Settled</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {type === 'ironspot' && (
+    <div>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-label tracking-wider text-[var(--fg-muted)]">
+        <span class="inline-flex min-w-0 items-center gap-1.5 text-[var(--copper)]">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
+          <span class="whitespace-nowrap">IRONSPOT <span aria-hidden="true">·</span> UPPER A</span>
+        </span>
+        <span class="shrink-0 whitespace-nowrap tabular-nums">ON-DEVICE VAULT</span>
+      </div>
+
+      <div class:list={['space-y-2.5 tabular-nums', isDetail ? 'text-base' : 'text-sm']}>
+        <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
+          <span class="min-w-0 text-[var(--fg)]">Barbell Bench Press</span>
+          <span class="shrink-0 whitespace-nowrap text-[var(--copper)]">185 lb × 7 · PR</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
+          <span class="min-w-0 text-[var(--fg)]">Plate load (225 lb)</span>
+          <span class="shrink-0 whitespace-nowrap text-[var(--fg)]">2× 45 lb / side</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface-raised)] px-3 py-2">
+          <span class="min-w-0 text-[var(--fg)]">AI Gym Buddy</span>
+          <span class="shrink-0 whitespace-nowrap text-[var(--emerald)]">Swap · 15m Rescue</span>
+        </div>
+      </div>
+
+      <div class="mt-3 grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-3 text-label tabular-nums">
+        <div>
+          <div class="text-[var(--fg-muted)]">E1RM (EPLEY)</div>
+          <div class="font-semibold text-[var(--fg)]">228 lb</div>
+        </div>
+        <div>
+          <div class="text-[var(--fg-muted)]">SPLIT</div>
+          <div class="font-semibold text-[var(--copper)]">4-Day U/L</div>
+        </div>
+        <div>
+          <div class="text-[var(--fg-muted)]">OFFLINE</div>
+          <div class="font-semibold text-[var(--emerald)]">Local Ready</div>
         </div>
       </div>
     </div>

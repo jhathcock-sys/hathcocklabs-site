@@ -8,7 +8,7 @@ import { IAP_DISCLOSURE, IAP_PILL } from '../lib/seo';
 const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
 
 const lanes = [
-  { href: '#ios-apps', label: 'iOS Apps', detail: 'SonoPrep RVT & SPI · FamilySplit' },
+  { href: '#ios-apps', label: 'iOS Apps', detail: 'SonoPrep · FamilySplit · IronSpot' },
   { href: '/apps/local-ai-kits/', label: 'Local AI Kits', detail: 'VRAM math & blueprints' },
   { href: '/consulting/', label: 'Consulting', detail: 'Private on-prem AI' },
 ];
@@ -16,6 +16,7 @@ const lanes = [
 const exploreLabels: Record<string, string> = {
   sonoprep: 'SonoPrep',
   familysplit: 'FamilySplit',
+  ironspot: 'IronSpot',
   'local-ai-kits': 'Local AI Kits',
 };
 ---

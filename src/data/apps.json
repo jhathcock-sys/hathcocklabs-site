@@ -591,9 +591,282 @@
     }
   },
   {
+    "id": "ironspot",
+    "slug": "ironspot",
+    "order": 3,
+    "name": "IronSpot",
+    "tagline": "Adaptive strength splits, barbell plate math, and a situational AI gym buddy for iOS, with workout logs stored on your device.",
+    "category": "Strength Training",
+    "platform": "iOS App · On-Device Vault",
+    "status": "Coming Soon on App Store",
+    "featured": false,
+    "isAppStoreProduct": true,
+    "useScreenshotCarousel": true,
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "iOS",
+    "schemaOffers": [
+      {
+        "name": "Free download",
+        "price": "0"
+      },
+      {
+        "name": "Pro Monthly",
+        "price": "7.99"
+      },
+      {
+        "name": "Pro Annual",
+        "price": "49.99"
+      },
+      {
+        "name": "Pro Lifetime",
+        "price": "99.99"
+      }
+    ],
+    "heroImage": "/images/apps/ironspot-v1.webp",
+    "heroAlt": "IronSpot hero with the headline Train with an AI Spotter, a Today workout phone logging Barbell Bench Press at 185 lb × 7 with a live 2:00 rest timer, and a Barbell Plate Calculator phone showing 225 lb loaded as two 45 lb plates per side",
+    "appIcon": "/images/apps/ironspot-icon.webp",
+    "gallery": [
+      {
+        "src": "/images/apps/ironspot/ironspot-v1-01-today-640w.webp",
+        "src360": "/images/apps/ironspot/ironspot-v1-01-today-360w.webp",
+        "alt": "IronSpot Today screen logging Barbell Bench Press with a PR Target +1 Rep badge, warmup set at 135 lb × 7, working sets at 185 lb × 7 with E1RM PR tags and e1RM 228 lb, and a live 02:00 rest timer bar",
+        "caption": "Gym-floor set logging and live rest timer",
+        "width": 640,
+        "height": 1385
+      },
+      {
+        "src": "/images/apps/ironspot/ironspot-v1-02-plates-640w.webp",
+        "src360": "/images/apps/ironspot/ironspot-v1-02-plates-360w.webp",
+        "alt": "IronSpot Barbell Plate Calculator modal for Barbell Bench Press on a 45 lb Olympic bar targeting 225 lb, displaying 90 lb per side, two 45 lb plates per side, and an Apply 225 lb to Set button",
+        "caption": "Olympic barbell plate calculator",
+        "width": 640,
+        "height": 1385
+      },
+      {
+        "src": "/images/apps/ironspot/ironspot-v1-03-buddy-640w.webp",
+        "src360": "/images/apps/ironspot/ironspot-v1-03-buddy-360w.webp",
+        "alt": "IronSpot Accountability Buddy screen showing Encouraging Spotter with an On-Device Engine badge proposing a one-tap Swap Barbell Bench Press to Dumbbell Bench Press adjustment and quick check-in chips for Shoulder tight, Only 20 min, and Slept rough",
+        "caption": "Situational AI gym buddy with one-tap swaps",
+        "width": 640,
+        "height": 1385
+      },
+      {
+        "src": "/images/apps/ironspot/ironspot-v1-04-plan-640w.webp",
+        "src360": "/images/apps/ironspot/ironspot-v1-04-plan-360w.webp",
+        "alt": "IronSpot Plan screen showing a 4-Day Upper / Lower Split for hypertrophy and full gym, weekly schedule indicators, and Upper A exercises with Swap buttons and rest targets",
+        "caption": "Adaptive 3–6 day strength splits",
+        "width": 640,
+        "height": 1385
+      },
+      {
+        "src": "/images/apps/ironspot/ironspot-v1-05-progress-640w.webp",
+        "src360": "/images/apps/ironspot/ironspot-v1-05-progress-360w.webp",
+        "alt": "IronSpot Progress screen showing weekly muscle-group volume bars across Chest, Back, Shoulders, and lower body alongside a PR Trophy Board with Barbell Bench Press e1RM 278 lb and max weight 225 lb",
+        "caption": "Muscle-group volume and PR trophy board",
+        "width": 640,
+        "height": 1385
+      },
+      {
+        "src": "/images/apps/ironspot/ironspot-v1-06-chalk-640w.webp",
+        "src360": "/images/apps/ironspot/ironspot-v1-06-chalk-360w.webp",
+        "alt": "IronSpot Today screen in Chalk Light theme showing an Encouraging Spotter recap of 4,025 lb moved and a 225 lb Barbell Bench Press PR, a 15m Rescue badge, and split day tabs",
+        "caption": "Chalk light mode for bright gym floors",
+        "width": 640,
+        "height": 1385
+      }
+    ],
+    "previewType": "ironspot",
+    "summary": "IronSpot is a strength training log for iPhone built around fast gym-floor logging, Olympic plate math, adaptive 3–6 day splits, and a situational AI gym buddy that pivots your workout when a joint feels tight or time runs short. Workout history lives on your device with no account required, and coaching falls back cleanly to an on-device engine when gym reception drops.",
+    "releaseNote": "IronSpot 1.0 is currently preparing for iOS App Store release.",
+    "problem": "Most lifting apps bury simple set logging behind mandatory accounts, social feeds, and rigid calendar grids that punish you the first time a session runs late or a rack is taken. A gym-floor tracker should open fast, work in a basement gym with zero signal, and adapt when real life interrupts a split.",
+    "highlights": [
+      {
+        "title": "Adaptive Splits & Auto-Shift",
+        "detail": "Choose 3–6 day hypertrophy or strength plans that auto-shift when your schedule moves, without breaking your weekly rotation. When you are short on time, 15-minute Rescue Mode compresses the session to the essential compound lifts."
+      },
+      {
+        "title": "Gym-Floor Logging & Plate Calculator",
+        "detail": "Log working and warmup sets with double-progression cues, automatic Epley e1RM estimates, and PR badges. Tap Plates on any barbell lift for an exact per-side Olympic plate breakdown and apply the loaded total straight back to the set."
+      },
+      {
+        "title": "Situational AI Gym Buddy",
+        "detail": "Pick from three coaching personas and check in with real constraints like a tight shoulder, rough sleep, or 20 minutes on the clock. Free includes 3 cloud check-ins per day with one-tap exercise swaps and rescue adjustments, plus an instant on-device fallback whenever you are offline."
+      },
+      {
+        "title": "On-Device Vault & Rest Timer",
+        "detail": "Your logs, splits, PR history, and muscle-group volume stay locally on your iPhone with no signup required. Includes a Live Activity rest countdown on the Lock Screen and optional opt-in Apple HealthKit workout sync."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Target Platform",
+        "value": "iOS (Capacitor Native · Live Activities · Haptics)"
+      },
+      {
+        "label": "Data Architecture",
+        "value": "On-device vault · No account · Optional anonymized AI check-ins"
+      },
+      {
+        "label": "Free to Start",
+        "value": "Unlimited logging, plate calculator, 3 cloud AI check-ins/day & offline buddy"
+      },
+      {
+        "label": "Pro Upgrade",
+        "value": "$7.99/mo · $49.99/yr (7-day free trial) · or $99.99 lifetime"
+      },
+      {
+        "label": "Apple HealthKit",
+        "value": "Optional opt-in write for completed strength sessions"
+      }
+    ],
+    "tags": [
+      "iOS App",
+      "Adaptive Splits",
+      "Plate Calculator",
+      "AI Gym Buddy",
+      "Offline Vault"
+    ],
+    "ctaLabel": "Inquire About IronSpot",
+    "ctaTopic": "IronSpot",
+    "comparison": {
+      "heading": "Built for the gym floor, not a social feed.",
+      "subheading": "Local-first speed, built-in plate math, and situational workout pivots — without mandatory cloud accounts or $80+/yr-only lock-in (as of Dec 2026).",
+      "columns": [
+        "IronSpot",
+        "Strong",
+        "Hevy",
+        "Fitbod"
+      ],
+      "rows": [
+        {
+          "feature": "Account & Offline Gym Logging",
+          "values": [
+            "No account · On-device vault",
+            "Account required",
+            "Account & social feed",
+            "Account required"
+          ]
+        },
+        {
+          "feature": "Situational Swaps & 15m Rescue",
+          "values": [
+            "AI Buddy + offline engine",
+            "Manual edits only",
+            "Manual edits only",
+            "Cloud algorithm only"
+          ]
+        },
+        {
+          "feature": "Olympic Plate Calculator",
+          "values": [
+            "Free built-in",
+            "Pro tier only",
+            "Pro tier only",
+            "Built-in (paid)"
+          ]
+        },
+        {
+          "feature": "Pricing Model",
+          "values": [
+            "Free · $7.99/mo, $49.99/yr, or $99.99 lifetime",
+            "~$4.99/mo or ~$99.99 lifetime (as of Dec 2026)",
+            "~$2.99/mo or ~$74.99 lifetime (as of Dec 2026)",
+            "~$12.99/mo or ~$79.99/yr (as of Dec 2026)"
+          ]
+        }
+      ]
+    },
+    "legal": {
+      "effectiveDate": "December 29, 2026",
+      "bundleOrId": "com.hathcocklabs.ironspot",
+      "dataSummary": "Your workout logs, splits, PR history, and preferences stay locally on your device with no account required. Optional cloud AI check-ins authenticate with an anonymous Firebase token and send only anonymized training context (stripped of emails, phone numbers, and URLs) to Google Gemini 2.5 Flash via our Cloud Function, with automatic offline fallback. Optional Apple HealthKit writes completed workouts only if you grant permission. Zero ads or third-party analytics SDKs.",
+      "privacySections": [
+        {
+          "heading": "1. On-Device Workout Vault",
+          "paragraphs": [
+            "IronSpot (Bundle ID: com.hathcocklabs.ironspot) stores your workout logs, adaptive splits, PR history, body-part volume, and app preferences locally on your device.",
+            "No email address, password, or user account is required to log workouts or track progress. You can export or delete your local workout data directly from the app or by uninstalling IronSpot from your device."
+          ]
+        },
+        {
+          "heading": "2. Optional Cloud AI Coaching (IronSpot Buddy)",
+          "paragraphs": [
+            "When you send a situational check-in while online, IronSpot authenticates silently using an anonymous Firebase token (with no name or email attached) and sends only anonymized training context—such as exercise names, set counts, coaching persona, and a short workout note automatically stripped of email addresses, phone numbers, and URLs—to our Firebase Cloud Function powered by Google Gemini 2.5 Flash to generate a coaching reply and optional workout adjustment.",
+            "When your device is offline or when daily free cloud check-ins have been used, IronSpot Buddy runs locally on your device without making a network request."
+          ]
+        },
+        {
+          "heading": "3. Optional Apple HealthKit Integration",
+          "paragraphs": [
+            "If you explicitly grant permission in iOS Settings or inside IronSpot, the app writes completed strength training sessions to Apple Health.",
+            "IronSpot does not read unrelated health records, does not sell HealthKit data, and never sends HealthKit data to advertising networks or third-party AI services."
+          ]
+        },
+        {
+          "heading": "4. In-App Purchases (Apple StoreKit 2)",
+          "paragraphs": [
+            "Optional IronSpot Pro subscriptions ($7.99/month, $49.99/year with a 7-day free trial) and the Lifetime unlock ($99.99) are processed exclusively by Apple through StoreKit 2 under Apple's Privacy Policy. Hathcock Labs never receives your payment card or billing details.",
+            "IronSpot verifies signed StoreKit transaction receipts directly on-device and on our backend solely to unlock Pro coaching limits and confirm active entitlements."
+          ]
+        },
+        {
+          "heading": "5. No Ads or Third-Party Analytics SDKs",
+          "paragraphs": [
+            "IronSpot includes zero advertising SDKs, zero cross-app tracking frameworks, and zero third-party behavioral analytics or data brokers.",
+            "For privacy questions or data inquiries, contact support@hathcocklabs.io."
+          ]
+        }
+      ],
+      "termsSections": [
+        {
+          "heading": "1. Subscriptions & Apple Standard EULA",
+          "paragraphs": [
+            "Your use of IronSpot on iOS is governed by these Terms and Apple's Standard Licensed Application End User License Agreement (EULA), available at https://www.apple.com/legal/internet-services/itunes/dev/stdeula/.",
+            "Optional IronSpot Pro subscriptions ($7.99/month or $49.99/year with a 7-day free trial) and Lifetime purchases ($99.99) are billed through your Apple ID account. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing or trial period and can be managed or canceled anytime in iOS Settings → Apple Account → Subscriptions."
+          ]
+        },
+        {
+          "heading": "2. Health & Training Disclaimer",
+          "paragraphs": [
+            "IronSpot is an educational fitness tracking and workout planning tool, not a medical service, physical therapy program, or substitute for professional medical advice. Consult a qualified physician before beginning or modifying any strength training program.",
+            "Stop any exercise immediately if you experience sharp pain, dizziness, numbness, or suspected injury. You assume full responsibility for exercise selection, barbell loading, form, and training intensity."
+          ]
+        },
+        {
+          "heading": "3. Acceptable Use & AI Rate Limits",
+          "paragraphs": [
+            "Free accounts include up to 3 cloud AI Gym Buddy check-ins per day alongside unlimited on-device offline coaching. IronSpot Pro expands cloud AI check-ins subject to reasonable fair-use rate limits designed to prevent automated abuse.",
+            "You agree not to reverse-engineer, scrape, or send automated bulk traffic to IronSpot's Cloud Functions. IronSpot is provided 'as is' to the maximum extent permitted by law."
+          ]
+        }
+      ],
+      "supportIntro": "Need help with IronSpot on iOS, adaptive splits, Apple HealthKit permissions, StoreKit 2 purchase restoration, or JSON data backup? Reach out directly — support is handled by the Hathcock Labs engineering team.",
+      "supportEmail": "support@hathcocklabs.io",
+      "responseSla": "Within 1 business day",
+      "faqs": [
+        {
+          "question": "Does IronSpot work offline at a basement gym?",
+          "answer": "Yes. Workout logging, adaptive splits, PR tracking, the barbell plate calculator, rest timers, and the on-device Gym Buddy fallback all run locally on your iPhone with zero cell signal required."
+        },
+        {
+          "question": "How does the AI Gym Buddy work?",
+          "answer": "Choose one of three coaching personas and tap a quick scenario (such as Shoulder tight, Only 20 min, or Slept rough) or type a brief note. While online, IronSpot sends anonymized training context (stripped of emails, phone numbers, and URLs) to our Gemini 2.5 Flash Cloud Function and returns practical advice plus one-tap exercise swap or 15-minute Rescue actions. Offline, the built-in local engine handles swaps and cues immediately."
+        },
+        {
+          "question": "How do Free and Pro plans compare?",
+          "answer": "Free includes unlimited workout logging, adaptive splits, Epley e1RM and PR tracking, the Olympic plate calculator, rest timers, on-device offline coaching, and 3 cloud AI check-ins per day. IronSpot Pro ($7.99/mo, $49.99/yr with a 7-day free trial, or $99.99 lifetime) unlocks expanded cloud AI check-ins, 15-minute Rescue Mode, and full coaching controls."
+        },
+        {
+          "question": "How do I export or delete my workout data?",
+          "answer": "Because your workout vault lives directly on your iPhone, you can export a backup or reset all stored workout data inside IronSpot Settings at any time, or remove all local data by uninstalling the app."
+        }
+      ]
+    }
+  },
+  {
     "id": "local-ai-kits",
     "slug": "local-ai-kits",
-    "order": 3,
+    "order": 4,
     "name": "Local AI Homelab Kits",
     "tagline": "Verified hardware blueprints, VRAM math, and zero-trust stacks for private on-premise LLMs.",
     "category": "Infrastructure & Blueprints",
