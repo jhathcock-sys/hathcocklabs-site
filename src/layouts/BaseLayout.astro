@@ -2,9 +2,11 @@
 import { ClientRouter } from 'astro:transitions';
 import { withTrailingSlash } from '../lib/paths';
 import {
+  FOUNDER_ID,
   ORGANIZATION_DESCRIPTION,
   ORGANIZATION_SAME_AS,
   PAGE_SEO,
+  personSchema,
 } from '../lib/seo';
 import '../styles/tokens.css';
 
@@ -48,14 +50,12 @@ const orgSchema: Record<string, unknown> = {
     addressCountry: 'US',
   },
   founder: {
-    '@type': 'Person',
-    name: 'James Hathcock',
-    jobTitle: 'Founder & Principal Systems Engineer',
+    '@id': FOUNDER_ID,
   },
 };
 
 const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const allSchemas = [orgSchema, ...extraSchemas];
+const allSchemas = [orgSchema, personSchema(), ...extraSchemas];
 ---
 
 <!doctype html>

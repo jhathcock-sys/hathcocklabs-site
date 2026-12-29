@@ -5,12 +5,17 @@ export const SITE_URL = 'https://hathcocklabs.io';
 export const ORGANIZATION_DESCRIPTION =
   'Independent software studio and AI lab in Dover, Delaware, shipping local-first iOS apps, Local AI Homelab Kits, and selective on-premise consulting.';
 
+export const FOUNDER_YOUTUBE = 'https://www.youtube.com/@racktelemetry';
+export const FOUNDER_GITHUB = 'https://github.com/jhathcock-sys';
+export const FOUNDER_ID = `${SITE_URL}/#james-hathcock`;
+export const FOUNDER_URL = `${SITE_URL}/#founder`;
+
 export const ORGANIZATION_SAME_AS = [
   'https://apps.apple.com/us/app/sonoprep-rvt-spi/id6842083353',
   'https://apps.apple.com/us/app/familysplit-bills-chores/id6842083626',
   'https://hathcocklabs.gumroad.com',
-  'https://www.youtube.com/@racktelemetry',
-  'https://github.com/jhathcock-sys',
+  FOUNDER_YOUTUBE,
+  FOUNDER_GITHUB,
 ] as const;
 
 export const IAP_DISCLOSURE = 'Free to download, with optional in-app purchases';
@@ -124,6 +129,18 @@ export function organizationRef(): Record<string, unknown> {
     '@type': 'Organization',
     name: 'Hathcock Labs',
     url: `${SITE_URL}/`,
+  };
+}
+
+export function personSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: 'James Hathcock',
+    jobTitle: 'Founder',
+    url: FOUNDER_URL,
+    sameAs: [FOUNDER_YOUTUBE, FOUNDER_GITHUB],
   };
 }
 
