@@ -1,179 +1,162 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
-import StackDiagram from './StackDiagram.astro';
-import { withSiteUtm } from '../lib/utm';
-import { IAP_DISCLOSURE, IAP_PILL } from '../lib/seo';
+import { IAP_DISCLOSURE } from '../lib/seo';
 
 const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
 
-const lanes = [
-  { href: '#ios-apps', label: 'iOS Apps', detail: 'SonoPrep · FamilySplit · IronSpot' },
-  { href: '/apps/local-ai-kits/', label: 'Local AI Kits', detail: 'VRAM math & blueprints' },
-  { href: '/consulting/', label: 'Consulting', detail: 'Private on-prem AI' },
-];
-
-const exploreLabels: Record<string, string> = {
-  sonoprep: 'SonoPrep',
-  familysplit: 'FamilySplit',
-  ironspot: 'IronSpot',
-  'local-ai-kits': 'Local AI Kits',
-};
+const isHardwareKit = (slug: string) => slug === 'local-ai-kits';
 ---
 
-<section id="products" class="section-shell">
+<section id="products" class="section-shell" aria-labelledby="products-heading">
   <div class="section-container">
-    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-      <div>
-        <div class="section-kicker">01 / Studio Products</div>
-        <h2 class="font-head text-[clamp(1.85rem,3.6vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
+    <div class="mb-10 flex flex-col justify-between gap-5 lg:mb-12 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <div class="section-kicker">02 / Shipped Systems</div>
+        <h2
+          id="products-heading"
+          class="font-head text-[clamp(1.9rem,3.8vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--fg)]"
+        >
           Built in-house. Shipped to last.
         </h2>
       </div>
-      <p class="measure max-w-md text-base leading-relaxed text-[var(--fg-muted)]">
-        Every tool we release is engineered around local-first performance, clean math, and zero unnecessary cloud dependency.
-      </p>
+      <div class="max-w-md">
+        <p class="mb-2 font-mono text-label uppercase tracking-wider text-[var(--copper)]">
+          3 Native iOS Apps · 1 Hardware Blueprint Kit
+        </p>
+        <p class="measure text-base leading-relaxed text-[var(--fg-muted)]">
+          Real commercial software and verified local-AI hardware blueprints — proof we ship production systems, not slide-deck prototypes.
+        </p>
+      </div>
     </div>
-
-    <nav class="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Studio audiences">
-      {lanes.map((lane) => (
-        <a
-          href={lane.href}
-          class="surface-card flex min-h-11 items-center justify-between gap-3 px-4 py-3 no-underline"
-        >
-          <span>
-            <span class="block font-head text-base font-semibold text-[var(--fg)]">{lane.label}</span>
-            <span class="block font-mono text-label text-[var(--fg-muted)]">{lane.detail}</span>
-          </span>
-          <Icon name="arrow-right" size={16} class="shrink-0 text-[var(--copper)]" />
-        </a>
-      ))}
-    </nav>
 
     <div
       id="ios-apps"
-      class:list={[
-        'grid grid-cols-1 items-stretch gap-6',
-        apps.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3',
-      ]}
+      class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2"
     >
       {apps.map(({ data }) => {
         const detailHref = `/apps/${data.slug}/`;
-        const exploreLabel = exploreLabels[data.slug] ?? data.name;
+        const isKit = isHardwareKit(data.slug);
+        const topTags = data.tags.slice(0, 3);
+        const statusTone =
+          data.status.toLowerCase().includes('coming')
+            ? 'border-[var(--border)] text-[var(--fg-muted)]'
+            : 'border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]';
 
         return (
-        <article
-          data-reveal
-          class="surface-card group flex h-full flex-col overflow-hidden p-6"
-        >
-          <div class="mb-4 flex flex-wrap items-center gap-2.5">
-            <span class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">
-              {data.category}
-            </span>
-            <span class="text-[var(--fg-muted)]" aria-hidden="true">·</span>
-            <span class="font-mono text-label text-[var(--fg-muted)]">{data.platform}</span>
-            <span class="ml-auto rounded-full border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-label text-[var(--fg-muted)]">
-              {data.status}
-            </span>
-          </div>
-
-          <a href={detailHref} class="card-title-link mb-3">
-            {data.appIcon && (
-              <img
-                src={data.appIcon}
-                alt=""
-                width="36"
-                height="36"
-                class="h-9 w-9 shrink-0 rounded-lg border border-[var(--border)] object-cover"
-              />
-            )}
-            <h3
-              class="font-head text-2xl font-bold tracking-[-0.02em] text-[var(--fg)]"
-              transition:name={`app-title-${data.slug}`}
-            >
-              {data.name}
-            </h3>
-          </a>
-
-          <p class="mb-5 text-base leading-relaxed text-[var(--fg-muted)]">
-            {data.tagline}
-          </p>
-
-          <a
-            href={detailHref}
-            class:list={[
-              'card-preview-link mb-5',
-              data.slug === 'local-ai-kits' ? '' : 'border border-[var(--border)]',
-            ]}
-            aria-label={data.slug === 'local-ai-kits' ? null : `View ${data.name} details`}
-            transition:name={`app-hero-${data.slug}`}
+          <article
+            data-reveal
+            class="spotlight-card group flex h-full flex-col overflow-hidden p-5 sm:p-6"
           >
-            {data.slug === 'local-ai-kits' && (
-              <span class="sr-only">View {data.name} details</span>
-            )}
-            <span aria-hidden="true">
-              {data.slug === 'local-ai-kits' ? (
-                <StackDiagram size="card" decorative labelledBy={`card-stack-${data.slug}`} />
-              ) : (
-                <img
-                  src={data.heroImage}
-                  srcset={`${data.heroImage.replace('.webp', '-720.webp')} 720w, ${data.heroImage.replace('.webp', '-1080.webp')} 1080w, ${data.heroImage} 1920w`}
-                  sizes="(min-width: 1024px) 340px, calc(100vw - 4.5rem)"
-                  alt=""
-                  width="1920"
-                  height="823"
-                  loading={data.featured ? 'eager' : 'lazy'}
-                  decoding="async"
-                  class="aspect-[16/9] w-full object-cover object-left"
-                />
-              )}
-            </span>
-          </a>
-
-          <div class="mb-6 flex flex-wrap gap-1.5">
-            {data.tags.map((tag) => (
-              <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2 py-1 font-mono text-label text-[var(--fg-muted)]">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div class="mt-auto flex min-h-[5.75rem] flex-col justify-end gap-4 border-t border-[var(--border)] pt-4">
-            {data.isAppStoreProduct && (
-              <div class="flex flex-col gap-1">
-                <span class="w-fit rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2.5 py-1 font-mono text-label text-[var(--copper)]">
-                  {IAP_PILL}
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <a href={detailHref} class="card-title-link min-w-0 flex-1">
+                {data.appIcon ? (
+                  <img
+                    src={data.appIcon}
+                    alt=""
+                    width="40"
+                    height="40"
+                    class="h-10 w-10 shrink-0 rounded-[0.65rem] border border-[var(--border)] object-cover"
+                  />
+                ) : (
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.65rem] border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
+                    <Icon name="server" size={18} />
+                  </span>
+                )}
+                <span class="min-w-0">
+                  <h3
+                    class="truncate font-head text-xl font-bold tracking-[-0.02em] text-[var(--fg)] sm:text-[1.35rem]"
+                    transition:name={`app-title-${data.slug}`}
+                  >
+                    {data.name}
+                  </h3>
+                  <span class="block truncate font-mono text-label text-[var(--fg-muted)]">
+                    {data.platform}
+                  </span>
                 </span>
-                <p class="font-mono text-label leading-snug text-[var(--fg-muted)]">
+              </a>
+
+              <span
+                class:list={[
+                  'shrink-0 whitespace-nowrap rounded-full border bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-[0.72rem] leading-none',
+                  statusTone,
+                ]}
+              >
+                {data.status}
+              </span>
+            </div>
+
+            <a
+              href={detailHref}
+              class="card-preview-link mb-5 block overflow-hidden rounded-lg border border-[var(--border)] bg-[#0c0d10]"
+              aria-label={`Inspect ${data.name}`}
+              transition:name={`app-hero-${data.slug}`}
+            >
+              {isKit ? (
+                <div class="relative aspect-[21/9] w-full overflow-hidden bg-[#101113]">
+                  <img
+                    src="/images/apps/local-ai-kits.webp"
+                    alt="Matte-black anodized local AI compute monolith with copper side intake grille and amber status LED"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-center"
+                  />
+                </div>
+              ) : (
+                <div class="relative aspect-[21/9] w-full overflow-hidden bg-[#0c0d10]">
+                  <img
+                    src={data.heroImage}
+                    srcset={`${data.heroImage.replace('.webp', '-720.webp')} 720w, ${data.heroImage.replace('.webp', '-1080.webp')} 1080w, ${data.heroImage} 1920w`}
+                    sizes="(min-width: 1024px) 520px, calc(100vw - 4rem)"
+                    alt={data.heroAlt}
+                    width="1920"
+                    height="823"
+                    loading={data.featured ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="h-full w-full object-contain object-center"
+                  />
+                </div>
+              )}
+            </a>
+
+            <p class="mb-4 line-clamp-2 text-base leading-relaxed text-[var(--fg-muted)]">
+              {data.tagline}
+            </p>
+
+            <div class="mb-5 flex flex-wrap gap-1.5">
+              {topTags.map((tag) => (
+                <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-1 font-mono text-[0.75rem] text-[var(--fg-muted)]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div class="mt-auto border-t border-[var(--border)] pt-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <a href={detailHref} class="btn-primary">
+                  Inspect System
+                  <Icon name="arrow-right" size={16} />
+                </a>
+
+                <div class="flex items-center gap-4 font-mono text-label text-[var(--fg-muted)]">
+                  <a href={`/apps/${data.slug}/privacy/`} class="hit-target no-underline hover:text-[var(--copper)]">
+                    Privacy
+                  </a>
+                  <a href={`/apps/${data.slug}/support/`} class="hit-target no-underline hover:text-[var(--copper)]">
+                    Support
+                  </a>
+                </div>
+              </div>
+
+              {data.isAppStoreProduct && (
+                <p class="mt-3 font-mono text-[0.72rem] leading-snug text-[var(--fg-muted)]">
                   {IAP_DISCLOSURE}
                 </p>
-              </div>
-            )}
-            <div class="flex flex-wrap items-center gap-3">
-              <a href={detailHref} class="btn-primary">
-                Explore {exploreLabel}
-                <Icon name="arrow-right" size={16} />
-              </a>
-              {data.liveUrl && (
-                <a
-                  href={data.slug === 'local-ai-kits' ? withSiteUtm(data.liveUrl, 'local-ai-kits') : data.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track-event={data.isAppStoreProduct ? 'app_store_click' : 'gumroad_click'}
-                  class="btn-ghost"
-                >
-                  {data.liveLabel ?? 'Open Live App'}
-                  <Icon name="arrow-up-right" size={16} />
-                </a>
               )}
             </div>
-
-            <div class="flex items-center gap-4 font-mono text-label text-[var(--fg-muted)]">
-              <a href={`/apps/${data.slug}/privacy/`} class="hit-target no-underline hover:text-[var(--copper)]">Privacy</a>
-              <a href={`/apps/${data.slug}/support/`} class="hit-target no-underline hover:text-[var(--copper)]">Support</a>
-            </div>
-          </div>
-        </article>
+          </article>
         );
       })}
     </div>

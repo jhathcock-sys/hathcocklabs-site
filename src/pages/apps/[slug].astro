@@ -219,7 +219,15 @@ const crumbs = breadcrumbSchema([
           transition:name={`app-hero-${app.slug}`}
         >
           {app.slug === 'local-ai-kits' ? (
-            <StackDiagram size="detail" labelledBy="detail-stack-title" />
+            <img
+              src="/images/apps/local-ai-kits.webp"
+              alt={app.heroAlt}
+              width="1600"
+              height="900"
+              loading="eager"
+              decoding="async"
+              class="aspect-video w-full object-cover object-center"
+            />
           ) : (
             <img
               src={app.heroImage}
@@ -250,6 +258,12 @@ const crumbs = breadcrumbSchema([
               {app.summary}
             </p>
 
+            {app.slug === 'local-ai-kits' && (
+              <div class="mb-8">
+                <StackDiagram size="detail" labelledBy="detail-stack-title" />
+              </div>
+            )}
+
             <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border)] pt-4 font-mono text-label">
               <a href={`/apps/${app.slug}/privacy/`} class="hit-target text-[var(--fg-muted)] no-underline hover:text-[var(--copper)]">
                 Privacy Policy →
@@ -261,7 +275,7 @@ const crumbs = breadcrumbSchema([
           </div>
 
           <div class="lg:col-span-5">
-            <ProductPreview type={app.previewType} size="detail" />
+            <ProductPreview type={app.previewType} size="detail" hideImage={app.slug === 'local-ai-kits'} />
 
             <div class="mt-5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-5">
               <div class="mb-3 font-mono text-label uppercase tracking-widest text-[var(--copper)]">

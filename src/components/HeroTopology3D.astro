@@ -1,0 +1,524 @@
+---
+import { topologyNodes } from '../lib/engineering';
+
+const initialNode = topologyNodes[0];
+const presets = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'silicon', label: 'Silicon' },
+  { id: 'airgap', label: 'Air-Gap' },
+  { id: 'edge', label: 'Edge' },
+] as const;
+
+const serializedNodes = JSON.stringify(topologyNodes);
+---
+
+<div class="topo-stage" data-hero-topology data-webgl-state="init">
+  <div class="topo-canvas-wrap">
+    <div class="topo-viewport" data-topo-viewport>
+    <div class="topo-hud-top" aria-hidden="true">
+      <span class="topo-hud-tag">SYS-01 // TOPOLOGY</span>
+      <span class="topo-hud-status">
+        <span class="topo-status-dot"></span>
+        <span data-topo-status>0 B DEFAULT EGRESS</span>
+      </span>
+    </div>
+
+    <div class="topo-fallback" data-topo-fallback>
+      <svg
+        class="topo-fallback-svg"
+        viewBox="0 0 800 520"
+        role="img"
+        aria-labelledby="topo-fallback-title topo-fallback-desc"
+      >
+        <title id="topo-fallback-title">Silicon-to-Edge Compute Topology</title>
+        <desc id="topo-fallback-desc">
+          Isometric architectural schematic showing Sovereign Local Silicon connected through a 3-Zone Air-Gap Bus to a Cloudflare Edge Ring and Native Field Hardware Endpoints.
+        </desc>
+        <rect width="800" height="520" fill="var(--bg)" />
+        <g stroke="var(--border)" stroke-width="1">
+          <line x1="120" y1="360" x2="680" y2="360" />
+          <line x1="200" y1="220" x2="600" y2="220" />
+          <line x1="400" y1="120" x2="400" y2="440" />
+        </g>
+        <!-- Optical paths -->
+        <path d="M210 278 Q305 188 375 245" fill="none" stroke="var(--copper)" stroke-width="2.5" stroke-opacity="0.8" />
+        <path d="M425 245 Q515 175 588 232" fill="none" stroke="var(--emerald)" stroke-width="2.5" stroke-opacity="0.8" />
+        <path d="M590 275 Q560 345 500 370" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="5 5" stroke-opacity="0.7" />
+        <!-- Silicon Core -->
+        <g fill="var(--surface)" stroke="var(--copper)" stroke-width="1.5">
+          <polygon points="118,266 194,232 270,266 194,300" />
+          <polygon points="118,266 118,298 194,332 194,300" fill="var(--surface-2)" />
+          <polygon points="270,266 270,298 194,332 194,300" fill="var(--surface-recess)" />
+        </g>
+        <text x="194" y="352" fill="var(--fg)" font-size="11" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01 SILICON CORE</text>
+        <!-- Air-Gap Bus -->
+        <g fill="var(--surface)" stroke="var(--emerald)" stroke-width="1.6">
+          <polygon points="344,236 400,210 456,236 400,262" />
+          <polygon points="344,236 344,274 400,300 400,262" fill="var(--surface-2)" />
+          <polygon points="456,236 456,274 400,300 400,262" fill="var(--surface-recess)" />
+        </g>
+        <text x="400" y="320" fill="var(--emerald)" font-size="11" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">02 3-ZONE AIR-GAP</text>
+        <!-- Edge Ring -->
+        <g fill="var(--surface)" stroke="var(--copper)" stroke-width="1.5">
+          <ellipse cx="604" cy="252" rx="74" ry="34" fill="none" stroke-dasharray="6 4" />
+          <rect x="572" y="210" width="12" height="44" rx="2" />
+          <rect x="598" y="202" width="12" height="48" rx="2" />
+          <rect x="624" y="210" width="12" height="44" rx="2" />
+        </g>
+        <text x="604" y="310" fill="var(--fg)" font-size="11" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">03 EDGE RING</text>
+        <!-- Field Endpoints -->
+        <g fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4">
+          <rect x="444" y="348" width="38" height="62" rx="6" />
+          <rect x="494" y="370" width="44" height="36" rx="4" stroke="var(--copper)" />
+        </g>
+        <text x="492" y="432" fill="var(--fg-muted)" font-size="11" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">04 FIELD &amp; HARDWARE</text>
+      </svg>
+    </div>
+
+    <canvas
+      class="topo-canvas"
+      data-topo-canvas
+      role="img"
+      aria-label="Interactive 3D Silicon-to-Edge Compute Topology stage showing Sovereign Silicon Core, 3-Zone Air-Gap Bus, Cloudflare Edge Ring, and Native Field Hardware Endpoints. Drag to orbit or select a hardware assembly."
+    ></canvas>
+  </div>
+
+  <div class="topo-dock" role="toolbar" aria-label="Topology camera and pulse controls">
+    <div class="topo-presets" role="group" aria-label="Camera presets">
+      {presets.map((preset) => (
+        <button
+          type="button"
+          class:list={['topo-preset-btn', preset.id === 'overview' && 'is-active']}
+          data-topo-preset={preset.id}
+          aria-pressed={preset.id === 'overview' ? 'true' : 'false'}
+        >
+          {preset.label}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="topo-pulse-btn btn-tactile" data-topo-pulse>
+      <span class="topo-pulse-dot" aria-hidden="true"></span>
+      Pulse Trace
+    </button>
+  </div>
+  </div>
+
+  <div class="topo-telemetry" aria-live="polite">
+    <div class="topo-telemetry-head">
+      <span class="topo-node-code" data-topo-node-code>{initialNode.code}</span>
+      <div class="topo-node-titles">
+        <p class="topo-node-label" data-topo-node-label>{initialNode.label}</p>
+        <p class="topo-node-subtitle" data-topo-node-subtitle>{initialNode.subtitle}</p>
+      </div>
+    </div>
+
+    <dl class="topo-telemetry-grid">
+      <div class="topo-spec">
+        <dt>Egress Policy</dt>
+        <dd class="tabular-nums" data-topo-egress>{initialNode.egressPolicy}</dd>
+      </div>
+      <div class="topo-spec">
+        <dt>Measured Latency</dt>
+        <dd class="tabular-nums" data-topo-latency>{initialNode.latencySpec}</dd>
+      </div>
+      <div class="topo-spec">
+        <dt>Verification Gate</dt>
+        <dd class="tabular-nums" data-topo-verification>{initialNode.verificationSpec}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <script is:inline type="application/json" data-topo-nodes set:html={serializedNodes} />
+</div>
+
+<script>
+  import '../scripts/three/hero-topology-scene';
+</script>
+
+<style>
+  .topo-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .topo-canvas-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .topo-viewport {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 640px) {
+    .topo-viewport {
+      height: 430px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .topo-viewport {
+      height: 520px;
+    }
+  }
+
+  .topo-hud-top {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.85rem;
+    right: 0.85rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .topo-hud-tag,
+  .topo-hud-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-family-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .topo-hud-status {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 440px) {
+    .topo-hud-tag {
+      display: none;
+    }
+
+    .topo-hud-top {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .topo-hud-top {
+      top: 0.85rem;
+      left: 1rem;
+      right: 1rem;
+    }
+
+    .topo-hud-tag,
+    .topo-hud-status {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  .topo-hud-tag {
+    color: var(--fg-muted);
+  }
+
+  .topo-hud-status {
+    color: var(--emerald);
+  }
+
+  .topo-status-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background: var(--emerald);
+  }
+
+  .topo-fallback,
+  .topo-fallback-svg,
+  .topo-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .topo-fallback {
+    z-index: 1;
+  }
+
+  .topo-canvas {
+    z-index: 2;
+    cursor: grab;
+    touch-action: pan-y;
+    opacity: 0;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .topo-stage[data-webgl-state='live'] .topo-canvas {
+    opacity: 1;
+  }
+
+  .topo-stage[data-webgl-state='live'] .topo-fallback {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .topo-stage[data-webgl-state='fallback'] .topo-canvas {
+    display: none;
+  }
+
+  @media (pointer: fine) {
+    .topo-canvas {
+      touch-action: none;
+    }
+  }
+
+  .topo-dock {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.35rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: color-mix(in oklab, var(--surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  @media (min-width: 640px) {
+    .topo-dock {
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      flex-wrap: nowrap;
+      background: color-mix(in oklab, var(--surface) 78%, transparent);
+    }
+  }
+
+  .topo-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  @media (max-width: 639px) {
+    .topo-presets {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .topo-preset-btn {
+      padding-inline: 0.3rem;
+      text-align: center;
+    }
+
+    .topo-pulse-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .topo-preset-btn {
+    min-height: 2.75rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg-muted);
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition:
+      color var(--duration-micro) var(--ease-out),
+      background var(--duration-micro) var(--ease-out),
+      border-color var(--duration-micro) var(--ease-out);
+  }
+
+  @media (min-width: 1024px) {
+    .topo-preset-btn {
+      min-height: 2.25rem;
+      padding: 0.3rem 0.75rem;
+    }
+  }
+
+  .topo-preset-btn:hover {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--fg) 6%, transparent);
+  }
+
+  .topo-preset-btn.is-active {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--copper) 18%, var(--surface-2));
+    border-color: var(--border-copper);
+  }
+
+  .topo-pulse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-copper);
+    border-radius: var(--radius-sm);
+    background: var(--copper);
+    color: var(--btn-primary-fg);
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  @media (min-width: 1024px) {
+    .topo-pulse-btn {
+      min-height: 2.25rem;
+      padding: 0.35rem 0.85rem;
+    }
+  }
+
+  .topo-pulse-btn:hover {
+    background: var(--copper-bright);
+  }
+
+  .topo-pulse-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .topo-telemetry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  @media (min-width: 768px) {
+    .topo-telemetry {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.6fr);
+      align-items: center;
+      gap: 1.25rem;
+    }
+  }
+
+  .topo-telemetry-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .topo-node-code {
+    flex-shrink: 0;
+    padding: 0.2rem 0.45rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-copper);
+    background: var(--copper-glow);
+    color: var(--copper);
+    font-family: var(--font-family-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .topo-node-titles {
+    min-width: 0;
+  }
+
+  .topo-node-label {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--font-family-head);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .topo-node-subtitle {
+    margin: 0.15rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .topo-telemetry-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.6rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.65rem;
+  }
+
+  @media (min-width: 540px) {
+    .topo-telemetry-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 768px) {
+    .topo-telemetry-grid {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+      padding-top: 0;
+      padding-left: 1.1rem;
+    }
+  }
+
+  .topo-spec {
+    min-width: 0;
+  }
+
+  .topo-spec dt {
+    margin: 0;
+    color: var(--fg-muted);
+    font-family: var(--font-family-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .topo-spec dd {
+    margin: 0.18rem 0 0;
+    color: var(--fg);
+    font-family: var(--font-family-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topo-canvas,
+    .topo-preset-btn {
+      transition: none;
+    }
+  }
+</style>

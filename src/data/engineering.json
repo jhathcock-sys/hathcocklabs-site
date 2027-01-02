@@ -1,0 +1,308 @@
+{
+  "headlineProofStrip": [
+    {
+      "id": "edge-cold-start",
+      "metric": "<10 ms",
+      "measured": "6 ms",
+      "label": "Edge Worker Startup",
+      "detail": "Cloudflare Workers V8 isolate startup with zero idle container spin-up."
+    },
+    {
+      "id": "edge-sql-read",
+      "metric": "0.24 ms",
+      "measured": "0.24 ms",
+      "label": "Edge SQLite Read",
+      "detail": "Measured production query latency on Cloudflare D1 edge SQL."
+    },
+    {
+      "id": "local-inference",
+      "metric": "61.6 tok/s",
+      "measured": "61.6 tok/s",
+      "label": "Local 14B Inference",
+      "detail": "Discrete 20 GB VRAM local GPU throughput at Q4_K_M with zero cloud egress."
+    },
+    {
+      "id": "automated-tests",
+      "metric": "430+",
+      "measured": "437",
+      "label": "Deterministic Tests",
+      "detail": "Unit, domain-math, SQLite edge-worker, and Playwright E2E gates across four shipped systems."
+    },
+    {
+      "id": "egress-posture",
+      "metric": "0 B",
+      "measured": "0 B",
+      "label": "Default Cloud Egress",
+      "detail": "On-device vaults and private LAN or WireGuard inference with zero public inbound ports."
+    }
+  ],
+  "topologyNodes": [
+    {
+      "id": "overview",
+      "code": "SYS-00",
+      "label": "Full Compute Topology",
+      "subtitle": "Silicon-to-Edge Sovereign Architecture",
+      "egressPolicy": "0 B Default · Explicit Gates",
+      "latencySpec": "0.24 ms–6 ms Edge",
+      "throughputSpec": "61.6 tok/s Local 14B",
+      "verificationSpec": "437 Automated Tests",
+      "details": "End-to-end architecture pairing private local silicon, deterministic 3-zone air-gap staging, sub-10 ms edge isolates, and native hardware endpoints under strict source ownership."
+    },
+    {
+      "id": "silicon",
+      "code": "NODE-01",
+      "label": "Sovereign Local Silicon",
+      "subtitle": "Unified-Memory & Discrete GPU Inference",
+      "egressPolicy": "0 B Cloud Egress (LAN Only)",
+      "latencySpec": "Local LAN / WireGuard Mesh",
+      "throughputSpec": "61.6 tok/s (14B Q4_K_M)",
+      "verificationSpec": "VRAM & KV-Cache Verified",
+      "details": "Apple Silicon unified memory fabrics (400 GB/s class) and 20 GB discrete GPU nodes run quantized 14B–70B local weights, 1024-dim embeddings, and SQLite FTS5/BM25 lexical search with zero per-token API spend."
+    },
+    {
+      "id": "airgap",
+      "code": "ZONE-02",
+      "label": "3-Zone Deterministic Air-Gap",
+      "subtitle": "Schema-Locked Routing & Human Approval",
+      "egressPolicy": "Staged · Zero Auto-Publish",
+      "latencySpec": "4 KiB Clamp · 260 Max Tokens",
+      "throughputSpec": "Strict JSON Allowlists",
+      "verificationSpec": "Deterministic PII Scrub",
+      "details": "Unreviewed AI drafts never mutate production records. Zone 1 public edge stays isolated from Zone 2 AI staging queues until Zone 3 authenticated human approval promotes validated payloads."
+    },
+    {
+      "id": "edge",
+      "code": "EDGE-03",
+      "label": "Cloudflare Edge Runtime",
+      "subtitle": "Workers, D1 SQL, R2 & Durable Objects",
+      "egressPolicy": "Strict CSP · TLS 1.3 · HSTS",
+      "latencySpec": "6 ms Startup · 0.24 ms Read",
+      "throughputSpec": "Atomic SQLite Rate Limits",
+      "verificationSpec": "HMAC 15-min Signed URLs",
+      "details": "V8 edge isolates back production APIs with D1 SQLite reads, private R2 object storage via 15-minute HMAC-SHA256 signed URLs, batched Queues with 3x retry, and SQLite Durable Object transaction sync."
+    },
+    {
+      "id": "field",
+      "code": "TERM-04",
+      "label": "Native iOS & Hardware Endpoints",
+      "subtitle": "On-Device Vaults, DSP & Physical Bridges",
+      "egressPolicy": "Local-First · Offline Resilient",
+      "latencySpec": "<35 ms HID Barcode Wedge",
+      "throughputSpec": "VisionKit OCR · Web Audio DSP",
+      "verificationSpec": "StoreKit 2 x5c Verified",
+      "details": "Capacitor 8 native mobile apps, local-first vaults, on-device TF-IDF search, BLE/NFC NDEF field integrations, and parametric OpenSCAD enclosures keep operating cleanly offline."
+    }
+  ],
+  "explodedLayers": [
+    {
+      "index": 1,
+      "id": "layer-silicon",
+      "label": "01 / Sovereign Silicon & Physical Edge",
+      "shortLabel": "Silicon",
+      "summary": "Private compute nodes sized to real VRAM and thermal envelopes — zero public inbound ports, quiet 24/7 operation, and custom physical enclosures.",
+      "mechanics": [
+        "Apple Silicon unified-memory appliances (400 GB/s class) for quiet 24/7 quantized inference",
+        "Discrete GPU compute nodes (20 GB VRAM class, 61.6 tok/s at 14B Q4_K_M) for batch and model workloads",
+        "Embedded ARM edge hubs providing HA split-DNS over TLS and 1024-dim local embeddings",
+        "Private WireGuard / Tailscale overlay mesh with zero exposed WAN ports",
+        "Parametric OpenSCAD 3D-printed enclosures for custom field nodes and sensor housings"
+      ],
+      "specs": [
+        { "label": "Throughput", "value": "61.6 tok/s (14B)" },
+        { "label": "Egress", "value": "0 B Default" },
+        { "label": "Exposure", "value": "0 WAN Ports" }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "layer-routing",
+      "label": "02 / Deterministic Routing & Schema Guardrails",
+      "shortLabel": "Guardrails",
+      "summary": "Every inference hop is bounded by strict JSON schemas, token ceilings, regex PII scrubbing, and automatic offline fallback.",
+      "mechanics": [
+        "Hybrid retrieval combining 1024-dim local embeddings with SQLite FTS5/BM25 lexical search",
+        "On-device TF-IDF corpus engine for 100% offline domain Q&A with zero network dependency",
+        "Strict responseSchema JSON validation and allowlisted action enums on every model output",
+        "4 KiB request payload clamps, 260 max output token budgets, and deterministic PII stripping",
+        "Automatic fallback to on-device deterministic logic whenever offline or quota-constrained"
+      ],
+      "specs": [
+        { "label": "Input Clamp", "value": "4 KiB Max" },
+        { "label": "Output Cap", "value": "260 Tokens" },
+        { "label": "Retrieval", "value": "1024d + FTS5" }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "layer-airgap",
+      "label": "03 / 3-Zone Air-Gap & Human-in-the-Loop Gate",
+      "shortLabel": "Air-Gap",
+      "summary": "Hard trust boundaries separate public traffic, automated AI drafts, and production state so models never write directly to live records.",
+      "mechanics": [
+        "Zone 1 Public Edge serves static assets and unauthenticated reads with strict security headers",
+        "Zone 2 AI Staging Queue isolates generated drafts, extractions, and alerts for structured review",
+        "Zone 3 Authenticated Approval Gate requires human sign-off via WebCrypto PBKDF2-SHA256 before publish",
+        "Immutable UTC event history and SHA-256 integrity manifests for audit-grade traceability",
+        "Public-vs-private content firewall preventing internal context or secrets from leaking outward"
+      ],
+      "specs": [
+        { "label": "Boundaries", "value": "3 Isolated Zones" },
+        { "label": "Auth KDF", "value": "PBKDF2 100k" },
+        { "label": "Write Rule", "value": "Human-Gated" }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "layer-edge",
+      "label": "04 / Edge-Native & Local-First Delivery",
+      "shortLabel": "Edge",
+      "summary": "Production web, API, and mobile clients run close to users with sub-10 ms startup, atomic edge state, and native hardware integration.",
+      "mechanics": [
+        "Cloudflare Workers V8 isolates with 6 ms measured startup and 0.24 ms D1 edge SQLite reads",
+        "SQLite-backed Durable Objects for atomic reserve and auto-refund rate limiting",
+        "Private R2 object storage protected by HMAC-SHA256 time-limited signed URLs (15-min TTL)",
+        "Cloudflare Queues (3x retry) and edge Cron triggers for resilient asynchronous workflows",
+        "Capacitor 8 native iOS apps with VisionKit OCR, StoreKit 2, HealthKit, Haptics, and <35 ms HID bridges"
+      ],
+      "specs": [
+        { "label": "Startup", "value": "6 ms Measured" },
+        { "label": "SQL Read", "value": "0.24 ms D1" },
+        { "label": "Signed URL", "value": "15-min HMAC" }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "layer-verification",
+      "label": "05 / Automated Verification & Zero-Leak CI",
+      "shortLabel": "Zero-Leak",
+      "summary": "Every release clears deterministic test suites, cryptographic checks, strict CSP rules, and automated secret/artifact leak scanning.",
+      "mechanics": [
+        "437 automated tests across unit, BigInt financial-math, edge SQLite worker, and Playwright E2E suites",
+        "StoreKit 2 x5c certificate-chain validation and WebCrypto JWKS verification on production APIs",
+        "Strict CSP (script-src 'self', font-src 'self', frame-ancestors 'none') and 1-year HSTS preload",
+        "Automated secret, binary, and bundle-size gates keeping core application chunks lean and inspectable",
+        "Clean full-source ownership handoff with reproducible builds and operator runbooks"
+      ],
+      "specs": [
+        { "label": "Test Suite", "value": "437 Passing" },
+        { "label": "CSP Policy", "value": "script-src 'self'" },
+        { "label": "Lock-In", "value": "Zero Vendor" }
+      ]
+    }
+  ],
+  "engineeringStandards": [
+    {
+      "id": "local-first-hybrid-ai",
+      "code": "STD-01",
+      "title": "Local-First & Hybrid AI",
+      "summary": "Keep sensitive data on private silicon or inside on-device vaults. Route to external APIs only behind PII scrubbers, strict JSON schemas, and bounded token budgets.",
+      "proofPoints": [
+        "On-device TF-IDF & VisionKit OCR (zero network calls)",
+        "1024-dim local embeddings + SQLite FTS5/BM25",
+        "4 KiB payload clamp & 260 max output tokens",
+        "3-zone human-in-the-loop staging before publish"
+      ]
+    },
+    {
+      "id": "edge-native-runtime",
+      "code": "STD-02",
+      "title": "Edge-Native Runtime",
+      "summary": "Replace idle containers and slow cold starts with V8 isolates, edge SQLite, atomic Durable Object rate limits, and time-limited private object storage.",
+      "proofPoints": [
+        "6 ms measured Cloudflare Worker startup",
+        "0.24 ms D1 edge SQLite read latency",
+        "SQLite Durable Object transactionSync limiting",
+        "15-minute HMAC-SHA256 signed R2 object URLs"
+      ]
+    },
+    {
+      "id": "crypto-verification",
+      "code": "STD-03",
+      "title": "Cryptographic & Verification Discipline",
+      "summary": "Treat correctness and privacy as enforced build gates — not slide-deck claims. Integer-cent math, verified certificate chains, and deterministic E2E suites.",
+      "proofPoints": [
+        "437 deterministic tests (unit, worker, Playwright E2E)",
+        "BigInt integer-cent & Hamilton proration math",
+        "StoreKit 2 x5c & WebCrypto PBKDF2-SHA256 auth",
+        "Strict self-hosted CSP & 1-year HSTS preload"
+      ]
+    },
+    {
+      "id": "physical-digital-ownership",
+      "code": "STD-04",
+      "title": "Physical-Digital & Full Source Ownership",
+      "summary": "Ship hardware-aware software that talks directly to field peripherals and runs inside custom enclosures — delivered with complete source rights and zero lock-in.",
+      "proofPoints": [
+        "Capacitor 8 native iOS, HealthKit & Live Activities",
+        "BLE, NFC NDEF & <35 ms HID barcode pipelines",
+        "Parametric OpenSCAD enclosures for edge hardware",
+        "Reproducible repos & operator runbooks you own"
+      ]
+    }
+  ],
+  "anonymizedProof": {
+    "kicker": "VERIFIED PRODUCTION ARCHITECTURE",
+    "title": "Multi-Zone Field Operations Platform",
+    "summary": "An edge-native operational web platform engineered for strict trust separation between public visitors, AI-assisted content drafting, and authenticated human operators.",
+    "metrics": [
+      { "label": "Edge Startup", "value": "6 ms" },
+      { "label": "Core Bundle", "value": "171 KB" },
+      { "label": "Automated Tests", "value": "153" },
+      { "label": "Auth Hardening", "value": "PBKDF2 100k" }
+    ],
+    "highlights": [
+      "3-zone air-gapped workflow isolating public reads from a staged AI draft queue requiring explicit operator approval",
+      "WebCrypto PBKDF2-SHA256 authentication (100,000 iterations) with zero plaintext credential storage",
+      "Cloudflare Workers, D1 edge SQL, and private R2 storage replacing legacy server sprawl with a single inspectable worker",
+      "137 unit/worker tests and 16 deterministic Playwright E2E checks gating every production deploy"
+    ],
+    "note": "Client identity, domain, and operating location are intentionally anonymized under confidentiality."
+  },
+  "engagementTiers": [
+    {
+      "id": "audit-sprint",
+      "code": "TIER-01",
+      "title": "Architecture & Shadow-AI Audit",
+      "timeline": "1–2 Weeks",
+      "model": "Fixed-Fee Sprint",
+      "summary": "Map exactly where sensitive data leaves your building today, eliminate shadow-AI exposure, and lock a verified hardware and edge-software roadmap.",
+      "deliverables": [
+        "Data-boundary & shadow-AI exposure report (HIPAA / PCI / M365)",
+        "VRAM, KV-cache & hardware sizing BOM for local inference",
+        "Edge-runtime & vendor-exit cost comparison",
+        "Prioritized 90-day implementation blueprint"
+      ],
+      "topicSlug": "Architecture & Shadow-AI Audit"
+    },
+    {
+      "id": "on-prem-ai-build",
+      "code": "TIER-02",
+      "title": "Turnkey On-Premise AI & Hardware Build",
+      "timeline": "2–4 Weeks",
+      "model": "Fixed-Fee Build",
+      "summary": "Deploy private LLM inference, hybrid retrieval, and human-in-the-loop staging pipelines directly on your hardware inside a zero-trust mesh.",
+      "deliverables": [
+        "Hardened local LLM appliance (Apple Silicon or discrete GPU)",
+        "Hybrid 1024-dim vector + SQLite FTS5/BM25 retrieval pipeline",
+        "3-zone air-gap staging gate with schema-locked JSON routing",
+        "WireGuard / Tailscale isolation, DR tests & operator runbooks"
+      ],
+      "topicSlug": "On-Premise AI & Hardware Build"
+    },
+    {
+      "id": "product-hardware-lab",
+      "code": "TIER-03",
+      "title": "Flagship Edge, Mobile & Hardware Product Lab",
+      "timeline": "4–8 Weeks / Advisory",
+      "model": "Dedicated Build",
+      "summary": "Design, build, verify, and ship commercial iOS/web software and physical-digital hardware integrations with complete source ownership on handoff.",
+      "deliverables": [
+        "Production Cloudflare Workers / D1 / R2 edge API & React/Astro UI",
+        "Native iOS/Android shell (Capacitor 8, StoreKit 2, BLE / NFC / OCR)",
+        "Deterministic unit, worker & Playwright E2E CI test suite",
+        "Full source repository ownership with zero vendor lock-in"
+      ],
+      "topicSlug": "Edge, Mobile & Hardware Product Lab"
+    }
+  ]
+}

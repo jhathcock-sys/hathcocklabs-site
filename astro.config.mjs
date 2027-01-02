@@ -15,6 +15,19 @@ export default defineConfig({
     plugins: [tailwindcss()],
     build: {
       assetsInlineLimit: 0,
+      chunkSizeWarningLimit: 500,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/three/build/three.core.js')) {
+              return 'three-core';
+            }
+            if (id.includes('node_modules/three/')) {
+              return 'three-webgl';
+            }
+          },
+        },
+      },
     },
   },
 });

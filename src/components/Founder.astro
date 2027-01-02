@@ -14,6 +14,15 @@ const {
 } = Astro.props;
 
 const showOriginStory = variant === 'full';
+
+const trackRecord = [
+  { value: '20+ yrs', label: 'Systems & Security' },
+  { value: '500+', label: 'Managed Endpoints' },
+  { value: '99.9%+', label: 'Operational Uptime' },
+  { value: '18%', label: 'IT Cost Reduction' },
+  { value: '-40%', label: 'Audit Findings' },
+  { value: 'HIPAA / PCI', label: 'Regulated Scope' },
+];
 ---
 
 <section
@@ -22,24 +31,34 @@ const showOriginStory = variant === 'full';
   aria-labelledby={headingId}
 >
   <div class="section-container">
-    <div class="founder-layout" data-reveal>
-      <div class="founder-monogram" aria-hidden="true">JH</div>
+    <div
+      data-reveal
+      class="grid grid-cols-1 gap-8 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-raised)] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+    >
+      <div class="lg:col-span-7">
+        <div class="mb-5 flex items-center gap-4">
+          <div class="founder-monogram" aria-hidden="true">JH</div>
+          <div>
+            <div class="section-kicker mb-1">Principal Engineer</div>
+            <p class="font-mono text-label text-[var(--fg-muted)]">
+              James Hathcock · Dover, DE
+            </p>
+          </div>
+        </div>
 
-      <div class="founder-copy">
-        <div class="section-kicker">About the founder</div>
         <h2
           id={headingId}
-          class="mb-4 font-head text-[clamp(1.55rem,3.6vw,2.4rem)] font-bold leading-tight tracking-[-0.025em]"
+          class="mb-4 font-head text-[clamp(1.65rem,3.4vw,2.45rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--fg)]"
         >
-          20 years of keeping real networks running.
+          Two decades keeping critical networks upright.
         </h2>
 
-        <div class="measure space-y-3 text-base leading-relaxed text-[var(--fg-muted)]">
+        <div class="measure space-y-3.5 text-base leading-relaxed text-[var(--fg-muted)]">
           <p>
-            I'm James Hathcock, founder of Hathcock Labs. I've spent 20 years in network and systems engineering, building and maintaining the infrastructure that businesses run on every day.
+            I'm James Hathcock, founder and principal engineer of Hathcock Labs. Before starting the studio, I spent 20+ years engineering and securing production infrastructure across healthcare, municipal, nonprofit, and commercial environments — including 14 years leading technology across an 8-location organization.
           </p>
           <p>
-            I started Hathcock Labs to help small businesses, and people with a dream, use AI in an ethical way: private, practical, and built to last.
+            Hathcock Labs applies that operational discipline to private AI appliances, sub-10 ms edge platforms, and local-first native apps built to outlast cloud hype cycles.
           </p>
           {showOriginStory && (
             <>
@@ -47,7 +66,7 @@ const showOriginStory = variant === 'full';
                 <a href="/apps/sonoprep/" class="founder-inline-link hit-target">SonoPrep</a> started at home. After four unsuccessful attempts, my partner used it to pass her RVT.
               </p>
               <p>
-                <a href="/apps/familysplit/" class="founder-inline-link hit-target">FamilySplit</a> came from years of shared houses, sometimes with as many as seven roommates. Bill-splitting apps handled the money, but chores were never fair. Today, sharing the load makes life easier, so I built one app that handles both.
+                <a href="/apps/familysplit/" class="founder-inline-link hit-target">FamilySplit</a> grew out of years in shared houses — sometimes with seven roommates — where bill apps tracked money while chore fairness fell apart. Now one ledger handles both.
               </p>
             </>
           )}
@@ -77,6 +96,31 @@ const showOriginStory = variant === 'full';
             </a>
           </li>
         </ul>
+      </div>
+
+      <div class="flex flex-col justify-between gap-6 lg:col-span-5">
+        <div>
+          <div class="mb-3 font-mono text-label uppercase tracking-widest text-[var(--copper)]">
+            Verified Track Record
+          </div>
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)]">
+            {trackRecord.map((item) => (
+              <div class="bg-[var(--surface-recess)] p-4">
+                <dt class="font-mono text-[0.75rem] leading-snug text-[var(--fg-muted)]">
+                  {item.label}
+                </dt>
+                <dd class="mt-1 font-mono text-lg font-bold tracking-tight text-[var(--fg)] tabular-nums sm:text-xl">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] p-4 font-mono text-label leading-relaxed text-[var(--fg-muted)]">
+          <div class="mb-1 text-[var(--copper)]">STUDIO OPERATING PRINCIPLE</div>
+          No junior handoffs. No opaque retainers. The engineer who scopes your architecture builds and hardens it.
+        </div>
       </div>
     </div>
   </div>

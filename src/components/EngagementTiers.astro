@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { engagementTiers } from '../lib/engineering';
+
+interface Props {
+  sectionId?: string;
+  kicker?: string;
+  heading?: string;
+  subheading?: string;
+  headingId?: string;
+}
+
+const {
+  sectionId = 'studio',
+  kicker = '04 / Studio Engagements',
+  heading = 'Principal-led builds. Fixed scope. Zero lock-in.',
+  subheading = 'Headquartered in Dover, DE — on-site across the Mid-Atlantic and accepting selective remote builds worldwide.',
+  headingId = 'studio-engagements-heading',
+} = Astro.props;
+---
+
+<section id={sectionId} class="section-shell" aria-labelledby={headingId}>
+  <div class="section-container">
+    <div class="mb-10 flex flex-col justify-between gap-5 lg:mb-12 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <div class="section-kicker">{kicker}</div>
+        <h2
+          id={headingId}
+          class="font-head text-[clamp(1.9rem,3.8vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--fg)]"
+        >
+          {heading}
+        </h2>
+      </div>
+      <p class="measure max-w-md text-base leading-relaxed text-[var(--fg-muted)]">
+        {subheading}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {engagementTiers.map((tier, idx) => {
+        const isFeatured = idx === 1;
+        return (
+          <article
+            data-reveal
+            class:list={[
+              'spotlight-card flex h-full flex-col p-6 sm:p-7',
+              isFeatured ? 'tier-featured' : '',
+            ]}
+          >
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-label">
+              <span class="tracking-widest text-[var(--copper)] tabular-nums">{tier.code}</span>
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2.5 py-0.5 text-[var(--fg-muted)] tabular-nums">
+                {tier.timeline}
+              </span>
+            </div>
+
+            <h3 class="mb-1.5 font-head text-xl font-bold tracking-[-0.02em] text-[var(--fg)] sm:text-[1.35rem]">
+              {tier.title}
+            </h3>
+            <p class="mb-4 font-mono text-label uppercase tracking-wider text-[var(--fg-muted)]">
+              {tier.model}
+            </p>
+
+            <p class="mb-6 text-base leading-relaxed text-[var(--fg-muted)]">
+              {tier.summary}
+            </p>
+
+            <ul class="mb-7 space-y-2.5 border-t border-[var(--border)] pt-5 text-sm leading-snug text-[var(--fg-muted)] sm:text-[0.9375rem]">
+              {tier.deliverables.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" size={15} class="mt-0.5 shrink-0 text-[var(--copper)]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto">
+              <a
+                href={`/contact/?topic=${encodeURIComponent(tier.topicSlug)}`}
+                data-track-event="scope_engagement"
+                class:list={[isFeatured ? 'btn-primary w-full' : 'btn-ghost w-full']}
+              >
+                Scope This Track
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="mt-6 text-center font-mono text-label text-[var(--fg-muted)] sm:text-left">
+      Direct engineer access from day one · No sales queue · Full source &amp; runbook ownership on handoff
+    </p>
+  </div>
+</section>
+
+<style>
+  .tier-featured {
+    border-color: var(--border-copper);
+    background: var(--surface-2);
+  }
+</style>

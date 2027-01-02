@@ -282,7 +282,7 @@
     "name": "FamilySplit: Bills & Chores",
     "tagline": "Split household bills to the cent, rotate chores fairly, and give co-parents a shared ledger, on iOS and the web.",
     "category": "Household OS",
-    "platform": "iOS App · Web App · Firebase Cloud Sync",
+    "platform": "iOS App · Web App · Cloudflare Edge",
     "status": "Available on App Store",
     "featured": false,
     "isAppStoreProduct": true,

@@ -5,31 +5,36 @@ import BrandMark from './BrandMark.astro';
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
+  { href: '/#architecture', label: 'Architecture', match: '' },
   { href: '/#products', label: 'Products', match: '/apps' },
   { href: '/consulting/', label: 'Consulting', match: '/consulting' },
   { href: '/contact/', label: 'Contact', match: '/contact' },
 ];
 
-const isActive = (match: string) =>
-  match === '/apps'
-    ? currentPath.startsWith('/apps')
-    : currentPath === match || currentPath === `${match}/` || currentPath === match.replace(/\/$/, '');
+const isActive = (match: string) => {
+  if (!match) return false;
+  if (match === '/apps') return currentPath.startsWith('/apps');
+  return currentPath === match || currentPath === `${match}/` || currentPath === match.replace(/\/$/, '');
+};
 ---
 
 <header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--nav-scrim)] backdrop-blur-md">
-  <nav class="section-container flex h-16 items-center justify-between gap-3" aria-label="Primary">
-    <a href="/" class="hit-target group flex items-center no-underline">
-      <BrandMark size={34} showSublabel={true} />
+  <nav class="section-container flex h-16 items-center justify-between gap-4" aria-label="Primary">
+    <a href="/" class="hit-target group flex shrink-0 items-center gap-3 no-underline">
+      <BrandMark size={32} showSublabel={false} />
+      <span class="hidden border-l border-[var(--border)] pl-3 font-mono text-[10px] font-medium tracking-[0.18em] whitespace-nowrap text-[var(--copper)] sm:inline-block">
+        AI · SOFTWARE · HARDWARE
+      </span>
     </a>
 
-    <div class="hidden items-center gap-4 md:flex">
-      <ul class="flex list-none items-center gap-2">
+    <div class="hidden items-center gap-2 md:flex">
+      <ul class="flex list-none items-center gap-1">
         {navLinks.map((link) => (
           <li>
             <a
               href={link.href}
               class:list={[
-                'nav-link px-3 text-base font-medium no-underline transition-colors duration-180',
+                'nav-link rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-160',
                 isActive(link.match)
                   ? 'text-[var(--copper)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]',
@@ -41,9 +46,11 @@ const isActive = (match: string) =>
         ))}
       </ul>
 
-      <span class="hidden items-center gap-2 border-l border-[var(--border)] pl-5 font-mono text-label tracking-widest text-[var(--fg-muted)] lg:inline-flex">
+      <span class="mx-2 hidden h-4 w-px bg-[var(--border)] lg:inline-block" aria-hidden="true"></span>
+
+      <span class="hidden items-center gap-2 pr-2 font-mono text-[11px] tracking-[0.14em] whitespace-nowrap text-[var(--fg-muted)] lg:inline-flex">
         <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
-        DOVER, DE
+        Dover, DE
       </span>
 
       <button
@@ -52,8 +59,8 @@ const isActive = (match: string) =>
         data-theme-toggle
         aria-label="Switch to light theme"
       >
-        <span class="theme-icon-dark"><Icon name="moon" size={18} /></span>
-        <span class="theme-icon-light"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon-dark"><Icon name="moon" size={16} /></span>
+        <span class="theme-icon-light"><Icon name="sun" size={16} /></span>
       </button>
     </div>
 
@@ -74,7 +81,7 @@ const isActive = (match: string) =>
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Open navigation menu"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--fg)] transition-colors hover:border-[var(--border-copper)] hover:text-[var(--copper)]"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--fg)] transition-colors hover:border-[var(--border-copper)] hover:text-[var(--copper)]"
       >
         <span id="mobile-menu-icon-open"><Icon name="menu" size={20} /></span>
         <span id="mobile-menu-icon-close" class="hidden"><Icon name="x" size={20} /></span>
@@ -84,15 +91,18 @@ const isActive = (match: string) =>
 
   <div
     id="mobile-nav-drawer"
-    class="hidden border-t border-[var(--border)] bg-[var(--surface)] px-6 py-4 md:hidden"
+    class="hidden border-t border-[var(--border)] bg-[var(--bg)] px-5 py-4 md:hidden"
   >
+    <p class="mb-2 px-3 font-mono text-[10px] tracking-[0.18em] text-[var(--copper)]">
+      AI · SOFTWARE · HARDWARE
+    </p>
     <ul class="flex list-none flex-col gap-1">
       {navLinks.map((link) => (
         <li>
           <a
             href={link.href}
             data-mobile-nav-link
-            class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--copper)]"
+            class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-[var(--fg-muted)] no-underline transition-colors hover:bg-[var(--surface)] hover:text-[var(--copper)]"
           >
             {link.label}
           </a>

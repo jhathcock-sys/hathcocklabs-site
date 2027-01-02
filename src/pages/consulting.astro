@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Icon from '../components/Icon.astro';
+import EngagementTiers from '../components/EngagementTiers.astro';
 import ComplianceCallout from '../components/ComplianceCallout.astro';
 import Process from '../components/Process.astro';
 import About from '../components/About.astro';
@@ -14,72 +15,39 @@ const capabilities = (await getCollection('capabilities')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-const engagementShapes = [
-  {
-    code: '01 / FIXED-FEE AUDIT',
-    title: 'Shadow-AI & Architecture Audit',
-    timeline: '1–2 Weeks',
-    description:
-      'Map where staff leak sensitive data into public AI tools, then deliver a concrete on-premise roadmap.',
-    deliverables: ['Shadow-AI risk map', 'Hardware & VRAM sizing BOM', 'Prioritized remediation plan'],
-    scope:
-      'Includes HIPAA/PCI and Microsoft 365 exposure review, staff-tool inventory, and a written hardware plus network recommendation your leadership can act on.',
-  },
-  {
-    code: '02 / TURNKEY BUILD',
-    title: 'On-Premise Local AI Deployment',
-    timeline: '2–4 Weeks',
-    description:
-      'Private LLM and document pipelines on your hardware, with zero-trust isolation and staff handoff.',
-    deliverables: ['Private LLM on your hardware', 'Zero external data egress', 'Runbooks and training'],
-    scope:
-      'Hardware specification, model and retrieval pipeline install, Tailscale or equivalent isolation, backup of the local stack, and a documented operator handoff.',
-  },
-  {
-    code: '03 / ADVISORY',
-    title: 'Fractional Security & Systems Advisory',
-    timeline: 'Ongoing',
-    description:
-      'Direct principal-engineer oversight for Dover and Kent County leadership teams.',
-    deliverables: ['Direct senior engineer access', 'Quarterly DR and audit readiness', 'Plain-language briefings'],
-    scope:
-      'Audit prep, disaster-recovery drills, Azure/M365 governance, vendor review, and executive briefings scoped to the systems you already run.',
-  },
-];
-
 const faqs = [
   {
-    question: 'Who is a fit for an engagement?',
+    question: 'Who is a fit for a studio engagement?',
     answer:
-      'Organizations that handle patient, legal, financial, or operational records and need models plus infrastructure to stay in the building. Typical clients are medical, dental, legal, financial, municipal, and multi-site operators in Dover and Kent County.',
+      'Teams and operators that handle regulated, sensitive, or mission-critical data and refuse cloud lock-in. Typical partners span healthcare, legal, financial, municipal, and commercial operations, as well as founders commissioning edge-native iOS/web or hardware products.',
   },
   {
-    question: 'What happens in the free technical review?',
+    question: 'What happens in the initial technical review?',
     answer:
-      'A direct conversation with the engineer who would do the work. We review the data that must stay private, the hardware you already own, and whether an audit, a turnkey build, or advisory is the right first step.',
+      'A direct engineering conversation with James Hathcock — no sales reps or discovery queues. We map data boundaries, existing hardware or cloud spend, and whether a fixed-fee audit, turnkey local-AI build, or dedicated product sprint is the right path.',
   },
   {
     question: 'Do you work outside Delaware?',
     answer:
-      'The consulting practice is selective and centered on Dover and Kent County so on-site build and hardening stay practical. Remote advisory is considered case by case after the initial review.',
+      'Yes. Hathcock Labs is headquartered in Dover, DE with on-site delivery across Delaware and the Mid-Atlantic. Remote architecture audits, edge-software builds, and advisory engagements are accepted selectively worldwide.',
   },
   {
-    question: 'How is pricing structured?',
+    question: 'How is pricing and ownership structured?',
     answer:
-      'Audits and builds are fixed-fee after scoping. Advisory is a custom monthly or quarterly scope. There are no padded per-seat retainers and no commodity MSP ticket queues.',
+      'Audits and turnkey builds are fixed-fee after scoping. Dedicated product sprints and advisory are scoped cleanly per milestone or quarter. On handoff you own the full source repositories, hardware specs, and runbooks — zero proprietary lock-in.',
   },
 ];
 
 const consultingSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Hathcock Labs — Private AI & Infrastructure Consulting',
+  name: 'Hathcock Labs — AI, Software & Hardware Engineering Studio',
   url: 'https://hathcocklabs.io/consulting/',
   email: 'james@hathcocklabs.io',
   areaServed: [
     { '@type': 'City', name: 'Dover, DE' },
-    { '@type': 'AdministrativeArea', name: 'Kent County, Delaware' },
-    { '@type': 'State', name: 'Delaware' },
+    { '@type': 'AdministrativeArea', name: 'Mid-Atlantic, United States' },
+    { '@type': 'Country', name: 'United States' },
   ],
   address: {
     '@type': 'PostalAddress',
@@ -109,25 +77,27 @@ const consultingSchema = {
     <section class="py-10 sm:py-16">
       <div class="section-container">
         <div class="max-w-3xl">
-          <div class="section-kicker">Selective Consulting <span aria-hidden="true">·</span> Dover &amp; Kent County, DE</div>
-          <h1 class="mb-4 font-head text-[clamp(2rem,5vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em]">
-            Stop shadow-AI leaks.<br />
-            Run private AI <span class="text-[var(--copper)]">on your hardware.</span>
+          <div class="section-kicker">
+            AI · Software · Hardware Studio <span aria-hidden="true">·</span> Dover, DE &amp; Selective Remote
+          </div>
+          <h1 class="mb-4 font-head text-[clamp(2.15rem,5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.032em] text-[var(--fg)]">
+            Private AI appliances. Edge software.{' '}
+            <span class="text-[var(--copper)]">Engineered to own.</span>
           </h1>
           <p class="measure mb-6 text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
-            Regional MSPs keep printers running and resell cloud subscriptions. Hathcock Labs deploys private, on-premise AI and hardened HIPAA/PCI infrastructure directly in your building — so staff stop pasting patient, legal, or financial records into public chatbots.
+            Principal-led engineering for organizations that outgrew commodity MSPs and brittle cloud wrappers. We deploy hardened on-premise AI, sub-10 ms edge platforms, and commercial mobile or hardware systems — on-site across the Mid-Atlantic and selectively worldwide.
           </p>
           <div class="flex flex-wrap gap-3">
             <a
-              href="/contact/?topic=On-Premise%20Local%20AI%20Deployment"
+              href="/contact/?topic=studio-build"
               class="btn-primary"
               data-track-event="scope_engagement"
             >
-              Scope an Engagement
+              Start a Build
               <Icon name="arrow-right" size={16} />
             </a>
             <a href="#engagements" class="btn-ghost">
-              View Engagement Shapes
+              View Studio Tracks
             </a>
           </div>
         </div>
@@ -136,89 +106,40 @@ const consultingSchema = {
 
     <section class="pb-4 sm:pb-6" aria-labelledby="lab-proof-heading">
       <div class="section-container">
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:p-6">
-          <div class="section-kicker">Proven in Our Own Lab</div>
-          <h2 id="lab-proof-heading" class="mb-4 font-head text-xl font-bold tracking-[-0.02em] sm:text-2xl">
-            Hardware we run ourselves before we recommend it.
+        <div class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:p-7">
+          <div class="section-kicker">Proven in Production</div>
+          <h2 id="lab-proof-heading" class="mb-5 font-head text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+            Hardware and edge stacks we operate daily before recommending them.
           </h2>
-          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
-              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">Apple Silicon inference</div>
-              <p class="mt-1 text-base text-[var(--fg-muted)]">Unified-memory local models on a 400 GB/s memory fabric.</p>
+          <ul class="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
+            <li class="bg-[var(--surface-recess)] p-4 sm:p-5">
+              <div class="font-mono text-label uppercase tracking-wider text-[var(--copper)]">Unified Memory</div>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--fg-muted)]">Apple Silicon local models on a 400 GB/s unified fabric for quiet 24/7 inference.</p>
             </li>
-            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
-              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">GPU media &amp; render</div>
-              <p class="mt-1 text-base text-[var(--fg-muted)]">Dedicated GPU acceleration for media and render workloads.</p>
+            <li class="bg-[var(--surface-recess)] p-4 sm:p-5">
+              <div class="font-mono text-label uppercase tracking-wider text-[var(--copper)]">Discrete GPU</div>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--fg-muted)]">20 GB VRAM class throughput measured at 61.6 tok/s on 14B Q4_K_M weights.</p>
             </li>
-            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
-              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">HA DNS-over-TLS</div>
-              <p class="mt-1 text-base text-[var(--fg-muted)]">Pi-hole with Unbound DNS-over-TLS for private name resolution.</p>
+            <li class="bg-[var(--surface-recess)] p-4 sm:p-5">
+              <div class="font-mono text-label uppercase tracking-wider text-[var(--copper)]">Edge Isolates</div>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--fg-muted)]">Cloudflare Workers, D1 edge SQL (0.24 ms reads), R2 signed buckets &amp; Durable Objects.</p>
             </li>
-            <li class="rounded-lg border border-[var(--border)] bg-[var(--surface-recess)] px-4 py-3">
-              <div class="font-mono text-label uppercase tracking-widest text-[var(--copper)]">Zero-egress routing</div>
-              <p class="mt-1 text-base text-[var(--fg-muted)]">Private model traffic stays on the local mesh with no public egress.</p>
+            <li class="bg-[var(--surface-recess)] p-4 sm:p-5">
+              <div class="font-mono text-label uppercase tracking-wider text-[var(--copper)]">Zero-Egress Mesh</div>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--fg-muted)]">WireGuard / Tailscale split-DNS with HA DNS-over-TLS and zero exposed WAN ports.</p>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="engagements" class="section-shell">
-      <div class="section-container">
-        <div class="mb-6 max-w-2xl sm:mb-8">
-          <div class="section-kicker">Typical Engagement Shapes</div>
-          <h2 class="mb-2 font-head text-[clamp(1.55rem,3.6vw,2.4rem)] font-bold leading-tight tracking-[-0.025em]">
-            Clear scope. Zero commodity MSP bloat.
-          </h2>
-          <p class="text-base leading-relaxed text-[var(--fg-muted)]">
-            Every engagement is custom-scoped after a free initial technical review — structured around concrete deliverables, never padded per-seat retainers.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {engagementShapes.map((eng) => (
-            <article class="surface-card flex flex-col p-5 sm:p-6" data-reveal>
-              <div class="mb-2 flex items-center justify-between gap-3 font-mono text-label">
-                <span class="tracking-widest text-[var(--copper)]">{eng.code}</span>
-                <span class="rounded border border-[var(--border)] bg-[var(--bg-recess)] px-2 py-1 text-[var(--fg-muted)]">
-                  {eng.timeline}
-                </span>
-              </div>
-              <h3 class="mb-2 font-head text-lg font-bold text-[var(--fg)] sm:text-xl">
-                {eng.title}
-              </h3>
-              <p class="mb-4 text-base leading-relaxed text-[var(--fg-muted)]">
-                {eng.description}
-              </p>
-              <ul class="mb-4 space-y-1.5 text-base text-[var(--fg-muted)]">
-                {eng.deliverables.map((item) => (
-                  <li class="flex items-start gap-2">
-                    <Icon name="check" size={16} class="mt-1 shrink-0 text-[var(--copper)]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <details class="disclosure mt-auto">
-                <summary>Scope details</summary>
-                <div class="disclosure-body">{eng.scope}</div>
-              </details>
-            </article>
-          ))}
-        </div>
-
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href="/contact/?topic=On-Premise%20Local%20AI%20Deployment"
-            class="btn-primary"
-            data-track-event="scope_engagement"
-          >
-            Scope an Engagement
-            <Icon name="arrow-right" size={16} />
-          </a>
-          <p class="text-base text-[var(--fg-muted)]">Free initial technical review. No sales queue.</p>
-        </div>
-      </div>
-    </section>
+    <EngagementTiers
+      sectionId="engagements"
+      kicker="Engagement Tracks"
+      heading="Fixed scope. Full repository ownership."
+      subheading="Every track is scoped after a direct technical review — concrete deliverables, zero padded per-seat retainers."
+      headingId="consulting-engagements-heading"
+    />
 
     <section class="section-shell">
       <div class="section-container">
@@ -294,14 +215,14 @@ const consultingSchema = {
             Talk directly to the engineer doing the work.
           </h2>
           <p class="measure mb-6 text-base leading-relaxed text-[var(--fg-muted)]">
-            No sales reps, no tier-one call centers. Schedule a free initial review to scope your private AI or infrastructure build.
+            No sales reps, no tier-one call centers. Schedule a technical review to scope your private AI, edge software, or hardware build.
           </p>
           <a
-            href="/contact/?topic=On-Premise%20Local%20AI%20Deployment"
+            href="/contact/?topic=studio-build"
             class="btn-primary"
             data-track-event="scope_engagement"
           >
-            Scope an Engagement
+            Start a Build
             <Icon name="arrow-right" size={16} />
           </a>
         </div>

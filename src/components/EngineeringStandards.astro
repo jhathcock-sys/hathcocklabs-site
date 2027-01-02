@@ -1,0 +1,140 @@
+---
+import Icon from './Icon.astro';
+import { anonymizedProof, engineeringStandards } from '../lib/engineering';
+import type { IconName } from '../lib/icons';
+
+const standardIcons: Record<string, IconName> = {
+  'local-first-hybrid-ai': 'cpu',
+  'edge-native-runtime': 'zap',
+  'crypto-verification': 'shield-check',
+  'physical-digital-ownership': 'layers',
+};
+---
+
+<section id="standards" class="section-shell" aria-labelledby="standards-heading">
+  <div class="section-container">
+    <div class="mb-10 flex flex-col justify-between gap-5 lg:mb-12 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <div class="section-kicker">03 / Engineering Standards</div>
+        <h2
+          id="standards-heading"
+          class="font-head text-[clamp(1.9rem,3.8vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--fg)]"
+        >
+          Verification as architecture, not afterthought.
+        </h2>
+      </div>
+      <p class="measure max-w-md text-base leading-relaxed text-[var(--fg-muted)]">
+        Every system ships with enforced cryptographic boundaries, deterministic test suites, and complete repository ownership.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+      {engineeringStandards.map((std) => (
+        <article
+          data-reveal
+          class="spotlight-card flex h-full flex-col p-6 sm:p-8"
+        >
+          <div class="mb-5 flex items-center justify-between gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
+              <Icon name={standardIcons[std.id] ?? 'shield'} size={18} />
+            </div>
+            <span class="font-mono text-label tracking-widest text-[var(--fg-muted)] tabular-nums">
+              {std.code}
+            </span>
+          </div>
+
+          <h3 class="mb-2.5 font-head text-xl font-bold tracking-[-0.02em] text-[var(--fg)]">
+            {std.title}
+          </h3>
+          <p class="mb-5 text-base leading-relaxed text-[var(--fg-muted)]">
+            {std.summary}
+          </p>
+
+          <ul class="mt-auto space-y-2 border-t border-[var(--border)] pt-4 text-sm text-[var(--fg-muted)]">
+            {std.proofPoints.map((point) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check" size={15} class="mt-0.5 shrink-0 text-[var(--copper)]" />
+                <span class="leading-snug">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <aside
+      data-reveal
+      aria-labelledby="case-study-heading"
+      class="mt-8 overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-raised)]"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+          <div>
+            <div class="mb-3 flex flex-wrap items-center gap-2.5 font-mono text-label uppercase tracking-widest">
+              <span class="inline-flex items-center gap-1.5 text-[var(--copper)]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
+                {anonymizedProof.kicker}
+              </span>
+              <span class="text-[var(--fg-muted)]" aria-hidden="true">·</span>
+              <span class="text-[var(--fg-muted)]">ANONYMIZED</span>
+            </div>
+
+            <h3
+              id="case-study-heading"
+              class="mb-3 font-head text-2xl font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-[1.75rem]"
+            >
+              {anonymizedProof.title}
+            </h3>
+            <p class="measure mb-6 text-base leading-relaxed text-[var(--fg-muted)]">
+              {anonymizedProof.summary}
+            </p>
+
+            <ul class="space-y-2.5 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              {anonymizedProof.highlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="shield-check" size={16} class="mt-1 shrink-0 text-[var(--copper)]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p class="mt-6 border-t border-[var(--border)] pt-4 font-mono text-label text-[var(--fg-muted)]">
+            {anonymizedProof.note}
+          </p>
+        </div>
+
+        <div class="border-t border-[var(--border)] bg-[var(--surface-recess)] p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+          <div class="mb-4 font-mono text-label uppercase tracking-widest text-[var(--copper)]">
+            Measured Production Telemetry
+          </div>
+
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)]">
+            {anonymizedProof.metrics.map((m) => (
+              <div class="bg-[var(--surface-raised)] p-4 sm:p-5">
+                <dt class="font-mono text-label text-[var(--fg-muted)]">{m.label}</dt>
+                <dd class="mt-1.5 font-mono text-xl font-bold tracking-tight text-[var(--fg)] tabular-nums sm:text-2xl">
+                  {m.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="mt-6 rounded-lg border border-[var(--border)] bg-[var(--surface-raised)] p-4 font-mono text-label text-[var(--fg-muted)]">
+            <div class="mb-2 flex items-center justify-between text-[var(--fg)]">
+              <span>TRUST BOUNDARY</span>
+              <span class="text-[var(--emerald)]">ENFORCED</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[var(--fg-muted)]">
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2 py-0.5 text-[var(--fg)]">Z1 Public</span>
+              <span aria-hidden="true">→</span>
+              <span class="rounded border border-[var(--border-copper)] bg-[var(--copper-glow)] px-2 py-0.5 text-[var(--copper)]">Z2 AI Queue</span>
+              <span aria-hidden="true">→</span>
+              <span class="rounded border border-[var(--border)] bg-[var(--surface-recess)] px-2 py-0.5 text-[var(--fg)]">Z3 Approved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

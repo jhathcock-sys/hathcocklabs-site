@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Self-hosted latin variable fonts (OFL). Family names stay Space Grotesk / Inter / JetBrains Mono. */
+/* Self-hosted latin variable fonts (OFL). CSP font-src 'self' compliant — zero external CDNs. */
 @font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 700;
-  src: url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-}
-
-@font-face {
-  font-family: "Inter";
+  font-family: "Archivo";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+  src: url("/fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+30A, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 
 @font-face {
@@ -32,125 +32,140 @@
 /* Primitive tokens                                                            */
 /* -------------------------------------------------------------------------- */
 :root {
-  --obsidian-975: oklch(0.115 0.004 285);
-  --obsidian-950: oklch(0.145 0.004 285);
-  --obsidian-900: oklch(0.185 0.005 285);
-  --obsidian-850: oklch(0.215 0.006 285);
-  --obsidian-700: oklch(0.27 0.006 285);
-  --obsidian-500: oklch(0.42 0.008 285);
+  --obsidian-975: #050608;
+  --obsidian-950: #07080a;
+  --obsidian-900: #0e1014;
+  --obsidian-850: #14171c;
+  --obsidian-800: #1b1f26;
+  --obsidian-700: #272c35;
+  --obsidian-500: #454c57;
 
-  --stone-50: oklch(0.972 0.012 85);
-  --stone-100: oklch(0.948 0.014 82);
-  --stone-200: oklch(0.91 0.016 80);
-  --stone-300: oklch(0.84 0.018 78);
-  --stone-600: oklch(0.42 0.022 70);
-  --stone-700: oklch(0.34 0.02 68);
-  --stone-800: oklch(0.26 0.018 62);
-  --stone-900: oklch(0.2 0.016 58);
-  --stone-ink: oklch(0.955 0.008 85);
+  --stone-50: oklch(0.972 0.01 85);
+  --stone-100: oklch(0.948 0.012 82);
+  --stone-200: oklch(0.912 0.014 80);
+  --stone-300: oklch(0.84 0.015 78);
+  --stone-600: oklch(0.42 0.02 70);
+  --stone-700: oklch(0.34 0.018 68);
+  --stone-800: oklch(0.25 0.016 62);
+  --stone-900: oklch(0.18 0.014 58);
+  --stone-ink: oklch(0.958 0.006 85);
 
   --copper-300: oklch(0.76 0.115 55);
-  --copper-400: oklch(0.69 0.115 55);
+  --copper-400: oklch(0.69 0.118 55);
   --copper-500: oklch(0.6 0.12 55);
   --copper-600: oklch(0.5 0.12 55);
   --copper-700: oklch(0.42 0.1 55);
-  --copper-ink: oklch(0.16 0.02 55);
+  --copper-ink: oklch(0.14 0.02 55);
 
-  --emerald-400: oklch(0.72 0.13 160);
-  --emerald-700: oklch(0.42 0.11 160);
+  --emerald-400: oklch(0.73 0.135 160);
+  --emerald-700: oklch(0.42 0.115 160);
 
   --danger-400: oklch(0.78 0.12 25);
   --danger-600: oklch(0.48 0.16 25);
   --danger-surface-dark: oklch(0.28 0.08 25);
 
-  --font-family-head: "Space Grotesk", system-ui, sans-serif;
-  --font-family-body: "Inter", system-ui, sans-serif;
+  --font-family-head: "Archivo", system-ui, sans-serif;
+  --font-family-body: "Schibsted Grotesk", system-ui, sans-serif;
   --font-family-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --radius-sm: 0.5rem;
-  --radius: 0.75rem;
-  --radius-lg: 1rem;
+  --text-hero: clamp(2.9rem, 5.6vw, 5.1rem);
+  --text-hero-leading: 0.98;
 
-  --duration-micro: 180ms;
-  --duration-ui: 280ms;
-  --duration-reveal: 360ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 0.375rem;
+  --radius: 0.625rem;
+  --radius-lg: 0.875rem;
+
+  --duration-micro: 160ms;
+  --duration-ui: 240ms;
+  --duration-reveal: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* -------------------------------------------------------------------------- */
-/* Semantic tokens — signature obsidian dark (default)                         */
+/* Semantic tokens — signature obsidian void dark (default)                    */
 /* -------------------------------------------------------------------------- */
 :root,
 html[data-theme="dark"] {
-  --surface: var(--obsidian-950);
+  --bg: var(--obsidian-950);
+  --surface: var(--obsidian-900);
+  --surface-2: var(--obsidian-850);
+  --surface-3: var(--obsidian-800);
   --surface-raised: var(--obsidian-900);
   --surface-overlay: var(--obsidian-850);
   --surface-recess: var(--obsidian-975);
-  --border: var(--obsidian-700);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --fg: var(--stone-ink);
-  --fg-muted: oklch(0.74 0.012 85);
+  --fg-muted: oklch(0.74 0.01 85);
   --copper: var(--copper-400);
   --copper-bright: var(--copper-300);
   --copper-dim: var(--copper-700);
-  --border-copper: var(--copper-700);
+  --border-copper: color-mix(in oklab, var(--copper-400) 48%, rgba(255, 255, 255, 0.1));
   --emerald: var(--emerald-400);
   --focus-ring: var(--copper-300);
   --btn-primary-fg: var(--copper-ink);
   --danger: var(--danger-400);
   --danger-border: var(--danger-600);
-  --danger-surface: color-mix(in oklab, var(--danger-surface-dark) 70%, var(--surface));
-  --shadow-card: 0 18px 42px -18px oklch(0 0 0 / 0.65);
-  --nav-scrim: color-mix(in oklab, var(--surface) 86%, transparent);
-  --wash: color-mix(in oklab, var(--copper) 10%, transparent);
+  --danger-surface: color-mix(in oklab, var(--danger-surface-dark) 70%, var(--bg));
+  --shadow-card: 0 20px 48px -22px rgba(0, 0, 0, 0.8);
+  --nav-scrim: rgba(7, 8, 10, 0.82);
+  --wash: color-mix(in oklab, var(--copper-400) 8%, transparent);
+  --spotlight-edge: rgba(255, 255, 255, 0.18);
+  --spotlight-copper: color-mix(in oklab, var(--copper-300) 24%, transparent);
   color-scheme: dark;
 }
 
 /* -------------------------------------------------------------------------- */
-/* Semantic tokens — warm-stone light                                          */
+/* Semantic tokens — warm-stone architectural light                            */
 /* -------------------------------------------------------------------------- */
 html[data-theme="light"] {
-  --surface: var(--stone-50);
+  --bg: var(--stone-50);
+  --surface: var(--stone-100);
+  --surface-2: oklch(0.996 0.005 85);
+  --surface-3: var(--stone-200);
   --surface-raised: var(--stone-100);
-  --surface-overlay: oklch(0.995 0.006 85);
+  --surface-overlay: oklch(0.996 0.005 85);
   --surface-recess: var(--stone-200);
-  --border: var(--stone-300);
+  --border: oklch(0.2 0.015 65 / 0.12);
+  --border-strong: oklch(0.2 0.015 65 / 0.24);
   --fg: var(--stone-900);
   --fg-muted: var(--stone-700);
   --copper: var(--copper-600);
   --copper-bright: var(--copper-700);
   --copper-dim: var(--copper-500);
-  --border-copper: var(--copper-500);
+  --border-copper: color-mix(in oklab, var(--copper-600) 48%, transparent);
   --emerald: var(--emerald-700);
   --focus-ring: var(--copper-600);
   --btn-primary-fg: var(--stone-50);
   --danger: var(--danger-600);
   --danger-border: var(--danger-600);
-  --danger-surface: color-mix(in oklab, var(--danger-600) 12%, var(--surface));
-  --shadow-card: 0 18px 42px -22px oklch(0.3 0.02 70 / 0.28);
-  --nav-scrim: color-mix(in oklab, var(--surface) 88%, transparent);
-  --wash: color-mix(in oklab, var(--copper) 12%, transparent);
+  --danger-surface: color-mix(in oklab, var(--danger-600) 10%, var(--bg));
+  --shadow-card: 0 18px 42px -24px oklch(0.25 0.02 70 / 0.22);
+  --nav-scrim: color-mix(in oklab, var(--stone-50) 86%, transparent);
+  --wash: color-mix(in oklab, var(--copper-600) 9%, transparent);
+  --spotlight-edge: oklch(0.2 0.015 65 / 0.14);
+  --spotlight-copper: color-mix(in oklab, var(--copper-600) 18%, transparent);
   color-scheme: light;
 }
 
-/* Mix copper toward surface in oklab so tints stay copper (oklch hue lerp shifts pink). */
+/* Mix copper toward bg in oklab so tints stay true copper. */
 :root,
 html[data-theme="dark"],
 html[data-theme="light"] {
-  --copper-glow: color-mix(in oklab, var(--copper) 16%, var(--surface));
-  --copper-tint: color-mix(in oklab, var(--copper) 22%, var(--surface));
-  --copper-line: color-mix(in oklab, var(--copper) 70%, transparent);
+  --copper-glow: color-mix(in oklab, var(--copper) 14%, var(--bg));
+  --copper-tint: color-mix(in oklab, var(--copper) 20%, var(--bg));
+  --copper-line: color-mix(in oklab, var(--copper) 72%, transparent);
 
   /* Legacy aliases used across components */
-  --bg: var(--surface);
-  --bg-card: var(--surface-raised);
-  --bg-card2: var(--surface-overlay);
+  --bg-card: var(--surface);
+  --bg-card2: var(--surface-2);
   --bg-recess: var(--surface-recess);
 }
 
 @theme inline {
-  --color-bg: var(--surface);
-  --color-bg-card: var(--surface-raised);
-  --color-bg-card2: var(--surface-overlay);
+  --color-bg: var(--bg);
+  --color-bg-card: var(--surface);
+  --color-bg-card2: var(--surface-2);
   --color-bg-recess: var(--surface-recess);
   --color-border-subtle: var(--border);
   --color-fg: var(--fg);
@@ -169,7 +184,7 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
-  background: var(--surface);
+  background: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -179,20 +194,21 @@ html {
 }
 
 body {
-  background: var(--surface);
+  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-family-body);
   font-size: 1rem;
-  line-height: 1.65;
-  overflow-x: hidden;
+  line-height: 1.62;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 70% 45% at 72% -5%, var(--wash), transparent 65%);
+  background: radial-gradient(ellipse 68% 42% at 72% -6%, var(--wash), transparent 62%);
   pointer-events: none;
   z-index: 0;
 }
@@ -243,47 +259,33 @@ h6,
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--border);
-  padding: 3.25rem 0;
+  padding: 3.5rem 0;
 }
 
 @media (min-width: 640px) {
   .section-shell {
-    padding: 4.25rem 0;
+    padding: 4.5rem 0;
   }
 }
 
 @media (min-width: 1024px) {
   .section-shell {
-    padding: 5rem 0;
+    padding: 5.75rem 0;
   }
 }
 
 .hero-display {
-  font-size: clamp(2.05rem, 8.4vw, 2.4rem);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
   text-wrap: balance;
-}
-
-@media (min-width: 640px) {
-  .hero-display {
-    font-size: clamp(2.4rem, 5.4vw, 4.15rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-display {
-    font-size: clamp(2.2rem, 2.85vw, 2.85rem);
-    text-wrap: wrap;
-  }
-
-  .hero-display .block {
-    white-space: nowrap;
-  }
 }
 
 .disclosure {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface-raised);
+  background: var(--surface);
 }
 
 .disclosure + .disclosure {
@@ -332,9 +334,9 @@ h6,
 }
 
 .section-container {
-  max-width: 1160px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
 }
 
 @media (min-width: 640px) {
@@ -345,20 +347,24 @@ h6,
 
 .section-kicker {
   font-family: var(--font-family-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--copper);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
 }
 
 .text-label {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
 .measure {
   max-width: 68ch;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .founder-layout {
@@ -385,7 +391,7 @@ h6,
   justify-content: center;
   border-radius: var(--radius);
   border: 1px solid var(--border-copper);
-  background: var(--surface-raised);
+  background: var(--surface);
   color: var(--fg);
   font-family: var(--font-family-head);
   font-size: 1.5rem;
@@ -444,36 +450,51 @@ h6,
   color: var(--copper-bright);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Tactile Buttons                                                             */
+/* -------------------------------------------------------------------------- */
 .btn-primary,
-.btn-ghost {
+.btn-ghost,
+.btn-tactile {
   min-height: 2.75rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.55rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
   font-family: var(--font-family-head);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .btn-primary {
   background: var(--copper);
   color: var(--btn-primary-fg);
-  border: none;
+  border: 1px solid color-mix(in oklab, var(--copper-bright) 55%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition:
-    background-color var(--duration-micro) ease,
-    transform var(--duration-micro) ease,
-    box-shadow var(--duration-micro) ease;
+    background-color var(--duration-micro) var(--ease-out),
+    transform var(--duration-micro) var(--ease-out),
+    box-shadow var(--duration-micro) var(--ease-out);
 }
 
 .btn-primary:hover {
   background: var(--copper-bright);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px var(--copper-glow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 28px -12px var(--copper-line);
+}
+
+.btn-primary:active,
+.btn-ghost:active,
+.btn-tactile:active {
+  transform: scale(0.985);
 }
 
 .btn-primary:disabled {
@@ -483,19 +504,36 @@ h6,
 }
 
 .btn-ghost {
-  background: transparent;
+  background: color-mix(in oklab, var(--surface) 60%, transparent);
   color: var(--fg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
-    border-color var(--duration-micro) ease,
-    color var(--duration-micro) ease,
-    transform var(--duration-micro) ease;
+    border-color var(--duration-micro) var(--ease-out),
+    background-color var(--duration-micro) var(--ease-out),
+    color var(--duration-micro) var(--ease-out),
+    transform var(--duration-micro) var(--ease-out);
 }
 
 .btn-ghost:hover {
   border-color: var(--border-copper);
-  color: var(--copper);
+  background: var(--surface-2);
+  color: var(--copper-bright);
   transform: translateY(-1px);
+}
+
+.btn-tactile {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    border-color var(--duration-micro) var(--ease-out),
+    background-color var(--duration-micro) var(--ease-out),
+    color var(--duration-micro) var(--ease-out),
+    transform var(--duration-micro) var(--ease-out),
+    box-shadow var(--duration-micro) var(--ease-out);
+}
+
+html[data-theme="light"] .btn-ghost {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .card-title-link {
@@ -519,7 +557,7 @@ h6,
 .card-preview-link {
   display: block;
   overflow: hidden;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   background: var(--surface-recess);
   text-decoration: none;
   transition:
@@ -534,7 +572,7 @@ h6,
 
 .card-preview-link:hover {
   border-color: var(--border-copper);
-  box-shadow: 0 10px 24px -16px var(--copper-glow);
+  box-shadow: 0 12px 28px -18px var(--copper-line);
 }
 
 .card-preview-link img {
@@ -545,9 +583,12 @@ h6,
   transform: scale(1.02);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Surface Ladder & Cursor Spotlight Cards                                     */
+/* -------------------------------------------------------------------------- */
 .surface-card {
   position: relative;
-  background: var(--surface-raised);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition:
@@ -570,7 +611,7 @@ h6,
 
 .surface-card:hover {
   border-color: var(--border-copper);
-  background: var(--surface-overlay);
+  background: var(--surface-2);
   transform: translateY(-2px);
   box-shadow: var(--shadow-card);
 }
@@ -579,12 +620,64 @@ h6,
   opacity: 1;
 }
 
+.spotlight-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  isolation: isolate;
+  transition:
+    border-color var(--duration-ui) var(--ease-out),
+    background-color var(--duration-ui) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out);
+}
+
+/* Razor 1px radial edge spotlight driven by --mouse-x / --mouse-y */
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, -100%),
+    var(--spotlight-copper),
+    var(--spotlight-edge) 38%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-ui) var(--ease-out);
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::after,
+  .spotlight-card:focus-within::after {
+    opacity: 1;
+  }
+}
+
+.spotlight-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-card);
+}
+
 .field-input {
   width: 100%;
   min-height: 2.75rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
-  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
   padding: 0.7rem 1rem;
   font-size: 1rem;
   color: var(--fg);
@@ -613,6 +706,7 @@ h6,
   align-items: center;
   min-height: 1.5rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 @media (max-width: 767px) {
@@ -627,20 +721,35 @@ h6,
 
 .theme-toggle {
   display: inline-flex;
-  height: 2.75rem;
-  width: 2.75rem;
+  height: 2.5rem;
+  width: 2.5rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.55rem;
-  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
   background: transparent;
   color: var(--fg);
   cursor: pointer;
+  transition:
+    border-color var(--duration-micro) ease,
+    color var(--duration-micro) ease,
+    transform var(--duration-micro) var(--ease-out);
+}
+
+@media (max-width: 767px) {
+  .theme-toggle {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
 }
 
 .theme-toggle:hover {
   border-color: var(--border-copper);
   color: var(--copper);
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
 }
 
 html[data-theme="dark"] .theme-icon-light,
@@ -649,55 +758,68 @@ html[data-theme="light"] .theme-icon-dark {
   display: none;
 }
 
-/* Content is visible by default (no-JS, reduced motion, older browsers). */
+/* -------------------------------------------------------------------------- */
+/* Bulletproof Progressive Reveal (zero stuck opacity: 0 sections)             */
+/* Default is visible (no-JS, crawlers, reduced-motion).                       */
+/* Only html.motion-ready + JS IntersectionObserver hides below-fold items.    */
+/* -------------------------------------------------------------------------- */
 [data-reveal] {
   opacity: 1;
   transform: none;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation: reveal-up var(--duration-reveal) var(--ease-out) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-  }
-}
-
-@keyframes reveal-up {
-  from {
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal="pending"] {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+    will-change: opacity, transform;
   }
-  to {
+
+  html.motion-ready [data-reveal="visible"] {
     opacity: 1;
     transform: none;
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .disclosure summary::after {
+  .disclosure summary::after,
+  .btn-primary,
+  .btn-ghost,
+  .btn-tactile,
+  .spotlight-card,
+  .spotlight-card::after,
+  .surface-card {
     transition: none;
   }
 
-  [data-reveal] {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  [data-reveal],
+  html.motion-ready [data-reveal="pending"],
+  html.motion-ready [data-reveal="visible"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .btn-primary:hover,
+  .btn-primary:active,
   .btn-ghost:hover,
+  .btn-ghost:active,
+  .btn-tactile:active,
   .surface-card:hover,
   .card-preview-link:hover,
   .card-preview-link:hover img {
     transform: none;
   }
-}
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+  .spotlight-card::after {
+    display: none;
+  }
 }
 
 .diagram-frame {
@@ -709,15 +831,15 @@ html[data-theme="light"] .theme-icon-dark {
 }
 
 .diagram-frame .d-raised {
-  fill: var(--surface-raised);
+  fill: var(--surface);
 }
 
 .diagram-frame .d-overlay {
-  fill: var(--surface-overlay);
+  fill: var(--surface-2);
 }
 
 .diagram-frame .d-border {
-  stroke: var(--border);
+  stroke: var(--border-strong);
 }
 
 .diagram-frame .d-copper {

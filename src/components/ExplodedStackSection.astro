@@ -1,0 +1,545 @@
+---
+import { explodedLayers } from '../lib/engineering';
+
+const firstLayer = explodedLayers[0];
+---
+
+<section id="architecture" class="section-shell stack-section" data-exploded-stack data-webgl-state="init">
+  <div class="section-container">
+    <div class="stack-header" data-reveal>
+      <p class="stack-eyebrow">SYSTEM ARCHITECTURE // 01–05</p>
+      <h2 class="stack-heading">How we build AI, software &amp; hardware</h2>
+      <p class="stack-lead">
+        Five inspectable engineering layers from private on-premise silicon to zero-leak CI — every boundary verifiable, zero black boxes.
+      </p>
+    </div>
+
+    <div class="stack-layout">
+      <!-- Sticky 3D Exploded Stack Viewport -->
+      <div class="stack-stage-col">
+        <div class="stack-viewport" data-stack-viewport>
+          <div class="stack-hud-top" aria-hidden="true">
+            <span class="stack-hud-index" data-stack-hud-index>01 / 05</span>
+            <span class="stack-hud-label" data-stack-hud-label>{firstLayer.shortLabel}</span>
+          </div>
+
+          <div class="stack-fallback" data-stack-fallback>
+            <svg
+              class="stack-fallback-svg"
+              viewBox="0 0 640 520"
+              role="img"
+              aria-labelledby="stack-fallback-title stack-fallback-desc"
+            >
+              <title id="stack-fallback-title">5-Layer Exploded Engineering Stack</title>
+              <desc id="stack-fallback-desc">
+                Exploded isometric architectural diagram showing five layers: 01 Sovereign Silicon, 02 Schema Guardrails, 03 3-Zone Air-Gap, 04 Edge Delivery, and 05 Automated Verification.
+              </desc>
+              <rect width="640" height="520" fill="var(--bg)" />
+              <g stroke="var(--copper)" stroke-opacity="0.32" stroke-dasharray="4 6">
+                <line x1="176" y1="112" x2="176" y2="412" />
+                <line x1="464" y1="112" x2="464" y2="412" />
+              </g>
+              {[
+                { y: 392, code: '01', name: 'SOVEREIGN SILICON', accent: 'var(--copper)' },
+                { y: 322, code: '02', name: 'SCHEMA GUARDRAILS', accent: 'var(--copper)' },
+                { y: 252, code: '03', name: '3-ZONE AIR-GAP', accent: 'var(--emerald)' },
+                { y: 182, code: '04', name: 'EDGE DELIVERY', accent: 'var(--copper)' },
+                { y: 112, code: '05', name: 'ZERO-LEAK CI', accent: 'var(--emerald)' },
+              ].map((plate) => (
+                <g>
+                  <polygon
+                    points={`176,${plate.y} 320,${plate.y - 44} 464,${plate.y} 320,${plate.y + 44}`}
+                    fill="var(--surface)"
+                    stroke={plate.accent}
+                    stroke-width="1.5"
+                    fill-opacity="0.92"
+                  />
+                  <text
+                    x="320"
+                    y={plate.y + 4}
+                    fill="var(--fg)"
+                    font-size="11"
+                    text-anchor="middle"
+                    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  >
+                    {plate.code} // {plate.name}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
+
+          <canvas
+            class="stack-canvas"
+            data-stack-canvas
+            role="img"
+            aria-label="Interactive 3D 5-layer exploded engineering stack twin. Select any plate or layer tab to inspect Sovereign Silicon, Schema Guardrails, 3-Zone Air-Gap, Edge Delivery, and Zero-Leak CI."
+          ></canvas>
+
+          <div class="stack-rail" role="tablist" aria-label="Architecture stack layers">
+            {explodedLayers.map((layer, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['stack-pill', idx === 0 && 'is-active']}
+                data-stack-pill={idx}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="stack-pill-num">0{layer.index}</span>
+                <span class="stack-pill-name">{layer.shortLabel}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Mobile active layer detail readout (zero scroll-jacking on <1024px) -->
+        <div class="stack-mobile-readout">
+          {explodedLayers.map((layer, idx) => (
+            <article
+              class="stack-mobile-card"
+              data-stack-mobile-panel={idx}
+              role="tabpanel"
+              hidden={idx !== 0}
+            >
+              <h3 class="stack-card-title">{layer.label}</h3>
+              <p class="stack-card-summary">{layer.summary}</p>
+              <ul class="stack-mechanics">
+                {layer.mechanics.slice(0, 3).map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <dl class="stack-specs">
+                {layer.specs.map((spec) => (
+                  <div class="stack-spec-item">
+                    <dt>{spec.label}</dt>
+                    <dd class="tabular-nums">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Desktop scroll-choreographed & clickable engineering chapters -->
+      <div class="stack-chapters">
+        {explodedLayers.map((layer, idx) => (
+          <button
+            type="button"
+            class:list={['stack-chapter spotlight-card', idx === 0 && 'is-active']}
+            data-stack-chapter={idx}
+            data-stack-short-label={layer.shortLabel}
+            aria-current={idx === 0 ? 'step' : 'false'}
+          >
+            <div class="stack-chapter-head">
+              <span class="stack-chapter-idx">LAYER 0{layer.index}</span>
+              <span class="stack-chapter-badge">
+                {idx === 2 || idx === 4 ? 'VERIFIED GATE' : 'INSPECT PLATE'}
+              </span>
+            </div>
+
+            <h3 class="stack-card-title">{layer.label}</h3>
+            <p class="stack-card-summary">{layer.summary}</p>
+
+            <ul class="stack-mechanics">
+              {layer.mechanics.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <dl class="stack-specs">
+              {layer.specs.map((spec) => (
+                <div class="stack-spec-item">
+                  <dt>{spec.label}</dt>
+                  <dd class="tabular-nums">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/three/exploded-stack-scene';
+</script>
+
+<style>
+  .stack-header {
+    max-width: 44rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .stack-eyebrow {
+    margin: 0 0 0.65rem;
+    color: var(--copper);
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stack-heading {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--font-family-head);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .stack-lead {
+    margin: 0.9rem 0 0;
+    color: var(--fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .stack-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .stack-layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+
+  .stack-stage-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .stack-stage-col {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .stack-viewport {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 640px) {
+    .stack-viewport {
+      height: 380px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .stack-viewport {
+      height: 520px;
+    }
+  }
+
+  .stack-hud-top {
+    position: absolute;
+    top: 0.85rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    pointer-events: none;
+    font-family: var(--font-family-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stack-hud-index {
+    color: var(--copper);
+    font-weight: 600;
+  }
+
+  .stack-hud-label {
+    color: var(--fg-muted);
+  }
+
+  .stack-fallback,
+  .stack-fallback-svg,
+  .stack-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stack-fallback {
+    z-index: 1;
+  }
+
+  .stack-canvas {
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .stack-section[data-webgl-state='live'] .stack-canvas {
+    opacity: 1;
+  }
+
+  .stack-section[data-webgl-state='live'] .stack-fallback {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stack-section[data-webgl-state='fallback'] .stack-canvas {
+    display: none;
+  }
+
+  .stack-rail {
+    position: absolute;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: color-mix(in oklab, var(--surface) 84%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .stack-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg-muted);
+    font-family: var(--font-family-mono);
+    cursor: pointer;
+    transition:
+      color var(--duration-micro) var(--ease-out),
+      background var(--duration-micro) var(--ease-out),
+      border-color var(--duration-micro) var(--ease-out);
+  }
+
+  .stack-pill:hover {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--fg) 6%, transparent);
+  }
+
+  .stack-pill.is-active {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--copper) 18%, var(--surface-2));
+    border-color: var(--border-copper);
+  }
+
+  .stack-pill-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .stack-pill-name {
+    display: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    padding-inline: 0.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .stack-pill-name {
+      display: block;
+    }
+  }
+
+  /* Mobile single active panel */
+  .stack-mobile-readout {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .stack-mobile-readout {
+      display: none;
+    }
+  }
+
+  .stack-mobile-card {
+    padding: 1.15rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-copper);
+    background: var(--surface);
+  }
+
+  /* Desktop interactive chapter stack */
+  .stack-chapters {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .stack-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+  }
+
+  .stack-chapter {
+    width: 100%;
+    text-align: left;
+    padding: 1.35rem 1.45rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--border-strong);
+    background: var(--surface);
+    cursor: pointer;
+    opacity: 0.74;
+    transition:
+      opacity var(--duration-ui) var(--ease-out),
+      border-color var(--duration-ui) var(--ease-out),
+      background var(--duration-ui) var(--ease-out),
+      transform var(--duration-ui) var(--ease-out);
+  }
+
+  .stack-chapter:hover {
+    opacity: 0.94;
+    border-color: var(--border-strong);
+  }
+
+  .stack-chapter.is-active {
+    opacity: 1;
+    border-color: var(--border-copper);
+    border-left-color: var(--copper);
+    background: var(--surface-2);
+  }
+
+  .stack-chapter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+    font-family: var(--font-family-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stack-chapter-idx {
+    color: var(--copper);
+    font-weight: 600;
+  }
+
+  .stack-chapter-badge {
+    color: var(--fg-muted);
+  }
+
+  .stack-chapter.is-active .stack-chapter-badge {
+    color: var(--emerald);
+  }
+
+  .stack-card-title {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--font-family-head);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .stack-card-summary {
+    margin: 0.5rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .stack-mechanics {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .stack-mechanics li {
+    position: relative;
+    padding-left: 0.95rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .stack-mechanics li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 0.35rem;
+    height: 1px;
+    background: var(--copper);
+  }
+
+  .stack-specs {
+    margin: 1rem 0 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stack-spec-item {
+    min-width: 0;
+  }
+
+  .stack-spec-item dt {
+    margin: 0;
+    color: var(--fg-muted);
+    font-family: var(--font-family-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stack-spec-item dd {
+    margin: 0.15rem 0 0;
+    color: var(--fg);
+    font-family: var(--font-family-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-canvas,
+    .stack-pill,
+    .stack-chapter {
+      transition: none;
+    }
+  }
+</style>

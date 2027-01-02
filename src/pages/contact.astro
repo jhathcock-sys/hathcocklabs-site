@@ -2,8 +2,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
 import Footer from '../components/Footer.astro';
 import { PAGE_SEO, breadcrumbSchema } from '../lib/seo';
+
+const scopingPoints = [
+  {
+    icon: 'terminal' as const,
+    label: 'Direct Engineer Routing',
+    detail: 'Messages go straight to James Hathcock — no account executives or ticket queues.',
+  },
+  {
+    icon: 'shield-check' as const,
+    label: 'One Business Day SLA',
+    detail: 'Expect a concrete reply with clarifying technical questions or a scoping slot.',
+  },
+  {
+    icon: 'map-pin' as const,
+    label: 'Dover, DE & Remote Worldwide',
+    detail: 'On-site builds across the Mid-Atlantic; selective remote architecture and software builds globally.',
+  },
+];
 ---
 
 <BaseLayout
@@ -19,23 +38,49 @@ import { PAGE_SEO, breadcrumbSchema } from '../lib/seo';
   <Navbar />
   <main id="main-content" class="relative z-10 py-10 sm:py-16">
     <div class="section-container">
-      <div class="mx-auto mb-8 max-w-[640px] text-center">
-        <div class="section-kicker">Contact &amp; Scoping</div>
-        <h1 class="mb-3 font-head text-[clamp(1.9rem,5vw,3.3rem)] font-bold leading-tight tracking-[-0.03em]">
-          Start a direct conversation.
-        </h1>
-        <p class="mb-3 text-base leading-relaxed text-[var(--fg-muted)]">
-          Product feedback, App Store questions, or consulting scoping — messages go straight to James Hathcock.
-        </p>
-        <p class="font-mono text-label text-[var(--fg-muted)]">
-          Direct email:{' '}
-          <a href="mailto:james@hathcocklabs.io" class="hit-target text-[var(--copper)] no-underline hover:underline">
-            james@hathcocklabs.io
-          </a>
-        </p>
-      </div>
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <div class="section-kicker">Contact &amp; Studio Scoping</div>
+          <h1 class="mb-4 font-head text-[clamp(2rem,4.5vw,3.3rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--fg)]">
+            Start a direct engineering brief.
+          </h1>
+          <p class="measure mb-6 text-base leading-relaxed text-[var(--fg-muted)]">
+            Commission a private AI build, scope an edge-software or hardware project, or send product feedback on SonoPrep, FamilySplit, IronSpot, or Local AI Kits.
+          </p>
 
-      <ContactForm />
+          <ul class="space-y-4 border-t border-[var(--border)] pt-6">
+            {scopingPoints.map((pt) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-copper)] bg-[var(--copper-glow)] text-[var(--copper)]">
+                  <Icon name={pt.icon} size={16} />
+                </span>
+                <div>
+                  <div class="font-head text-sm font-semibold text-[var(--fg)] sm:text-base">
+                    {pt.label}
+                  </div>
+                  <p class="text-sm leading-relaxed text-[var(--fg-muted)]">
+                    {pt.detail}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-6 rounded-lg border border-[var(--border)] bg-[var(--surface-raised)] px-4 py-3 font-mono text-label text-[var(--fg-muted)]">
+            Direct email:{' '}
+            <a
+              href="mailto:james@hathcocklabs.io"
+              class="hit-target text-[var(--copper)] no-underline hover:underline"
+            >
+              james@hathcocklabs.io
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:p-8 lg:col-span-7">
+          <ContactForm />
+        </div>
+      </div>
     </div>
   </main>
   <Footer />

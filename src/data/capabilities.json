@@ -3,40 +3,40 @@
     "id": "local-ai-deployment",
     "order": 1,
     "icon": "server",
-    "title": "On-Premise Local AI Deployment",
-    "description": "Deploy private LLM inference and document pipelines directly on your hardware. Zero per-token cloud bills, zero customer or patient data leaving your building.",
-    "tags": ["Private LLM", "On-Premise", "Zero Cloud Leak"]
+    "title": "On-Premise Local AI & Silicon",
+    "description": "Private LLM inference, 1024-dim hybrid retrieval, and quantized model appliances sized to real VRAM and thermal envelopes on your hardware — zero per-token bills, zero default cloud egress.",
+    "tags": ["Private LLM", "Apple Silicon", "Discrete GPU", "0 B Egress"]
   },
   {
     "id": "ai-workflow-automation",
     "order": 2,
     "icon": "bot",
-    "title": "AI Workflow & Agent Engineering",
-    "description": "Fact-locked document processing, structured JSON extraction, and deterministic automation pipelines engineered for reliability rather than demo hype.",
-    "tags": ["Automation", "Deterministic AI", "Pipelines"]
+    "title": "Deterministic AI & 3-Zone Air-Gap Pipelines",
+    "description": "Schema-locked JSON routing, PII scrubbers, payload clamps, and human-in-the-loop staging queues so automated drafts never mutate live production records unreviewed.",
+    "tags": ["3-Zone Air-Gap", "JSON Schemas", "Hybrid RAG"]
   },
   {
-    "id": "cloud-infrastructure",
+    "id": "edge-software-engineering",
     "order": 3,
     "icon": "cloud",
-    "title": "Cloud, Network & Security Hardening",
-    "description": "Microsoft Azure migrations, M365 governance, zero-trust networking, and endpoint hardening across multi-site environments — built so it stays quiet at 2am.",
-    "tags": ["Microsoft Azure", "M365", "Zero-Trust", "Hardening"]
+    "title": "Edge-Native Web & Native iOS Systems",
+    "description": "Sub-10 ms Cloudflare Workers, D1 edge SQL, private R2 signed storage, and local-first Capacitor 8 iOS apps shipped with deterministic unit, worker, and Playwright E2E test suites.",
+    "tags": ["Cloudflare Edge", "D1 & R2", "Native iOS", "Local-First"]
+  },
+  {
+    "id": "hardware-physical-digital",
+    "order": 4,
+    "icon": "cpu",
+    "title": "Physical-Digital & Hardware Integration",
+    "description": "Zero-trust WireGuard edge nodes, ARM split-DNS hubs, BLE/NFC NDEF and <35 ms HID barcode bridges, and parametric OpenSCAD enclosures built for real-world field environments.",
+    "tags": ["WireGuard Mesh", "BLE / NFC / HID", "OpenSCAD CAD"]
   },
   {
     "id": "compliance-readiness",
-    "order": 4,
-    "icon": "shield-check",
-    "title": "HIPAA & PCI DSS Architecture",
-    "description": "Practical security architecture and audit remediation for medical, dental, legal, financial, and retail organizations operating under strict regulatory mandates.",
-    "tags": ["HIPAA", "PCI DSS", "Audit Readiness"]
-  },
-  {
-    "id": "disaster-recovery",
     "order": 5,
-    "icon": "life-buoy",
-    "title": "Disaster Recovery & Business Continuity",
-    "description": "Tested backup isolation and recovery engineering backed by a proven 24-hour full-organization recovery benchmark across multi-location operations.",
-    "tags": ["DR Planning", "Immutable Backups", "BCP"]
+    "icon": "shield-check",
+    "title": "Cryptographic Security, HIPAA & PCI Architecture",
+    "description": "WebCrypto PBKDF2 auth, StoreKit 2 x5c verification, strict self-hosted CSP, and practical HIPAA / PCI DSS / M365 boundary hardening backed by 24-hour tested disaster recovery.",
+    "tags": ["WebCrypto", "HIPAA / PCI", "Strict CSP", "DR Tested"]
   }
 ]

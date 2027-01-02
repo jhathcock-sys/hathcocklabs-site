@@ -1,60 +1,71 @@
 ---
 import Icon from './Icon.astro';
-import LocalMeshHero3D from './LocalMeshHero3D.astro';
-
-const proof = [
-  { value: '20+ yrs', label: 'Enterprise systems & security' },
-  { value: '99.9%+', label: 'Documented uptime track record' },
-  { value: '3', label: 'Studio products in market' },
-  { value: 'Dover, DE', label: 'Independent studio' },
-];
+import HeroTopology3D from './HeroTopology3D.astro';
+import { headlineProofStrip } from '../lib/engineering';
 ---
 
-<section id="hero" class="relative z-10 py-8 sm:py-9 lg:py-6">
+<section id="hero" class="relative z-10 pb-8 pt-4 sm:pb-10 sm:pt-5 lg:pb-10 lg:pt-6">
   <div class="section-container">
-    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-5">
-        <div class="mb-4 inline-flex min-h-8 items-center gap-2 rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-3.5 py-1 font-mono text-label tracking-wider text-[var(--copper)] lg:mb-3">
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
-          INDEPENDENT SOFTWARE STUDIO &amp; AI LAB
+    <div class="mb-4 grid grid-cols-1 gap-4 sm:mb-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-8">
+        <div class="mb-2.5 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--border-copper)] bg-[var(--copper-glow)] px-3 py-1 font-mono text-[0.68rem] tracking-[0.09em] text-[var(--copper)] whitespace-nowrap sm:mb-3 sm:px-3.5 sm:text-label">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--emerald)]" aria-hidden="true"></span>
+          <span>HATHCOCK LABS // AI · SOFTWARE · HARDWARE</span>
         </div>
 
-        <h1 class="hero-display mb-3 font-head font-bold leading-[1.08] tracking-[-0.035em] text-[var(--fg)] sm:mb-4">
-          <span class="block">Private <span class="text-[var(--copper)]">local&nbsp;AI.</span></span>
-          <span class="block">Standalone iOS apps.</span>
+        <h1 class="font-head text-[clamp(2.35rem,9vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[var(--fg)] sm:text-[clamp(3.15rem,6vw,4.35rem)] lg:text-[length:var(--text-hero)] lg:leading-[var(--text-hero-leading,0.98)]">
+          Sovereign AI. Precision software.{' '}
+          <span class="text-[var(--copper)]">Built to own.</span>
         </h1>
-
-        <p class="measure mb-5 text-base leading-relaxed text-[var(--fg-muted)] sm:mb-6 sm:text-lg">
-          Hathcock Labs builds private on-premise AI blueprints and selective infrastructure consulting — alongside focused, standalone iOS apps engineered to run fast and respect your data.
-        </p>
-
-        <div class="flex flex-wrap gap-3.5">
-          <a href="/#products" class="btn-primary">
-            Explore Products
-            <Icon name="arrow-right" size={16} />
-          </a>
-          <a href="/consulting/" class="btn-ghost">
-            Selective Consulting
-          </a>
-        </div>
       </div>
 
-      <div class="min-w-0 lg:col-span-7">
-        <LocalMeshHero3D />
+      <div class="lg:col-span-4 lg:pb-1">
+        <p class="measure mb-3.5 text-[0.95rem] leading-relaxed text-[var(--fg-muted)] sm:mb-4 sm:text-base">
+          We engineer private on-premise AI appliances, sub-10 ms edge platforms, and local-first native apps for teams that refuse cloud lock-in.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/contact/?topic=studio-build" class="btn-primary">
+            Start a Build
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="#architecture" class="btn-ghost">
+            Inspect Architecture
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="mt-6 grid grid-cols-2 gap-6 border-t border-[var(--border)] pt-5 sm:grid-cols-4 lg:mt-5">
-      {proof.map((item) => (
-        <div>
-          <div class="font-head text-2xl font-bold tracking-tight text-[var(--fg)] tabular-nums">
-            {item.value}
+    <div class="min-w-0">
+      <HeroTopology3D />
+    </div>
+
+    <div
+      class="mt-5 overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--border)] sm:mt-6"
+      role="region"
+      aria-label="Verified engineering benchmarks"
+    >
+      <dl class="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-5">
+        {headlineProofStrip.map((item, idx) => (
+          <div
+            title={`${item.measured} measured — ${item.detail}`}
+            class:list={[
+              'group relative bg-[var(--surface-raised)] px-4 py-3.5 transition-colors duration-200 hover:bg-[var(--surface-overlay)] sm:px-5 sm:py-4',
+              idx === headlineProofStrip.length - 1 ? 'col-span-2 sm:col-span-1' : '',
+            ]}
+          >
+            <dt class="font-mono text-[0.72rem] leading-snug text-[var(--fg-muted)]">
+              {item.label}
+            </dt>
+            <dd class="mt-1 font-mono text-xl font-bold tracking-tight text-[var(--fg)] tabular-nums sm:text-2xl">
+              {item.metric}
+            </dd>
+            <p class="mt-1 hidden text-[0.75rem] leading-snug text-[var(--fg-muted)] lg:line-clamp-2">
+              {item.detail}
+            </p>
           </div>
-          <div class="mt-1 text-base leading-snug text-[var(--fg-muted)]">
-            {item.label}
-          </div>
-        </div>
-      ))}
+        ))}
+      </dl>
     </div>
   </div>
 </section>
